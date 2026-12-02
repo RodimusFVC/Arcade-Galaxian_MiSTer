@@ -43,12 +43,12 @@
         <part crc="c33f072e" name="r3.7k2"/>
         <part crc="88ac07a0" name="r4.7l1"/>
         <part crc="321fd003" name="r4.7l2"/>
-        <part repeat="0xC000">00</part>
-        <part crc="4708845b" name="r6.1j"/>
-        <part repeat="0x1800">00</part>
-        <part crc="11fd2887" name="r5.1l"/>
-        <part repeat="0x1800">00</part>
+        <part repeat="0x10000">00</part>
         <part crc="4e3caeab" name="82s123.6e"/>
+        <part repeat="0x2BFE0">00</part>
+        <part crc="4708845b" name="r6.1j"/>
+        <part repeat="0x7800">00</part>
+        <part crc="11fd2887" name="r5.1l"/>
     </rom>
 
     <!-- Index 1: Config -->

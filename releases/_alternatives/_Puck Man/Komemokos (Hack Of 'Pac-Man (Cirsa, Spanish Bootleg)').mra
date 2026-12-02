@@ -43,16 +43,16 @@
         <part crc="be402132" name="c-cc-tms2532.bin"/>
         <part crc="ce153274" name="am2716.bin"/>
         <part crc="664cd028" name="f-cc-tms2532.bin" offset="0x800" length="0x800"/>
-        <part repeat="0xC000">00</part>
+        <part repeat="0x10000">00</part>
+        <part crc="6a0c7d87" name="nmi6331.bin"/>
+        <part repeat="0x2BFE0">00</part>
         <part crc="f567b3a1" name="i-cc-tms2532.bin" offset="0x800" length="0x800"/>
         <part repeat="0x800">00</part>
         <part crc="f567b3a1" name="i-cc-tms2532.bin" offset="0x0" length="0x800"/>
-        <part repeat="0x800">00</part>
+        <part repeat="0x6800">00</part>
         <part crc="0bd4b686" name="h-cc-tms2532.bin" offset="0x800" length="0x800"/>
         <part repeat="0x800">00</part>
         <part crc="0bd4b686" name="h-cc-tms2532.bin" offset="0x0" length="0x800"/>
-        <part repeat="0x800">00</part>
-        <part crc="6a0c7d87" name="nmi6331.bin"/>
     </rom>
 
     <!-- Index 1: Config -->

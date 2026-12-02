@@ -40,16 +40,16 @@
         <part crc="7caea29b" name="sk2"/>
         <part crc="7b4bfa76" name="sk3"/>
         <part crc="056fc921" name="sk4"/>
-        <part repeat="0xC000">00</part>
+        <part repeat="0x10000">00</part>
+        <part crc="bce79607" name="sk.bpr"/>
+        <part repeat="0x2BFE0">00</part>
         <part crc="d27f1e0c" name="sk5" offset="0x0" length="0x800"/>
         <part repeat="0x800">00</part>
         <part crc="a7089588" name="sk6" offset="0x0" length="0x800"/>
-        <part repeat="0x800">00</part>
+        <part repeat="0x6800">00</part>
         <part crc="d27f1e0c" name="sk5" offset="0x800" length="0x800"/>
         <part repeat="0x800">00</part>
         <part crc="a7089588" name="sk6" offset="0x800" length="0x800"/>
-        <part repeat="0x800">00</part>
-        <part crc="bce79607" name="sk.bpr"/>
     </rom>
 
     <!-- Index 1: Config -->

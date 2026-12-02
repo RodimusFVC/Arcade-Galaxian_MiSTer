@@ -43,15 +43,15 @@
         <part crc="9fd96374" name="6.3d"/>
         <part crc="88ac07a0" name="7.3c"/>
         <part crc="75232e09" name="8.3a"/>
-        <part repeat="0xC000">00</part>
-        <part crc="4708845b" name="c2.5f"/>
-        <part repeat="0x1800">00</part>
-        <part crc="11fd2887" name="c1.5h"/>
-        <part repeat="0x1800">00</part>
+        <part repeat="0x10000">00</part>
         <part crc="4e3caeab" name="c01s.6e"/>
         <part repeat="0x3FE0">00</part>
         <part crc="97ba15e8" name="11.8k"/>
         <part crc="6510761d" name="12.8l"/>
+        <part repeat="0x27000">00</part>
+        <part crc="4708845b" name="c2.5f"/>
+        <part repeat="0x7800">00</part>
+        <part crc="11fd2887" name="c1.5h"/>
     </rom>
 
     <!-- Index 1: Config -->

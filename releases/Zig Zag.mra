@@ -40,16 +40,16 @@
         <part crc="326d8d45" name="zz_d2.7k"/>
         <part crc="a94ed92a" name="zz_d4.7f"/>
         <part crc="ce5e7a00" name="zz_d3.7h"/>
-        <part repeat="0xC000">00</part>
+        <part repeat="0x10000">00</part>
+        <part crc="aa486dd0" name="zzbpr_e9.bin"/>
+        <part repeat="0x2BFE0">00</part>
         <part crc="780c162a" name="zz_6.1h" offset="0x0" length="0x800"/>
         <part repeat="0x800">00</part>
         <part crc="780c162a" name="zz_6.1h" offset="0x800" length="0x800"/>
-        <part repeat="0x800">00</part>
+        <part repeat="0x6800">00</part>
         <part crc="f3cdfec5" name="zz_5.1k" offset="0x0" length="0x800"/>
         <part repeat="0x800">00</part>
         <part crc="f3cdfec5" name="zz_5.1k" offset="0x800" length="0x800"/>
-        <part repeat="0x800">00</part>
-        <part crc="aa486dd0" name="zzbpr_e9.bin"/>
     </rom>
 
     <!-- Index 1: Config -->

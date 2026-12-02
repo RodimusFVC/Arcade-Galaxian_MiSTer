@@ -44,19 +44,19 @@
         <part repeat="0x1800">00</part>
         <part crc="42ec34d8" name="igr_scorpion_16_k2.ic113"/>
         <part crc="6623da33" name="igr_scorpion_16_l2.ic114"/>
-        <part repeat="0x9800">00</part>
-        <part crc="1e5da9d6" name="igr_scorpion_32_f5.ic72"/>
-        <part repeat="0x1000">00</part>
-        <part crc="a57adb0a" name="igr_scorpion_32_h5.ic73"/>
-        <part repeat="0x1000">00</part>
+        <part repeat="0xD800">00</part>
         <part crc="4e3caeab" name="mmi6331_6e.ic59"/>
         <part repeat="0x3FE0">00</part>
         <part crc="361b8a36" name="igr_scorpion_32_a4.ic12"/>
         <part crc="addecdd4" name="igr_scorpion_32_a5.ic13"/>
-        <part repeat="0x6000">00</part>
+        <part repeat="0x2000">00</part>
         <part crc="04abf178" name="igr_scorpion_32_a3.ic25"/>
         <part crc="90352dd4" name="igr_scorpion_32_a2.ic24"/>
         <part crc="3bf2452d" name="igr_scorpion_32_a1.ic23"/>
+        <part repeat="0x21000">00</part>
+        <part crc="1e5da9d6" name="igr_scorpion_32_f5.ic72"/>
+        <part repeat="0x7000">00</part>
+        <part crc="a57adb0a" name="igr_scorpion_32_h5.ic73"/>
     </rom>
 
     <!-- Index 1: Config -->

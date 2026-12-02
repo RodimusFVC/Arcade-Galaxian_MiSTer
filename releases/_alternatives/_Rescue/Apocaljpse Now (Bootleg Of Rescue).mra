@@ -47,15 +47,15 @@
         <part crc="46c41898" name="aponow03.rom"/>
         <part crc="d6505742" name="rb15dcpu.bin"/>
         <part crc="604df3a4" name="rb15ecpu.bin"/>
-        <part repeat="0xB000">00</part>
-        <part crc="4489d20c" name="rb15fcpu.bin"/>
-        <part repeat="0x1800">00</part>
-        <part crc="5512c547" name="rb15hcpu.bin"/>
-        <part repeat="0x1800">00</part>
+        <part repeat="0xF000">00</part>
         <part crc="40c6bcbd" name="rescue.clr"/>
         <part repeat="0x3FE0">00</part>
         <part crc="8b24bf17" name="rb15csnd.bin"/>
         <part crc="d96e4fb3" name="rb15dsnd.bin"/>
+        <part repeat="0x27000">00</part>
+        <part crc="4489d20c" name="rb15fcpu.bin"/>
+        <part repeat="0x7800">00</part>
+        <part crc="5512c547" name="rb15hcpu.bin"/>
     </rom>
 
     <!-- Index 1: Config -->

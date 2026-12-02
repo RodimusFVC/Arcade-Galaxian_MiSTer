@@ -45,14 +45,14 @@
         <part crc="f157a8db" name="6.8f"/>
         <part crc="75085cb6" name="7.8f"/>
         <part crc="797d45c7" name="8.8f"/>
-        <part repeat="0xC000">00</part>
+        <part repeat="0x10000">00</part>
+        <part crc="25c79518" name="uniwars.clr"/>
+        <part repeat="0x2BFE0">00</part>
         <part crc="012941e0" name="u10.j2"/>
         <part crc="c26132af" name="u12.j2"/>
-        <part repeat="0x1000">00</part>
+        <part repeat="0x7000">00</part>
         <part crc="fc8b58fd" name="u9.l2"/>
         <part crc="dcc2b33b" name="u11.l2"/>
-        <part repeat="0x1000">00</part>
-        <part crc="25c79518" name="uniwars.clr"/>
     </rom>
 
     <!-- Index 1: Config -->

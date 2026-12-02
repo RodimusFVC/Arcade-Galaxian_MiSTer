@@ -1,0 +1,84 @@
+<misterromdescription>
+    <name>Imago (No Cocktail Set)</name>
+    <region>World</region>
+    <homebrew>no</homebrew>
+    <bootleg>no</bootleg>
+    <version></version>
+    <alternative></alternative>
+    <platform></platform>
+    <series>Imago</series>
+    <year>1983</year>
+    <manufacturer>Acom</manufacturer>
+    <category>Shooter</category>
+
+    <setname>imagoa</setname>
+    <parent>imago</parent>
+    <mameversion>0289</mameversion>
+    <rbf>Galaxian</rbf>
+    <about></about>
+
+    <resolution>15kHz</resolution>
+    <rotation>vertical (cw)</rotation>
+    <flip>yes</flip>
+
+    <players>2 (alternating)</players>
+    <joystick>8-way</joystick>
+    <special_controls></special_controls>
+    <num_buttons>1</num_buttons>
+    <buttons names="Fire,-,-,-,Coin,Start 1P,Start 2P,Pause,-,-,-" default="A,Select,Start,R,L"/>
+
+    <switches default="00,00,FF,01">
+        <dip name="Lives" bits="24,25" ids="2,3,4,5"/>
+        <dip name="Unknown" bits="26" ids="Off,On" values="1,0"/>
+        <dip name="Coinage" bits="27,29" ids="5C/1C,4C/1C,3C/1C,2C/1C,1C/1C,1C/2C,1C/3C,1C/4C" values="7,3,5,1,0,4,2,6"/>
+        <dip name="Unknown" bits="30" ids="Off,On" values="1,0"/>
+        <dip name="Unknown" bits="31" ids="Off,On" values="1,0"/>
+    </switches>
+
+    <!-- Index 0: ROM -->
+    <rom index="0" md5="none" zip="imagoa.zip|imago.zip">
+        <part crc="3cce69b4" name="imago11.82" offset="0x0" length="0x1000"/>
+        <part repeat="0x1000">00</part>
+        <part crc="3cce69b4" name="imago11.82" offset="0x1000" length="0x1000"/>
+        <part crc="8dff98c0" name="imago12.83"/>
+        <part crc="f0f14b4d" name="imago13.84"/>
+        <part repeat="0xF000">00</part>
+        <part crc="e28a7f00" name="imago.97"/>
+        <part repeat="0x1F00">00</part>
+        <part crc="4f77c2c9" name="imago08.60"/>
+        <part repeat="0x27000">00</part>
+        <part crc="f09fe0d4" name="imago01.39"/>
+        <part repeat="0x1000">00</part>
+        <part crc="85fcc195" name="imago15.191"/>
+        <part crc="5ba81edc" name="imago.96"/>
+        <part repeat="0xF00">00</part>
+        <part crc="7aba3d98" name="imago03.41"/>
+        <part repeat="0x1000">00</part>
+        <part crc="9efb806d" name="imago09.64"/>
+        <part crc="801a18d3" name="imago10.65"/>
+        <part crc="71354480" name="imago02.40"/>
+        <part repeat="0x1000">00</part>
+        <part crc="eded37f6" name="imago14.170"/>
+        <part crc="e2b7aa09" name="imago.95"/>
+        <part repeat="0xF00">00</part>
+        <part crc="ed987b3e" name="imago04.51"/>
+        <part crc="77ee68ce" name="imago05.52"/>
+        <part crc="48b35190" name="imago07.56"/>
+        <part crc="136990fc" name="imago06.55"/>
+    </rom>
+
+    <!-- Index 1: Config -->
+    <rom index="1">
+        <part>
+            C0 90 00 00 00 00 FF 01 FF FF 80 80 80 03 80 80
+            00 11 00 13 14 00 05 00 03 04 00 00 01 02 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 03 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00
+        </part>
+    </rom>
+
+    <remark>Imago (No Cocktail Set) (Acom)</remark>
+    <mratimestamp>20260928000000</mratimestamp>
+</misterromdescription>

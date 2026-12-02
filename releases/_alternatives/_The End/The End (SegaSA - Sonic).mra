@@ -41,15 +41,15 @@
         <part crc="380a0017" name="the_end_ss.ic16"/>
         <part crc="af067b7f" name="the_end_ss.ic17"/>
         <part crc="a0411b93" name="the_end_ss.ic18"/>
-        <part repeat="0xD000">00</part>
-        <part crc="527fd384" name="the_end_ss.ic30"/>
-        <part repeat="0x1800">00</part>
-        <part crc="af6d09b6" name="the_end_ss.ic31"/>
-        <part repeat="0x1800">00</part>
+        <part repeat="0x11000">00</part>
         <part crc="24652bc4" name="6331-1j.86"/>
         <part repeat="0x3FE0">00</part>
         <part crc="7a141f29" name="the_end_ss.ic56"/>
         <part crc="218497c1" name="the_end_ss.ic55"/>
+        <part repeat="0x27000">00</part>
+        <part crc="527fd384" name="the_end_ss.ic30"/>
+        <part repeat="0x7800">00</part>
+        <part crc="af6d09b6" name="the_end_ss.ic31"/>
     </rom>
 
     <!-- Index 1: Config -->

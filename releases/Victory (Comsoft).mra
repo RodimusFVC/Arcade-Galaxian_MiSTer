@@ -42,12 +42,12 @@
         <part crc="575ac583" name="2.2"/>
         <part crc="cbe67cfb" name="3.3"/>
         <part crc="025b6626" name="4.4"/>
-        <part repeat="0xE000">00</part>
-        <part crc="15e98c93" name="df.1k"/>
-        <part repeat="0x1800">00</part>
-        <part crc="cd35a7e2" name="a4.1h"/>
-        <part repeat="0x1800">00</part>
+        <part repeat="0x12000">00</part>
         <part crc="25329e5a" name="prom.6l"/>
+        <part repeat="0x2BFE0">00</part>
+        <part crc="15e98c93" name="df.1k"/>
+        <part repeat="0x7800">00</part>
+        <part crc="cd35a7e2" name="a4.1h"/>
     </rom>
 
     <!-- Index 1: Config -->

@@ -48,15 +48,15 @@
         <part crc="9787475d" name="ma22h"/>
         <part crc="2ceceb54" name="ma22j"/>
         <part crc="85138fc9" name="ma22l"/>
-        <part repeat="0xA000">00</part>
-        <part crc="9f703006" name="ma15f"/>
-        <part repeat="0x1800">00</part>
-        <part crc="ed0dccb1" name="ma15h"/>
-        <part repeat="0x1800">00</part>
+        <part repeat="0xE000">00</part>
         <part crc="1877368e" name="minefld.clr"/>
         <part repeat="0x3FE0">00</part>
         <part crc="8bef736b" name="ma15c"/>
         <part crc="f67b3f97" name="ma15d"/>
+        <part repeat="0x27000">00</part>
+        <part crc="9f703006" name="ma15f"/>
+        <part repeat="0x7800">00</part>
+        <part crc="ed0dccb1" name="ma15h"/>
     </rom>
 
     <!-- Index 1: Config -->

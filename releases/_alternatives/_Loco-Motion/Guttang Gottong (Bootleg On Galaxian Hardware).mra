@@ -52,12 +52,12 @@
         <part crc="ce0d0a93" name="gg7-2516.rom"/>
         <part crc="b8716081" name="gg8-2716.rom"/>
         <part crc="1fe33f92" name="gg5-2732.rom" offset="0x800" length="0x800"/>
-        <part repeat="0xB800">00</part>
-        <part crc="be6bf522" name="gg9-2732.rom"/>
-        <part repeat="0x1000">00</part>
-        <part crc="b04c34c5" name="gg10-2732.rom"/>
-        <part repeat="0x1000">00</part>
+        <part repeat="0xF800">00</part>
         <part crc="6a0c7d87" name="mmi6331.6l"/>
+        <part repeat="0x2BFE0">00</part>
+        <part crc="be6bf522" name="gg9-2732.rom"/>
+        <part repeat="0x7000">00</part>
+        <part crc="b04c34c5" name="gg10-2732.rom"/>
     </rom>
 
     <!-- Index 1: Config -->

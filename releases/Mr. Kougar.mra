@@ -40,16 +40,16 @@
         <part crc="fd060ffb" name="2732-7.bin"/>
         <part crc="9e05d868" name="2732-6.bin"/>
         <part crc="cbc7c536" name="2732-5.bin"/>
-        <part repeat="0xD000">00</part>
-        <part crc="60ef1d43" name="2732-1.bin" offset="0x0" length="0x1000"/>
-        <part repeat="0x1000">00</part>
-        <part crc="60ef1d43" name="2732-1.bin" offset="0x0" length="0x1000"/>
-        <part repeat="0x1000">00</part>
+        <part repeat="0x11000">00</part>
         <part crc="4e3caeab" name="c01s.6e"/>
         <part repeat="0x3FE0">00</part>
         <part crc="af42a371" name="atw-6w-2.bin"/>
         <part crc="862b8902" name="atw-6y-3.bin"/>
         <part crc="a0396cc8" name="atw-6z-4.bin"/>
+        <part repeat="0x25000">00</part>
+        <part crc="60ef1d43" name="2732-1.bin" offset="0x0" length="0x1000"/>
+        <part repeat="0x7000">00</part>
+        <part crc="60ef1d43" name="2732-1.bin" offset="0x0" length="0x1000"/>
     </rom>
 
     <!-- Index 1: Config -->

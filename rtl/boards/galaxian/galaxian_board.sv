@@ -1,4 +1,6 @@
 //  Based on MAME galaxian.cpp (Aaron Giles, Couriersud, Stephane Humbert, Robbbert, BSD-3-Clause)
+//  Based on MAME fastfred.cpp (Zsolt Vasvari, BSD-3-Clause)
+//  Based on MAME 119.cpp (David Haywood, BSD-3-Clause)
 //  Derived from "FPGA GALAXIAN" by Katsumi Degawa (c) 2004 and the MiSTer Galaxian port by Alexey Melnikov (Sorgelig)
 
 module galaxian_board
@@ -45,10 +47,7 @@ module galaxian_board
 
     input        [24:0] ioctl_addr,
     input         [7:0] ioctl_dout,
-    input               gfx0_we,
-    input               gfx1_we,
     input               gfx2_we,
-    input               gfxh_we,
     input               gfxw_we,
     input               pal_we,
     input               bgp_we,
@@ -86,6 +85,7 @@ module galaxian_board
     output        [7:0] ppi_din_o,
     output        [7:0] snd_ctl_o,
     output              sb_cmd_we_o,
+    output              xs_cmd_we_o,     // fastfred.cpp / 119.cpp sound board command write (data = cpu_dout_o)
     input         [7:0] sb_p1,
 
     input        [15:0] hs_address,
@@ -101,10 +101,10 @@ module galaxian_board
     input  chip_pool_pkg::t65_o_t     t65_0_o,
     output chip_pool_pkg::sn76489_i_t sn76489_0_i,
     input  chip_pool_pkg::sn76489_o_t sn76489_0_o,
-    output chip_pool_pkg::ayr_i_t     ay_0_i,
-    input  chip_pool_pkg::ayio_o_t    ay_0_o,
-    output chip_pool_pkg::ayr_i_t     ay_1_i,
-    input  chip_pool_pkg::ay_o_t      ay_1_o,
+    output chip_pool_pkg::ay8910_i_t ay_0_i,
+    input  chip_pool_pkg::ay8910_o_t ay_0_o,
+    output chip_pool_pkg::ay8910_i_t ay_1_i,
+    input  chip_pool_pkg::ay8910_o_t ay_1_o,
     output chip_pool_pkg::i8255_i_t   i8255_0_i,
     input  chip_pool_pkg::i8255_o_t   i8255_0_o,
     output chip_pool_pkg::i8255_i_t   i8255_1_i,
@@ -115,8 +115,8 @@ module galaxian_board
     input         [7:0] rom_q,
     output ram_pool_pkg::pram_i_t [3:0] gr_i,
     input  ram_pool_pkg::pram_o_t [3:0] gr_o,
-    output ram_pool_pkg::pram_i_t [8:0] pr_i,
-    input  ram_pool_pkg::pram_o_t [8:0] pr_o
+    output ram_pool_pkg::pram_i_t [9:0] pr_i,
+    input  ram_pool_pkg::pram_o_t [9:0] pr_o
 );
 
 wire ce6 = (ph == 3'd0);
@@ -157,7 +157,40 @@ function [16:0] decode(input [15:0] a);
     begin
         rom = a[15:8] < top;
         ri  = {1'b0, bflags[1] & a[10], a[9:0]};
-        case (variant[4:0])
+        if (variant[6]) begin                   // extra boards (Kaneko, 119), map {variant[7], variant[5]}
+            io  = 1'b0;
+            case ({variant[7], variant[5]})
+                2'd0: begin                     // Jump Coaster / Boggy '84: RAM C000-C7FF + D100-D3FF, objects D000, video D800
+                    rom = a < 16'h8000;
+                    ram = a[15:11] == 5'b11000 || (a[15:10] == 6'b110100 && a[9:8] != 2'b00);
+                    ri  = a[15:11] == 5'b11000 ? {1'b0, a[10:0]} : {2'b10, a[9:0]};
+                    vid = a[15:11] == 5'b11011;
+                    obj = a[15:8] == 8'hD0;
+                end
+                2'd1: begin                     // Fly-Boy / Fast Freddie / Red Robin: video D000, objects D800, RAM D900-DBFF
+                    rom = a < 16'hC000;
+                    ram = a[15:11] == 5'b11000 || (a[15:10] == 6'b110110 && a[9:8] != 2'b00);
+                    ri  = a[15:11] == 5'b11000 ? {1'b0, a[10:0]} : {2'b10, a[9:0]};
+                    vid = a[15:11] == 5'b11010;
+                    obj = a[15:8] == 8'hD8;
+                end
+                2'd2: begin                     // Imago: ROM 0000-0FFF / 2000-6FFF, RAM B000-B3FF + C000-C7FF, video D000
+                    rom = a < 16'h1000 || (a >= 16'h2000 && a < 16'h7000);
+                    ram = a[15:11] == 5'b11000 || a[15:10] == 6'b101100;
+                    ri  = a[15:11] == 5'b11000 ? {1'b0, a[10:0]} : {2'b10, a[9:0]};
+                    vid = a[15:10] == 6'b110100;
+                    obj = a[15:8] == 8'hD8;
+                end
+                default: begin                  // 119: video 8000, objects 9000, RAM E000-EFFF
+                    rom = a < 16'h8000;
+                    ram = a[15:12] == 4'hE;
+                    ri  = a[11:0];
+                    vid = a[15:10] == 6'b100000;
+                    obj = a[15:8] == 8'h90;
+                end
+            endcase
+        end
+        else case (variant[4:0])
             5'd0: begin
                 rom = a[15:8] < top || (bflags9[2] && a[15:11] == 5'b11000) || (bflags11[1] && a[15:11] == 5'b10000) ||
                       (bflags13[6] && a[15:13] == 3'b110);
@@ -507,6 +540,15 @@ wire        mfe     = variant[5:0] == 6'd31;    // Minefield (Logicshop bootleg)
 wire        nmy     = variant[5:0] == 6'd63;    // Namennayo
 wire        dp      = bflags2[7];               // Dark Planet: dial on IN1 7:2, red / blue palette, bullet colour latch
 wire        v9x     = stn | mfe;                // video RAM starts at x200
+// Extra boards (variant[6]): Kaneko (Fast Freddie family) and 119, map = {variant[7], variant[5]}
+wire        xb      = variant[6];
+wire  [1:0] xmap    = {variant[7], variant[5]};
+wire        kjc     = xb && xmap == 2'd0;       // Jump Coaster / Boggy '84 (AY on F800 / F801, no sound CPU)
+wire        kff     = xb && xmap == 2'd1;       // Fly-Boy / Fast Freddie / Red Robin (Kaneko sound board)
+wire        kim     = xb && xmap == 2'd2;       // Imago (Kaneko sound board, sprite DMA, fg / web layers, stars)
+wire        k19     = xb && xmap == 2'd3;       // 119 (Galaxian video, 3bpp; Z80 + AY + DAC sound board)
+wire        kn      = xb && !k19;               // Kaneko video: colour PROMs, colour / char banks on the F000 LS259
+wire  [1:0] kprot   = bflags[7:6];              // Kaneko protection: 1 C900 = 63, 2 C900 = 6A, 3 PC-keyed table
 wire        vtr     = bflags3[6];               // Nuova Videotron: sound board on OUT C0, gfx banks on OUT 80
 wire        vtb     = bflags3[7];               // Donkey King Jr.: B001 = bank of 4000-47FF / 6000-67FF
 reg   [1:0] vt_gb0  = 2'd0, vt_gb1 = 2'd0;    // Videotron tile / sprite gfx banks (written near cmd_wr)
@@ -548,7 +590,8 @@ wire        k_lat   = (sc && !tnv && cpu_addr[15:11] == 5'b01101) ||
                       (aeu && cpu_addr[15:9] == 7'b0001000) || (aeg && cpu_addr[15:9] == 7'b0010011) ||
                       (sdm && cpu_addr[15:11] == 5'b01101) || (nmy && cpu_addr[15:11] == 5'b11101) ||
                       (mfe && (cpu_addr == 16'h7621 || cpu_addr == 16'h7673 || cpu_addr == 16'h7704 ||
-                               cpu_addr == 16'h7616 || cpu_addr == 16'h7617));
+                               cpu_addr == 16'h7616 || cpu_addr == 16'h7617)) ||
+                      ((kjc || kff) && cpu_addr[15:11] == 5'b11110) || (kim && cpu_addr[15:10] == 6'b111100);
 wire        fg_wd   = (fg && cpu_addr[15:11] == 5'b10001) ||
                       (sc && (cpu_addr[15:11] == 5'b01110 || (bflags5[4] && cpu_addr[15:11] == 5'b01111))) ||
                       (sb && !mmk_rom && cpu_addr[15] && cpu_addr[13:11] == 3'b110) ||
@@ -581,7 +624,7 @@ always @(posedge clk) wr_d <= cpu_wr_n;
 wire wr = s26 ? s26_new2 & s26_mem & s26_w : m65 ? m65_en_d & ~m65_rw : mem & ~cpu_wr_n & wr_d;
 
 always @(posedge clk) begin
-    if (ce6) wait_n <= ~(mem & vid_cs & ~vblank & ~(hcnt >= 9'h083 && hcnt < 9'h0F7));
+    if (ce6) wait_n <= ~(mem & vid_cs & ~vblank & ~(hcnt >= 9'h083 && hcnt < 9'h0F7) & ~kn);
 end
 
 always @(posedge clk) begin
@@ -642,6 +685,7 @@ always @(posedge clk) begin
         endcase
     end
     else if (wr && fin && cpu_addr == 16'h8000) gfxbank[1:0] <= cpu_dout[1:0];
+    else if (wr && k19 && cpu_addr == 16'hB000) begin ctl_9n[6] <= cpu_dout[0]; ctl_9n[7] <= cpu_dout[1]; end
     else if (wr && sb2 && cpu_addr == 16'h7800) pitch <= cpu_dout;
     else if (wr && hsk && !sdm && cpu_addr == 16'h6004) begin ctl_9n[6] <= cpu_dout[0]; ctl_9n[7] <= cpu_dout[0]; end
     else if (wr && hsk && !sdm && cpu_addr == 16'h6006) gfxbank[1:0] <= cpu_dout[1:0];
@@ -930,7 +974,7 @@ assign pr_i[0].b_d    = hs_data_in;
 assign pr_i[0].b_we   = hs_write & ~hs_vid;
 assign ram_q    = pr_o[0].a_q;
 assign hs_ram_q = pr_o[0].b_q;
-assign pr_i[8:7] = '0;
+assign pr_i[8] = '0;
 
 function [7:0] msh_tab(input [7:0] k);
     case (k)
@@ -1227,6 +1271,54 @@ always @(posedge clk) begin
     if (mrd & ~mrd_d) begin prev_rd <= last_rd; last_rd <= cpu_addr; end
 end
 wire [15:0] tp_pc  = last_rd + 16'd1;
+
+// Kaneko protection reads are keyed on the Z80 PC past the instruction's operand bytes at the time of the read: xpc
+// follows each opcode fetch (M1) and each operand fetch at xpc
+reg  [15:0] xpc = 16'd0;
+always @(posedge clk) if (mrd & ~mrd_d & (~cpu_m1_n | cpu_addr == xpc)) xpc <= cpu_addr + 16'd1;
+
+function [7:0] ff_prot(input [15:0] p);         // fastfred_custom_io_r (C800-CFFF); the table's 00 entries = default
+    case (p)
+        16'h03C0: ff_prot = 8'h9D; 16'h03E6: ff_prot = 8'h9F; 16'h0446: ff_prot = 8'h94; 16'h049F: ff_prot = 8'h01;
+        16'h0DE4: ff_prot = 8'h20; 16'h122B: ff_prot = 8'h10; 16'h1A83: ff_prot = 8'h10; 16'h1B37: ff_prot = 8'h80;
+        16'h2491: ff_prot = 8'h10; 16'h46CE: ff_prot = 8'h20; 16'h7B18: ff_prot = 8'h01; 16'h7B58: ff_prot = 8'h20;
+        default:  ff_prot = 8'h00;
+    endcase
+endfunction
+function [7:0] fb_prot1(input [15:0] p);        // flyboy_custom1_io_r (C085-C099, over RAM)
+    case (p)
+        16'h049D: fb_prot1 = 8'hAD; 16'h04B9: fb_prot1 = 8'h03; 16'h0563: fb_prot1 = 8'h03; 16'h069B: fb_prot1 = 8'h69;
+        16'h076B: fb_prot1 = 8'hBB; 16'h0852: fb_prot1 = 8'hD9; 16'h09D5: fb_prot1 = 8'hA4; 16'h0A83: fb_prot1 = 8'hA4;
+        default:  fb_prot1 = 8'h00;
+    endcase
+endfunction
+function [7:0] fb_prot2(input [15:0] p);        // flyboy_custom2_io_r (C8FB-C900)
+    case (p)
+        16'h0395: fb_prot2 = 8'hF7; 16'h03F5: fb_prot2 = 8'h01; 16'h043D: fb_prot2 = 8'h01; 16'h0471: fb_prot2 = 8'h01;
+        16'h1031: fb_prot2 = 8'h01; 16'h1068: fb_prot2 = 8'h04; 16'h1093: fb_prot2 = 8'h20; 16'h10BD: fb_prot2 = 8'h80;
+        default:  fb_prot2 = 8'h00;
+    endcase
+endfunction
+
+// Kaneko background colour (E000, a palette index), 119 tile / sprite banks (B000 D3 / D2), Imago sprite DMA: reads of
+// 1000-1FFF latch the source offset, F401 D1 = source bank, writes to B800-BFFF copy one byte of each sprite plane
+reg   [7:0] kn_bgc   = 8'd0;
+reg   [1:0] x19_bank = 2'd0;
+reg         im_sbank = 1'b0;
+reg  [11:0] im_saddr = 12'd0;
+always @(posedge clk) begin
+    if (reset) begin
+        kn_bgc <= 8'd0; x19_bank <= 2'd0; im_sbank <= 1'b0; im_saddr <= 12'd0;
+    end
+    else begin
+        if (wr && (kjc || kff) && cpu_addr == 16'hE000) kn_bgc <= cpu_dout;
+        if (wr && k19 && cpu_addr == 16'hB000) x19_bank <= cpu_dout[3:2];
+        if (wr && kim && cpu_addr == 16'hF401) im_sbank <= cpu_dout[1];
+        if (mrd && !mrd_d && kim && cpu_addr[15:12] == 4'h1) im_saddr <= cpu_addr[11:0];
+    end
+end
+wire        im_dma = wr & kim & (cpu_addr[15:11] == 5'b10111);
+wire        im_fg  = kim && cpu_addr[15:10] == 6'b110010;      // C800-CBFF foreground video RAM (RAM pool block 6)
 wire [15:0] mr_pc  = prev_rd + 16'd1;
 
 wire  [7:0] sbp1 = mr_pc == 16'h01DA ? 8'h80 : 8'h00;
@@ -1445,9 +1537,50 @@ wire       io_rd = ~cpu_iorq_n & cpu_m1_n & ~cpu_rd_n;
 
 wire       fa_cs = bflags4[3] && mem && cpu_addr[15:4] == 12'h880;
 
+reg  [7:0] xb_din;
+always @(*) begin
+    xb_din = 8'h00;                                         // unmapped reads: 00
+    if (~cpu_iorq_n & ~cpu_m1_n) xb_din = 8'hFF;            // interrupt acknowledge (Imago): RST 38
+    else if (kff && kprot == 2'd3 && bflags4[6] && cpu_addr >= 16'hC085 && cpu_addr <= 16'hC099) xb_din = fb_prot1(xpc);
+    else if (rom_cs) xb_din = rom_d;
+    else if (ram_cs) xb_din = ram_q;
+    else if (vid_cs) xb_din = vram_q;
+    else if (obj_cs) xb_din = obj_q;
+    else if (im_fg)  xb_din = rc_q;
+    else if (kjc) case (cpu_addr)
+        16'hC900: xb_din = kprot == 2'd1 ? 8'h63 : kprot == 2'd2 ? 8'h6A : 8'h00;
+        16'hE800: xb_din = in2;
+        16'hE801: xb_din = in3;
+        16'hE802: xb_din = in0;
+        16'hE803: xb_din = in1;
+        default:  ;
+    endcase
+    else if (kff) begin
+        if (kprot == 2'd3 && !bflags4[6] && cpu_addr[15:11] == 5'b11001) xb_din = ff_prot(xpc);
+        else if (kprot == 2'd3 && bflags4[6] && cpu_addr >= 16'hC8FB && cpu_addr <= 16'hC900) xb_din = fb_prot2(xpc);
+        else if (cpu_addr == 16'hE000) xb_din = in0;
+        else if (cpu_addr == 16'hE800) xb_din = in1;
+        else if (cpu_addr == 16'hF000) xb_din = in3;
+    end
+    else if (kim) case (cpu_addr)
+        16'hE000: xb_din = in0;
+        16'hE800: xb_din = in1;
+        16'hF000: xb_din = in3;
+        default:  ;
+    endcase
+    else case (cpu_addr)                                    // 119: IN1 bit 7 = VBLANK (active low), polled for timing
+        16'hB000: xb_din = in0;
+        16'hB001: xb_din = {~vblank, in1[6:0]};
+        16'hB002: xb_din = in2;
+        16'hB003: xb_din = in3;
+        default:  ;
+    endcase
+end
+
 always @(*) begin
     cpu_din = 8'hFF;
-    if (io_rd) cpu_din = msh ? (cpu_addr[3:0] == 4'hC && !msh_cs ? ay_dout : 8'hFF) :
+    if (xb) cpu_din = xb_din;
+    else if (io_rd) cpu_din = msh ? (cpu_addr[3:0] == 4'hC && !msh_cs ? ay_dout : 8'hFF) :
                          bflags2[2] && cpu_addr[7:0] == 8'h02 ? ay_dout :
                          bflags8[6] && cpu_addr[7:0] == 8'h01 ? ay_dout :
                          bflags8[7] && cpu_addr[7:0] == 8'h02 ? tp_pip :
@@ -1511,7 +1644,7 @@ galaxian_video video
     .flip_x((bflags7[5] ? ctl_9n[7] : ctl_9n[6]) ^ crt_flip),
     .flip_y((bflags7[5] ? ctl_9n[6] : ctl_9n[7]) ^ crt_flip),
     .crt_flip(crt_flip),
-    .stars_on(ctl_9n[4] & ~bflags[2] & ~mmk),
+    .stars_on(kim | (ctl_9n[4] & ~bflags[2] & ~mmk & ~kn)),
     .bullet_mode(vflags[0]),
     .rgb_gbr(vflags[1]),
     .gfx_packed(vflags[2]),
@@ -1541,6 +1674,16 @@ galaxian_video video
     .dp_bc(dp_bc),
     .gfxbank4(gfxbank4),
     .stars_232(bflags2[5]),
+    .xb(xb),
+    .xmap(xmap),
+    .kn_boggy(vflags2[4]),
+    .kn_cbank(ctl_9n[3:2]),
+    .kn_chbank(kim ? {1'b0, ctl_9n[5]} : ctl_9n[5:4]),
+    .kn_bgc(kn_bgc),
+    .x19_bank(x19_bank),
+    .dma_we(im_dma),
+    .dma_off(cpu_addr[10:0]),
+    .dma_base({im_sbank, im_saddr}),
 
     .cpu_addr(pause ? {hs_address[9] ^ v9x, hs_address[8:0]} : obj_cs ? obj_idx : {cpu_addr[9] ^ v9x, cpu_addr[8:0]}),
     .cpu_dout(pause ? hs_data_in : cpu_dout),
@@ -1551,10 +1694,7 @@ galaxian_video video
 
     .ioctl_addr(ioctl_addr),
     .ioctl_dout(ioctl_dout),
-    .gfx0_we(gfx0_we),
-    .gfx1_we(gfx1_we),
     .gfx2_we(gfx2_we),
-    .gfxh_we(gfxh_we),
     .gfxw_we(gfxw_we),
     .tb_we(rk_tb_we),
     .tb_addr(s26_a[4:0]),
@@ -1569,13 +1709,17 @@ galaxian_video video
     .rcl(rc),
     .rc_h(rc_h),
     .rc_v(rc_v),
-    .rc_addr(cpu_addr[10:0]),
-    .rc_we(wr & rc_vr),
+    .rc_addr(kim ? {2'b10, cpu_addr[9:0]} : {1'b0, cpu_addr[10:0]}),
+    .rc_we(wr & (rc_vr | im_fg)),
     .rc_q(rc_q),
     .rcg_we(rcg_we),
 
     .vr_i(pr_i[6:1]),
     .vr_o(pr_o[6:1]),
+    .vr7_i(pr_i[7]),
+    .vr7_o(pr_o[7]),
+    .vr9_i(pr_i[9]),
+    .vr9_o(pr_o[9]),
     .gr_i(gr_i),
     .gr_o(gr_o),
 
@@ -1610,11 +1754,12 @@ wire zz_w  = mem & ~cpu_wr_n & zz_cs & cpu_addr[9:8] == 2'b00 & cpu_addr[0];
 wire fa_w    = fa_cs & ~cpu_wr_n;
 wire fa_r    = fa_cs & ~cpu_rd_n;
 wire tp_ay   = bflags8[6];
+wire kjc_ay  = mem & ~cpu_wr_n & kjc & (cpu_addr[15:1] == 15'h7C00);
 wire m_bdir  = (msh & ~msh_cs & io_wr & cpu_addr[3:1] == 3'b100) | jb_ay | (bongo & io_wr & cpu_addr[7:1] == 7'd0) | (tp_ay & io_wr & cpu_addr[7:1] == 7'd0) | zz_w |
-               (fa_w & (cpu_addr[3:0] == 4'h3 || cpu_addr[3:0] == 4'hB));
+               (fa_w & (cpu_addr[3:0] == 4'h3 || cpu_addr[3:0] == 4'hB)) | kjc_ay;
 wire m_bc1   = (jb_ay & cpu_addr[8]) | (bongo & io_wr & cpu_addr[7:0] == 8'h00) | (bongo & io_rd & cpu_addr[7:0] == 8'h02) |
                (zz_w & cpu_addr[1]) | (fa_w & cpu_addr[3:0] == 4'h3) | (fa_r & cpu_addr[3:0] == 4'h7) |
-               (tp_ay & (io_wr | io_rd) & cpu_addr[7:0] == 8'h01) |
+               (tp_ay & (io_wr | io_rd) & cpu_addr[7:0] == 8'h01) | (kjc_ay & ~cpu_addr[0]) |
                (msh & ~msh_cs & ((io_wr & cpu_addr[3:0] == 4'h8) | (io_rd & cpu_addr[3:0] == 4'hC)));
 wire ay2_bdir = fa_w & (cpu_addr[3:0] == 4'hC || cpu_addr[3:0] == 4'hE);
 wire ay2_bc1  = (fa_w & cpu_addr[3:0] == 4'hC) | (fa_r & cpu_addr[3:0] == 4'hD);
@@ -1633,7 +1778,7 @@ end
 assign z80sed_0_i.reset_n = ~(reset | watchdog_reset | s26 | m65 | gm_rst);
 assign z80sed_0_i.ce      = ce6 & hcnt[0] & ~pause;
 assign z80sed_0_i.wait_n  = wait_n;
-assign z80sed_0_i.int_n   = bflags9[4] ? cpu_nmi_n : cpu_int_n;
+assign z80sed_0_i.int_n   = bflags9[4] ? cpu_nmi_n : kim ? ~ctl_9n[4] : cpu_int_n;    // Imago: LS259 Q4 = IRQ
 assign z80sed_0_i.nmi_n   = cpu_nmi_n | bflags9[4];
 assign z80sed_0_i.di      = cpu_din;
 assign z80_addr = z80sed_0_o.a;        assign z80_dout = z80sed_0_o.dout;
@@ -1666,7 +1811,9 @@ assign sn76489_0_i.wr_n = ~((wr && m65 && cpu_addr == 16'h8000) || rk_sn_we);
 assign sn76489_0_i.cs_n = 1'b0;
 assign sn76489_0_i.din  = m65 ? {cpu_dout[0], cpu_dout[1], cpu_dout[2], cpu_dout[3], cpu_dout[4], cpu_dout[5], cpu_dout[6], cpu_dout[7]} : s26_d;
 
-assign ay_0_i.rst_n  = ~reset;
+assign ay_0_i.rst    = reset;
+assign ay_0_i.sel    = 1'b1;
+assign ay_0_i.bc2    = 1'b1;
 assign ay_0_i.ce     = ay_cen;
 assign ay_0_i.bdir   = m_bdir;
 assign ay_0_i.bc1    = m_bc1;
@@ -1675,7 +1822,9 @@ assign ay_0_i.ioa_in = in3;
 assign ay_0_i.iob_in = 8'hFF;
 assign ay_dout = ay_0_o.dout;
 
-assign ay_1_i.rst_n  = ~reset;
+assign ay_1_i.rst    = reset;
+assign ay_1_i.sel    = 1'b1;
+assign ay_1_i.bc2    = 1'b1;
 assign ay_1_i.ce     = ay_cen;
 assign ay_1_i.bdir   = ay2_bdir;
 assign ay_1_i.bc1    = ay2_bc1;
@@ -1704,5 +1853,6 @@ assign snd_cmd_we_o = snd_cmd_we;
 assign ppi_din_o    = ppi_din;
 assign snd_ctl_o    = snd_ctl;
 assign sb_cmd_we_o  = wr && sbh && cpu_addr[15:11] == 5'b10001;
+assign xs_cmd_we_o  = wr && (((kff || kim) && cpu_addr == 16'hF800) || (k19 && cpu_addr == 16'hA000));
 
 endmodule

@@ -39,15 +39,15 @@
         <part crc="1b6362be" name="mw2.2e"/>
         <part crc="4fd8ba4b" name="mw2.2f"/>
         <part crc="56879f0d" name="mw2.2h"/>
-        <part repeat="0xC000">00</part>
-        <part crc="c5fa1aa0" name="moon_war_ii_ra20_5f.5f"/>
-        <part repeat="0x1800">00</part>
-        <part crc="a6ccc652" name="moon_war_ii_ra20_5h.5h"/>
-        <part repeat="0x1800">00</part>
+        <part repeat="0x10000">00</part>
         <part crc="99614c6c" name="moonwar_ii_color_6ea1.6e"/>
         <part repeat="0x3FE0">00</part>
         <part crc="c26231eb" name="moon_war_ii_ra20_5c.5c"/>
         <part crc="bb48a646" name="moon_war_ii_ra20_5d.5d"/>
+        <part repeat="0x27000">00</part>
+        <part crc="c5fa1aa0" name="moon_war_ii_ra20_5f.5f"/>
+        <part repeat="0x7800">00</part>
+        <part crc="a6ccc652" name="moon_war_ii_ra20_5h.5h"/>
     </rom>
 
     <!-- Index 1: Config -->

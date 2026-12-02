@@ -40,12 +40,12 @@
         <part crc="50b653c0" name="gc4.a"/>
         <part repeat="0x9400">00</part>
         <part crc="a67da7d2" name="gc5.a"/>
-        <part repeat="0x1C00">00</part>
-        <part crc="7866d2cb" name="gc.h1"/>
-        <part repeat="0x1000">00</part>
-        <part crc="7311a101" name="gc.k1"/>
-        <part repeat="0x1000">00</part>
+        <part repeat="0x5C00">00</part>
         <part crc="7e0b79cb" name="mmi6331.6l"/>
+        <part repeat="0x2BFE0">00</part>
+        <part crc="7866d2cb" name="gc.h1"/>
+        <part repeat="0x7000">00</part>
+        <part crc="7311a101" name="gc.k1"/>
     </rom>
 
     <!-- Index 1: Config -->

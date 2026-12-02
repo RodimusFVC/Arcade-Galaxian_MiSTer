@@ -45,14 +45,14 @@
         <part crc="d915a389" name="e08p_6a.bin"/>
         <part crc="c9245346" name="m08p_7a.bin"/>
         <part crc="797d45c7" name="n08p_8a.bin"/>
-        <part repeat="0xC000">00</part>
+        <part repeat="0x10000">00</part>
+        <part crc="6a0c7d87" name="l06_prom.bin"/>
+        <part repeat="0x2BFE0">00</part>
         <part crc="8313c959" name="h01_1.bin"/>
         <part crc="c26132af" name="h01_2.bin"/>
-        <part repeat="0x1000">00</part>
+        <part repeat="0x7000">00</part>
         <part crc="c9d4537e" name="k01_1.bin"/>
         <part crc="dcc2b33b" name="k01_2.bin"/>
-        <part repeat="0x1000">00</part>
-        <part crc="6a0c7d87" name="l06_prom.bin"/>
     </rom>
 
     <!-- Index 1: Config -->

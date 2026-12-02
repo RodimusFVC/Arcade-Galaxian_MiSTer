@@ -48,12 +48,12 @@
         <part crc="5dd26461" name="jh.8"/>
         <part crc="6651fe93" name="ji.9"/>
         <part crc="12c721b9" name="jj.10"/>
-        <part repeat="0xD800">00</part>
-        <part crc="977e37cf" name="k1.7a"/>
-        <part repeat="0x1800">00</part>
-        <part crc="15e387ce" name="k2.9a"/>
-        <part repeat="0x1800">00</part>
+        <part repeat="0x11800">00</part>
         <part crc="24652bc4" name="mmi6331.7f"/>
+        <part repeat="0x2BFE0">00</part>
+        <part crc="977e37cf" name="k1.7a"/>
+        <part repeat="0x7800">00</part>
+        <part crc="15e387ce" name="k2.9a"/>
     </rom>
 
     <!-- Index 1: Config -->

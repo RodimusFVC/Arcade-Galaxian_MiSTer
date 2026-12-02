@@ -45,16 +45,16 @@
         <part crc="6d475afc" name="5"/>
         <part crc="cbe863d3" name="6"/>
         <part crc="7daef758" name="7"/>
-        <part repeat="0xC800">00</part>
+        <part repeat="0x10800">00</part>
+        <part crc="24652bc4" name="sn74s288n.6l"/>
+        <part repeat="0x2BFE0">00</part>
         <part crc="b2ed320b" name="12"/>
         <part repeat="0x800">00</part>
         <part crc="44a45b72" name="10"/>
-        <part repeat="0x800">00</part>
+        <part repeat="0x6800">00</part>
         <part crc="ab88b2c4" name="11"/>
         <part repeat="0x800">00</part>
         <part crc="fa84659f" name="9"/>
-        <part repeat="0x800">00</part>
-        <part crc="24652bc4" name="sn74s288n.6l"/>
     </rom>
 
     <!-- Index 1: Config -->

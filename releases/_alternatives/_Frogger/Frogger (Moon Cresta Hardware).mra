@@ -39,15 +39,15 @@
         <part crc="ac00b9d9" name="epr-1032.16"/>
         <part crc="bc1d6fbc" name="epr-1033.33"/>
         <part crc="9efe7399" name="epr-1034.34"/>
-        <part repeat="0xC000">00</part>
-        <part crc="05f7d883" name="epr-1037.1h"/>
-        <part repeat="0x1800">00</part>
-        <part crc="658745f8" name="epr-1036.1k"/>
-        <part repeat="0x1800">00</part>
+        <part repeat="0x10000">00</part>
         <part crc="413703bf" name="pr-91.6l"/>
         <part repeat="0x3FE0">00</part>
         <part crc="802843c2" name="epr-1082.42"/>
         <part crc="14e74148" name="epr-1035.43"/>
+        <part repeat="0x26800">00</part>
+        <part crc="05f7d883" name="epr-1037.1h"/>
+        <part repeat="0x7800">00</part>
+        <part crc="658745f8" name="epr-1036.1k"/>
     </rom>
 
     <!-- Index 1: Config -->

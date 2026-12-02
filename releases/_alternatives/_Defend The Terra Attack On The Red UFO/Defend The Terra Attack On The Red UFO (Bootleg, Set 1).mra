@@ -43,12 +43,12 @@
         <part crc="7692069e" name="ru4a"/>
         <part crc="cb648ff3" name="ru5a"/>
         <part crc="e1a9f58e" name="ru6a"/>
-        <part repeat="0xD000">00</part>
-        <part crc="8a422b0d" name="ruhja"/>
-        <part repeat="0x1800">00</part>
-        <part crc="1eb84cb1" name="rukla"/>
-        <part repeat="0x1800">00</part>
+        <part repeat="0x11000">00</part>
         <part crc="c3ac9467" name="6l.bpr"/>
+        <part repeat="0x2BFE0">00</part>
+        <part crc="8a422b0d" name="ruhja"/>
+        <part repeat="0x7800">00</part>
+        <part crc="1eb84cb1" name="rukla"/>
     </rom>
 
     <!-- Index 1: Config -->

@@ -44,12 +44,12 @@
         <part crc="8a80f838" name="for6.bin"/>
         <part crc="41966df4" name="for7.bin"/>
         <part crc="dc58265c" name="for8.bin"/>
-        <part repeat="0xC000">00</part>
-        <part crc="1e2824b1" name="forb.bin"/>
-        <part repeat="0x1800">00</part>
-        <part crc="784319b3" name="fora.bin"/>
-        <part repeat="0x1800">00</part>
+        <part repeat="0x10000">00</part>
         <part crc="fce333c7" name="colr6f.cpu"/>
+        <part repeat="0x2BFE0">00</part>
+        <part crc="1e2824b1" name="forb.bin"/>
+        <part repeat="0x7800">00</part>
+        <part crc="784319b3" name="fora.bin"/>
     </rom>
 
     <!-- Index 1: Config -->

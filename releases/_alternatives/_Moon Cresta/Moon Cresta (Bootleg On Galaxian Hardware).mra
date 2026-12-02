@@ -44,20 +44,20 @@
         <part crc="43f2ab89" name="6"/>
         <part crc="1e9c168c" name="7"/>
         <part crc="5e09da94" name="8"/>
-        <part repeat="0xC000">00</part>
+        <part repeat="0x10000">00</part>
+        <part crc="6a0c7d87" name="l06_prom.bin"/>
+        <part repeat="0x2BFE0">00</part>
         <part crc="528da705" name="1h_1_10.bin"/>
         <part crc="5a4b17ea" name="12.chr" offset="0x0" length="0x200"/>
         <part crc="5a4b17ea" name="12.chr" offset="0x400" length="0x200"/>
         <part crc="5a4b17ea" name="12.chr" offset="0x200" length="0x200"/>
         <part crc="5a4b17ea" name="12.chr" offset="0x600" length="0x200"/>
-        <part repeat="0x1000">00</part>
+        <part repeat="0x7000">00</part>
         <part crc="70df525c" name="9.chr"/>
         <part crc="e0edccbd" name="11.chr" offset="0x0" length="0x200"/>
         <part crc="e0edccbd" name="11.chr" offset="0x400" length="0x200"/>
         <part crc="e0edccbd" name="11.chr" offset="0x200" length="0x200"/>
         <part crc="e0edccbd" name="11.chr" offset="0x600" length="0x200"/>
-        <part repeat="0x1000">00</part>
-        <part crc="6a0c7d87" name="l06_prom.bin"/>
     </rom>
 
     <!-- Index 1: Config -->

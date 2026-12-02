@@ -1,0 +1,80 @@
+<misterromdescription>
+    <name>Boggy '84</name>
+    <region>World</region>
+    <homebrew>no</homebrew>
+    <bootleg>no</bootleg>
+    <version></version>
+    <alternative></alternative>
+    <platform></platform>
+    <series>Boggy '84</series>
+    <year>1983</year>
+    <manufacturer>Kaneko</manufacturer>
+    <category>Shooter</category>
+
+    <setname>boggy84</setname>
+    <parent>boggy84</parent>
+    <mameversion>0289</mameversion>
+    <rbf>Galaxian</rbf>
+    <about></about>
+
+    <resolution>15kHz</resolution>
+    <rotation>vertical (cw)</rotation>
+    <flip>yes</flip>
+
+    <players>2 (alternating)</players>
+    <joystick>8-way</joystick>
+    <special_controls></special_controls>
+    <num_buttons>2</num_buttons>
+    <buttons names="Fire,Button 2,-,-,Coin,Start 1P,Start 2P,Pause,-,-,-" default="A,B,Select,Start,R,L"/>
+
+    <switches default="00,00,00,FF">
+        <dip name="Coin A" bits="16,17" ids="6C/1C,2C/1C,1C/1C,1C/2C" values="3,2,0,1"/>
+        <dip name="Coin B" bits="18,19" ids="6C/1C,2C/1C,1C/1C,1C/2C" values="3,2,0,1"/>
+        <dip name="Lives" bits="20,21" ids="3,5,7,255 (Cheat)"/>
+        <dip name="Unused" bits="22" ids="Off,On"/>
+        <dip name="Cabinet" bits="23" ids="Upright,Cocktail"/>
+        <dip name="Unknown" bits="24" ids="Off,On" values="1,0"/>
+        <dip name="Unknown" bits="25" ids="Off,On" values="1,0"/>
+        <dip name="Unknown" bits="26" ids="Off,On" values="1,0"/>
+        <dip name="Unknown" bits="27" ids="Off,On" values="1,0"/>
+        <dip name="Unknown" bits="28" ids="Off,On" values="1,0"/>
+        <dip name="Unknown" bits="29" ids="Off,On" values="1,0"/>
+        <dip name="Unknown" bits="30" ids="Off,On" values="1,0"/>
+        <dip name="Unknown" bits="31" ids="Off,On" values="1,0"/>
+    </switches>
+
+    <!-- Index 0: ROM -->
+    <rom index="0" md5="none" zip="boggy84.zip">
+        <part crc="722cc0ec" name="p1.d1"/>
+        <part crc="6c096798" name="p2.d2"/>
+        <part crc="9da59104" name="p3.d3"/>
+        <part crc="73ef6807" name="p4.d4"/>
+        <part repeat="0xE000">00</part>
+        <part crc="52b7f445" name="b.e12"/>
+        <part repeat="0x29F00">00</part>
+        <part crc="f4238c68" name="g1.h10"/>
+        <part repeat="0x2000">00</part>
+        <part crc="f3862912" name="r.e10"/>
+        <part repeat="0xF00">00</part>
+        <part crc="02f5f4fa" name="g3.h12"/>
+        <part repeat="0x3000">00</part>
+        <part crc="ce285bd2" name="g2.h11"/>
+        <part repeat="0x2000">00</part>
+        <part crc="80b87220" name="g.e11"/>
+    </rom>
+
+    <!-- Index 1: Config -->
+    <rom index="1">
+        <part>
+            40 90 00 00 00 00 00 FF FF FF 80 80 02 03 80 80
+            11 12 06 13 14 00 05 00 03 04 00 00 01 02 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 84 00 00 03 00 10 00 00 00 00 00 00 00 00 00
+            00 00 00 00
+        </part>
+    </rom>
+
+    <remark>Boggy '84 (Kaneko)</remark>
+    <mratimestamp>20260928000000</mratimestamp>
+</misterromdescription>

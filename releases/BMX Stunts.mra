@@ -43,12 +43,12 @@
         <part crc="ba9b1a69" name="b-mx.6"/>
         <part crc="fa34441a" name="b-mx.7"/>
         <part crc="8bc26d4d" name="b-mx.8"/>
-        <part repeat="0xC000">00</part>
-        <part crc="b6d28b39" name="bmxh.1h"/>
-        <part repeat="0x1000">00</part>
-        <part crc="d221f0aa" name="bmxl.1l"/>
-        <part repeat="0x1000">00</part>
+        <part repeat="0x10000">00</part>
         <part crc="ce3e9306" name="bmx6331.6l"/>
+        <part repeat="0x2BFE0">00</part>
+        <part crc="b6d28b39" name="bmxh.1h"/>
+        <part repeat="0x7000">00</part>
+        <part crc="d221f0aa" name="bmxl.1l"/>
     </rom>
 
     <!-- Index 1: Config -->

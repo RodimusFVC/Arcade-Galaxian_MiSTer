@@ -1,0 +1,83 @@
+<misterromdescription>
+    <name>Fly-Boy</name>
+    <region>World</region>
+    <homebrew>no</homebrew>
+    <bootleg>no</bootleg>
+    <version></version>
+    <alternative></alternative>
+    <platform></platform>
+    <series>Fly-Boy</series>
+    <year>1982</year>
+    <manufacturer>Kaneko</manufacturer>
+    <category>Shooter</category>
+
+    <setname>flyboy</setname>
+    <parent>flyboy</parent>
+    <mameversion>0289</mameversion>
+    <rbf>Galaxian</rbf>
+    <about></about>
+
+    <resolution>15kHz</resolution>
+    <rotation>vertical (cw)</rotation>
+    <flip>yes</flip>
+
+    <players>2 (alternating)</players>
+    <joystick>8-way</joystick>
+    <special_controls></special_controls>
+    <num_buttons>1</num_buttons>
+    <buttons names="Fire,-,-,-,Coin,Start 1P,Start 2P,Pause,-,-,-" default="A,Select,Start,R,L"/>
+
+    <switches default="00,00,FF,00">
+        <dip name="Coin A" bits="24,25" ids="6C/1C,2C/1C,1C/1C,1C/2C" values="3,2,0,1"/>
+        <dip name="Coin B" bits="26,27" ids="6C/1C,2C/1C,1C/1C,1C/2C" values="3,2,0,1"/>
+        <dip name="Lives" bits="28,29" ids="3,5,7,255 (Cheat)"/>
+        <dip name="Invulnerability (Cheat)" bits="30" ids="Off,On"/>
+        <dip name="Cabinet" bits="31" ids="Upright,Cocktail"/>
+    </switches>
+
+    <!-- Index 0: ROM -->
+    <rom index="0" md5="none" zip="flyboy.zip">
+        <part crc="b05aa900" name="flyboy01.cpu"/>
+        <part crc="474867f5" name="flyboy02.cpu"/>
+        <part crc="d2f8f085" name="rom3.cpu"/>
+        <part crc="19e5e15c" name="rom4.cpu"/>
+        <part crc="207551f7" name="flyboy05.cpu"/>
+        <part crc="f5464c72" name="rom6.cpu"/>
+        <part crc="50a1baff" name="rom7.cpu"/>
+        <part crc="fe2ae95d" name="rom8.cpu"/>
+        <part repeat="0xE000">00</part>
+        <part crc="85c05c18" name="blue.7h"/>
+        <part repeat="0x1F00">00</part>
+        <part crc="5d05d1a0" name="rom9.cpu"/>
+        <part crc="7a28005b" name="rom10.cpu"/>
+        <part repeat="0x26000">00</part>
+        <part crc="aeb07260" name="rom14.rom"/>
+        <part crc="a834325b" name="rom17.rom"/>
+        <part crc="ee7ec342" name="rom11.rom"/>
+        <part crc="b801e294" name="red.9h"/>
+        <part repeat="0xF00">00</part>
+        <part crc="719246b1" name="rom16.rom"/>
+        <part crc="00c1c5d2" name="rom19.rom"/>
+        <part crc="fcb33ff4" name="rom13.rom"/>
+        <part repeat="0x1000">00</part>
+        <part crc="c10c7ce2" name="rom15.rom"/>
+        <part crc="2f196c80" name="rom18.rom"/>
+        <part crc="84d03124" name="rom12.rom"/>
+        <part crc="7da063d0" name="green.8h"/>
+    </rom>
+
+    <!-- Index 1: Config -->
+    <rom index="1">
+        <part>
+            60 90 00 00 00 00 FF 00 FF FF 80 80 80 03 80 80
+            11 12 00 13 14 00 05 0D 03 04 0B 0C 01 02 09 0A
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 C4 00 00 03 00 00 40 00 00 00 00 00 00 00 00
+            00 00 00 00
+        </part>
+    </rom>
+
+    <remark>Fly-Boy (Kaneko)</remark>
+    <mratimestamp>20260928000000</mratimestamp>
+</misterromdescription>

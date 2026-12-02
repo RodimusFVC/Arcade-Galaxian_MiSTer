@@ -41,14 +41,14 @@
         <part crc="15748377" name="mcbi.1.10l"/>
         <part crc="dc6752ec" name="b1.2.10l"/>
         <part crc="73a011f0" name="mcbi.3.8l"/>
-        <part repeat="0xD000">00</part>
-        <part crc="0bdfad0e" name="mcbi.5f.5h"/>
-        <part repeat="0x1800">00</part>
-        <part crc="8e062177" name="mcbi.5h.3h"/>
-        <part repeat="0x1800">00</part>
+        <part repeat="0x11000">00</part>
         <part crc="aa1f7f5e" name="mcbi_prom.1k"/>
         <part repeat="0x3FE0">00</part>
         <part crc="7d4085eb" name="mcbi.7_2732.3b"/>
+        <part repeat="0x27000">00</part>
+        <part crc="0bdfad0e" name="mcbi.5f.5h"/>
+        <part repeat="0x7800">00</part>
+        <part crc="8e062177" name="mcbi.5h.3h"/>
     </rom>
 
     <!-- Index 1: Config -->

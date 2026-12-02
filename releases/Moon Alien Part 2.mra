@@ -48,14 +48,14 @@
         <part crc="b7fb763c" name="ali9"/>
         <part crc="b1059179" name="ali10"/>
         <part crc="9e79a1c6" name="ali11"/>
-        <part repeat="0xD400">00</part>
-        <part crc="a1287bf6" name="ali13.1h" offset="0x0" length="0x800"/>
-        <part crc="a1287bf6" name="ali13.1h" offset="0x0" length="0x800"/>
-        <part repeat="0x1000">00</part>
-        <part crc="528f1481" name="ali12.1k" offset="0x0" length="0x800"/>
-        <part crc="528f1481" name="ali12.1k" offset="0x0" length="0x800"/>
-        <part repeat="0x1000">00</part>
+        <part repeat="0x11400">00</part>
         <part crc="c3ac9467" name="6l.bpr"/>
+        <part repeat="0x2BFE0">00</part>
+        <part crc="a1287bf6" name="ali13.1h" offset="0x0" length="0x800"/>
+        <part crc="a1287bf6" name="ali13.1h" offset="0x0" length="0x800"/>
+        <part repeat="0x7000">00</part>
+        <part crc="528f1481" name="ali12.1k" offset="0x0" length="0x800"/>
+        <part crc="528f1481" name="ali12.1k" offset="0x0" length="0x800"/>
     </rom>
 
     <!-- Index 1: Config -->

@@ -19,12 +19,12 @@ module galaxian_vtsnd
 
     output chip_pool_pkg::z80sed_i_t z80sed_1_i,
     input  chip_pool_pkg::z80sed_o_t z80sed_1_o,
-    output chip_pool_pkg::ayr_i_t    ay_0_i,
-    input  chip_pool_pkg::ayio_o_t   ay_0_o,
+    output chip_pool_pkg::ay8910_i_t ay_0_i,
+    input  chip_pool_pkg::ay8910_o_t ay_0_o,
     output       [13:0] rom0_a,
     input         [7:0] rom0_d,
-    output ram_pool_pkg::pram_i_t [8:0] pr_i,
-    input  ram_pool_pkg::pram_o_t [8:0] pr_o
+    output ram_pool_pkg::pram_i_t [9:0] pr_i,
+    input  ram_pool_pkg::pram_o_t [9:0] pr_o
 );
 
 reg [7:0] latch = 8'd0;
@@ -86,11 +86,14 @@ assign pr_i[8].b_d    = 8'd0;
 assign pr_i[8].b_we   = 1'b0;
 assign ram_q = pr_o[8].a_q;
 assign pr_i[7:0] = '0;
+assign pr_i[9]   = '0;
 
 wire ay_data_w = ~wr_n & io & addr[7:0] == 8'h80;
 wire ay_addr_w = ~wr_n & io & addr[7:0] == 8'hC0;
 
-assign ay_0_i.rst_n  = ~reset;
+assign ay_0_i.rst    = reset;
+assign ay_0_i.sel    = 1'b1;
+assign ay_0_i.bc2    = 1'b1;
 assign ay_0_i.ce     = cen & ~pause;
 assign ay_0_i.bdir   = ay_addr_w | ay_data_w;
 assign ay_0_i.bc1    = ay_addr_w;

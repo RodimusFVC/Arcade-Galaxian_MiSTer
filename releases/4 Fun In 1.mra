@@ -60,20 +60,22 @@
         <part crc="18484f9b" name="rom1b"/>
         <part crc="7eab5670" name="rom2h"/>
         <part crc="44565ac5" name="rom2i"/>
+        <part repeat="0x4000">00</part>
+        <part crc="6a0c7d87" name="6l.bpr"/>
+        <part repeat="0x2BFE0">00</part>
         <part crc="7e6495af" name="rom4b" offset="0x800" length="0x800"/>
         <part crc="3355d46d" name="rom4c" offset="0x0" length="0x800"/>
         <part crc="bbdddb65" name="rom4d" offset="0x800" length="0x800"/>
         <part crc="0cb9e297" name="rom4e" offset="0x800" length="0x800"/>
-        <part crc="7475f72f" name="rom3b" offset="0x800" length="0x800"/>
-        <part crc="ac755a25" name="rom3c" offset="0x0" length="0x800"/>
-        <part crc="91a00204" name="rom3d" offset="0x800" length="0x800"/>
-        <part crc="a1fe77f9" name="rom3e" offset="0x800" length="0x800"/>
-        <part crc="6a0c7d87" name="6l.bpr"/>
-        <part repeat="0xFFE0">00</part>
         <part crc="7e6495af" name="rom4b" offset="0x0" length="0x800"/>
         <part crc="3355d46d" name="rom4c" offset="0x0" length="0x800"/>
         <part crc="bbdddb65" name="rom4d" offset="0x0" length="0x800"/>
         <part crc="0cb9e297" name="rom4e" offset="0x0" length="0x800"/>
+        <part repeat="0x4000">00</part>
+        <part crc="7475f72f" name="rom3b" offset="0x800" length="0x800"/>
+        <part crc="ac755a25" name="rom3c" offset="0x0" length="0x800"/>
+        <part crc="91a00204" name="rom3d" offset="0x800" length="0x800"/>
+        <part crc="a1fe77f9" name="rom3e" offset="0x800" length="0x800"/>
         <part crc="7475f72f" name="rom3b" offset="0x0" length="0x800"/>
         <part crc="ac755a25" name="rom3c" offset="0x0" length="0x800"/>
         <part crc="91a00204" name="rom3d" offset="0x0" length="0x800"/>

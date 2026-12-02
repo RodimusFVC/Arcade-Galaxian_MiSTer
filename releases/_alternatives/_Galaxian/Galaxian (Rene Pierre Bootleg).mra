@@ -42,12 +42,12 @@
         <part crc="4c7031c0" name="6.7h"/>
         <part crc="097d92a2" name="7.7f"/>
         <part crc="5341d75a" name="3.7l"/>
-        <part repeat="0xD800">00</part>
-        <part crc="b8629cc6" name="2.1j"/>
-        <part repeat="0x1800">00</part>
-        <part crc="6d42351c" name="1.1l"/>
-        <part repeat="0x1800">00</part>
+        <part repeat="0x11800">00</part>
         <part crc="c3ac9467" name="6l.bpr"/>
+        <part repeat="0x2BFE0">00</part>
+        <part crc="b8629cc6" name="2.1j"/>
+        <part repeat="0x7800">00</part>
+        <part crc="6d42351c" name="1.1l"/>
     </rom>
 
     <!-- Index 1: Config -->

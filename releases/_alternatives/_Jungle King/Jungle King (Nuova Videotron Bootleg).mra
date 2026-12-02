@@ -41,14 +41,15 @@
         <part crc="c4ce5fa6" name="ta_2"/>
         <part crc="ce8dcf52" name="ta_3"/>
         <part crc="b071be55" name="ta_4"/>
-        <part repeat="0x8000">00</part>
-        <part crc="b53c7225" name="ta_16"/>
-        <part crc="2631fd84" name="ta_15"/>
+        <part repeat="0xC000">00</part>
         <part crc="3da9cccb" name="ic10"/>
         <part repeat="0x3FE0">00</part>
         <part crc="9ee7fb71" name="ta_12"/>
-        <part repeat="0xA000">00</part>
+        <part repeat="0x26000">00</part>
+        <part crc="b53c7225" name="ta_16"/>
         <part crc="bda72f7c" name="ta_14"/>
+        <part repeat="0x4000">00</part>
+        <part crc="2631fd84" name="ta_15"/>
         <part crc="50e120fb" name="ta_13"/>
     </rom>
 

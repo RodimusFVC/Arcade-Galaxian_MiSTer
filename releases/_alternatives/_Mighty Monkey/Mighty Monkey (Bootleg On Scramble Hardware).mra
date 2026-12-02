@@ -46,12 +46,15 @@
         <part crc="e492a40c" name="mm6"/>
         <part crc="5339928d" name="mm7"/>
         <part crc="eee7a12e" name="mm8"/>
-        <part crc="4af47337" name="mmgfx1"/>
-        <part crc="def47da8" name="mmgfx2"/>
+        <part repeat="0x4000">00</part>
         <part crc="4e3caeab" name="c01s.6e"/>
         <part repeat="0x3FE0">00</part>
         <part crc="2d14c527" name="mmsound1"/>
         <part crc="35ed0f96" name="mmsnd2a"/>
+        <part repeat="0x26000">00</part>
+        <part crc="4af47337" name="mmgfx1"/>
+        <part repeat="0x6000">00</part>
+        <part crc="def47da8" name="mmgfx2"/>
     </rom>
 
     <!-- Index 1: Config -->

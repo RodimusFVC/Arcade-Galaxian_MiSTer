@@ -44,14 +44,14 @@
         <part crc="3a4b62d9" name="eg6"/>
         <part crc="22415271" name="eg7"/>
         <part crc="7b9cc105" name="eg8"/>
-        <part repeat="0xC000">00</part>
+        <part repeat="0x10000">00</part>
+        <part crc="6a0c7d87" name="prom_6331.10f"/>
+        <part repeat="0x2BFE0">00</part>
         <part crc="fb0f1f81" name="eg_2b"/>
         <part crc="13932a15" name="eg_4b"/>
-        <part repeat="0x1000">00</part>
+        <part repeat="0x7000">00</part>
         <part crc="631ebb5a" name="eg_1b"/>
         <part crc="24cfd145" name="eg_3b"/>
-        <part repeat="0x1000">00</part>
-        <part crc="6a0c7d87" name="prom_6331.10f"/>
     </rom>
 
     <!-- Index 1: Config -->

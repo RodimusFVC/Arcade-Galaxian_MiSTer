@@ -47,12 +47,12 @@
         <part crc="16144658" name="gal07eg.ic11"/>
         <part crc="901894cc" name="gal08.ic12"/>
         <part crc="5876f695" name="gal09.ic13"/>
-        <part repeat="0xD800">00</part>
-        <part crc="39fb43a4" name="galaxian.1h"/>
-        <part repeat="0x1800">00</part>
-        <part crc="7e3f56a2" name="galaxian.1k"/>
-        <part repeat="0x1800">00</part>
+        <part repeat="0x11800">00</part>
         <part crc="c3ac9467" name="6l.bpr"/>
+        <part repeat="0x2BFE0">00</part>
+        <part crc="39fb43a4" name="galaxian.1h"/>
+        <part repeat="0x7800">00</part>
+        <part crc="7e3f56a2" name="galaxian.1k"/>
     </rom>
 
     <!-- Index 1: Config -->

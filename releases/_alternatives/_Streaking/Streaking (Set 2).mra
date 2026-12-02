@@ -44,16 +44,16 @@
         <part crc="c22fe6c2" name="6st.bin"/>
         <part crc="9cd7869a" name="7st.bin"/>
         <part crc="5e750ad3" name="8st.bin"/>
-        <part repeat="0xC000">00</part>
+        <part repeat="0x10000">00</part>
+        <part crc="bce79607" name="sk.bpr"/>
+        <part repeat="0x2BFE0">00</part>
         <part crc="cddd8924" name="11.bin"/>
         <part repeat="0x800">00</part>
         <part crc="6a2a8a0f" name="9.bin"/>
-        <part repeat="0x800">00</part>
+        <part repeat="0x6800">00</part>
         <part crc="10cda095" name="12.bin"/>
         <part repeat="0x800">00</part>
         <part crc="3563dfbe" name="10.bin"/>
-        <part repeat="0x800">00</part>
-        <part crc="bce79607" name="sk.bpr"/>
     </rom>
 
     <!-- Index 1: Config -->

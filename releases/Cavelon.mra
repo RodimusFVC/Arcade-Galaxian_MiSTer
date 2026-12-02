@@ -39,14 +39,16 @@
         <part crc="a3b353ac" name="2.bin"/>
         <part crc="3f62efd6" name="1.bin"/>
         <part crc="39d74e4e" name="3.bin"/>
-        <part repeat="0xA000">00</part>
-        <part crc="d44fcd6f" name="h.bin" offset="0x0" length="0x1000"/>
-        <part crc="d44fcd6f" name="h.bin" offset="0x0" length="0x1000"/>
-        <part crc="59bc7f9e" name="k.bin" offset="0x0" length="0x1000"/>
-        <part crc="59bc7f9e" name="k.bin" offset="0x0" length="0x1000"/>
+        <part repeat="0xE000">00</part>
         <part crc="d133356b" name="cavelon.clr"/>
         <part repeat="0x3FE0">00</part>
         <part crc="f58dcf55" name="1c_snd.bin"/>
+        <part repeat="0x27800">00</part>
+        <part crc="d44fcd6f" name="h.bin" offset="0x0" length="0x1000"/>
+        <part crc="d44fcd6f" name="h.bin" offset="0x0" length="0x1000"/>
+        <part repeat="0x6000">00</part>
+        <part crc="59bc7f9e" name="k.bin" offset="0x0" length="0x1000"/>
+        <part crc="59bc7f9e" name="k.bin" offset="0x0" length="0x1000"/>
     </rom>
 
     <!-- Index 1: Config -->

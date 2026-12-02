@@ -65,13 +65,15 @@
         <part crc="b5b2981d" name="dfp.bin" offset="0x3C00" length="0x400"/>
         <part crc="b5b2981d" name="dfp.bin" offset="0x2000" length="0x400"/>
         <part crc="b5b2981d" name="dfp.bin" offset="0x2400" length="0x400"/>
-        <part repeat="0xC000">00</part>
-        <part crc="8adc3de0" name="df1.bin" offset="0x1000" length="0x1000"/>
-        <part crc="8adc3de0" name="df1.bin" offset="0x0" length="0x1000"/>
-        <part crc="6d95ec35" name="df2.bin" offset="0x1000" length="0x1000"/>
-        <part crc="6d95ec35" name="df2.bin" offset="0x0" length="0x1000"/>
+        <part repeat="0x10000">00</part>
         <part crc="3110ddae" name="top.clr"/>
         <part crc="0f0782af" name="bot.clr"/>
+        <part repeat="0x2BFC0">00</part>
+        <part crc="8adc3de0" name="df1.bin" offset="0x1000" length="0x1000"/>
+        <part crc="8adc3de0" name="df1.bin" offset="0x0" length="0x1000"/>
+        <part repeat="0x6000">00</part>
+        <part crc="6d95ec35" name="df2.bin" offset="0x1000" length="0x1000"/>
+        <part crc="6d95ec35" name="df2.bin" offset="0x0" length="0x1000"/>
     </rom>
 
     <!-- Index 1: Config -->

@@ -40,16 +40,16 @@
         <part crc="bcd02aa7" name="4.h2"/>
         <part crc="b11b36f7" name="5.j2"/>
         <part crc="a239048a" name="6.l2"/>
-        <part repeat="0xD000">00</part>
-        <part crc="05f7d883" name="bl7h"/>
-        <part repeat="0x1800">00</part>
-        <part crc="658745f8" name="bl8h"/>
-        <part repeat="0x1800">00</part>
+        <part repeat="0x11000">00</part>
         <part crc="a35ec965" name="n82s123.bin"/>
         <part repeat="0x3FE0">00</part>
         <part crc="b4c2180e" name="top7.c5"/>
         <part crc="a1aae0bc" name="b.bin"/>
         <part crc="9d88fd0a" name="c.bin"/>
+        <part repeat="0x26800">00</part>
+        <part crc="05f7d883" name="bl7h"/>
+        <part repeat="0x7800">00</part>
+        <part crc="658745f8" name="bl8h"/>
     </rom>
 
     <!-- Index 1: Config -->

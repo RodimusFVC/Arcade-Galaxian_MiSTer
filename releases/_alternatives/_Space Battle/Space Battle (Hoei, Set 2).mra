@@ -48,20 +48,20 @@
         <part crc="d88f86cc" name="4764.4k" offset="0x0" length="0x800"/>
         <part crc="bf237239" name="s2-h.5j"/>
         <part crc="b24a7a88" name="i.1h"/>
-        <part repeat="0xA800">00</part>
-        <part crc="df47d042" name="b.15j"/>
-        <part crc="5f08bd01" name="d.14j"/>
-        <part crc="ac234ff4" name="f.13j"/>
-        <part repeat="0x800">00</part>
-        <part crc="8e05141f" name="a.15k"/>
-        <part crc="c15ac36f" name="c.14k"/>
-        <part crc="a7bb7c92" name="e.13k"/>
-        <part repeat="0x800">00</part>
+        <part repeat="0xE800">00</part>
         <part crc="6a0c7d87" name="colrom.bin"/>
-        <part repeat="0x9FE0">00</part>
+        <part repeat="0x7FE0">00</part>
         <part crc="21968996" name="sound_h.ic3"/>
         <part repeat="0x800">00</part>
         <part crc="74383aac" name="sound_h.ic1"/>
+        <part repeat="0x22000">00</part>
+        <part crc="df47d042" name="b.15j"/>
+        <part crc="5f08bd01" name="d.14j"/>
+        <part crc="ac234ff4" name="f.13j"/>
+        <part repeat="0x6800">00</part>
+        <part crc="8e05141f" name="a.15k"/>
+        <part crc="c15ac36f" name="c.14k"/>
+        <part crc="a7bb7c92" name="e.13k"/>
     </rom>
 
     <!-- Index 1: Config -->

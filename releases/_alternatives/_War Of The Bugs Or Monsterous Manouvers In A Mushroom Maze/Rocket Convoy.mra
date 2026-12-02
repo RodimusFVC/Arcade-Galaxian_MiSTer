@@ -41,12 +41,12 @@
         <part crc="822749cb" name="center_3.bin"/>
         <part crc="f9dda0ed" name="center_4.bin"/>
         <part crc="c986ff34" name="center_5.bin"/>
-        <part repeat="0xB000">00</part>
-        <part crc="a59a9f3f" name="center_c1.9a"/>
-        <part repeat="0x1800">00</part>
-        <part crc="9b75b40a" name="center_c2.7a"/>
-        <part repeat="0x1800">00</part>
+        <part repeat="0xF000">00</part>
         <part crc="25c79518" name="mmi6331.7f"/>
+        <part repeat="0x2BFE0">00</part>
+        <part crc="a59a9f3f" name="center_c1.9a"/>
+        <part repeat="0x7800">00</part>
+        <part crc="9b75b40a" name="center_c2.7a"/>
     </rom>
 
     <!-- Index 1: Config -->

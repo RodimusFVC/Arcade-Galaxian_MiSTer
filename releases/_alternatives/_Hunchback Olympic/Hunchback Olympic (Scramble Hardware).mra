@@ -44,16 +44,16 @@
         <part crc="6e982609" name="hncholym.2l"/>
         <part crc="b9141914" name="hncholym.2m"/>
         <part crc="ca37b55b" name="hncholym.2p"/>
-        <part repeat="0xC000">00</part>
-        <part crc="75ad3542" name="hncholym.5f"/>
-        <part repeat="0x1000">00</part>
-        <part crc="6fec9dd3" name="hncholym.5h"/>
-        <part repeat="0x1000">00</part>
+        <part repeat="0x10000">00</part>
         <part crc="4e3caeab" name="prom.6e"/>
         <part repeat="0xE0">00</part>
         <part crc="d461a48b" name="82s147.1a" offset="0x0" length="0x40"/>
         <part repeat="0x3EC0">00</part>
         <part crc="e7758775" name="hncholym.5c"/>
+        <part repeat="0x27800">00</part>
+        <part crc="75ad3542" name="hncholym.5f"/>
+        <part repeat="0x7000">00</part>
+        <part crc="6fec9dd3" name="hncholym.5h"/>
     </rom>
 
     <!-- Index 1: Config -->

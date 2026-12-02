@@ -45,14 +45,14 @@
         <part crc="d915a389" name="sb6"/>
         <part crc="c9245346" name="sb7"/>
         <part crc="e59ff1ae" name="sb8"/>
-        <part repeat="0xC000">00</part>
+        <part repeat="0x10000">00</part>
+        <part crc="c3ac9467" name="6l.bpr"/>
+        <part repeat="0x2BFE0">00</part>
         <part crc="8313c959" name="sb12"/>
         <part crc="c26132af" name="sb14"/>
-        <part repeat="0x1000">00</part>
+        <part repeat="0x7000">00</part>
         <part crc="c9d4537e" name="sb11"/>
         <part crc="92454380" name="sb13"/>
-        <part repeat="0x1000">00</part>
-        <part crc="c3ac9467" name="6l.bpr"/>
     </rom>
 
     <!-- Index 1: Config -->

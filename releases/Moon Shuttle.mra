@@ -44,17 +44,17 @@
         <part crc="c8b8a368" name="my03"/>
         <part crc="b6aeee6e" name="my02"/>
         <part crc="def82adc" name="my01"/>
-        <part repeat="0xB000">00</part>
-        <part crc="3601b380" name="my09"/>
-        <part crc="b659e932" name="my11"/>
-        <part repeat="0x800">00</part>
-        <part crc="992b06cd" name="my08"/>
-        <part crc="d860e6ce" name="my10"/>
-        <part repeat="0x800">00</part>
+        <part repeat="0xF000">00</part>
         <part crc="ea0d1af0" name="mscprom1.bin"/>
         <part repeat="0x7FE0">00</part>
         <part crc="522a2920" name="my07"/>
         <part crc="466415f2" name="my06"/>
+        <part repeat="0x22000">00</part>
+        <part crc="3601b380" name="my09"/>
+        <part crc="b659e932" name="my11"/>
+        <part repeat="0x6800">00</part>
+        <part crc="992b06cd" name="my08"/>
+        <part crc="d860e6ce" name="my10"/>
     </rom>
 
     <!-- Index 1: Config -->

@@ -42,15 +42,15 @@
         <part crc="e6e96826" name="amidar.2e"/>
         <part crc="3656be6f" name="amidar.2f"/>
         <part crc="1be170bd" name="amidar.2h"/>
-        <part repeat="0xC000">00</part>
-        <part crc="5e51e84d" name="amidar.5f"/>
-        <part repeat="0x1800">00</part>
-        <part crc="2f7f1c30" name="amidar.5h"/>
-        <part repeat="0x1800">00</part>
+        <part repeat="0x10000">00</part>
         <part crc="f940dcc3" name="amidar.clr"/>
         <part repeat="0x3FE0">00</part>
         <part crc="c4b66ae4" name="amidar.5c"/>
         <part crc="806785af" name="amidar.5d"/>
+        <part repeat="0x26000">00</part>
+        <part crc="5e51e84d" name="amidar.5f"/>
+        <part repeat="0x7800">00</part>
+        <part crc="2f7f1c30" name="amidar.5h"/>
     </rom>
 
     <!-- Index 1: Config -->

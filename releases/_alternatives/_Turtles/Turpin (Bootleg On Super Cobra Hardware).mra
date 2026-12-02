@@ -40,15 +40,15 @@
         <part crc="62291652" name="t4.bin"/>
         <part crc="804118e8" name="t5.bin"/>
         <part crc="8024f678" name="t2.bin"/>
-        <part repeat="0xB000">00</part>
-        <part crc="e5999d52" name="tur.4f"/>
-        <part repeat="0x1800">00</part>
-        <part crc="c3ffd655" name="tur.5f"/>
-        <part repeat="0x1800">00</part>
+        <part repeat="0xF000">00</part>
         <part crc="f3ef02dd" name="turtles.clr"/>
         <part repeat="0x3FE0">00</part>
         <part crc="c97ed8ab" name="8tur.bin"/>
         <part crc="af5fc43c" name="5tur.bin"/>
+        <part repeat="0x26000">00</part>
+        <part crc="e5999d52" name="tur.4f"/>
+        <part repeat="0x7800">00</part>
+        <part crc="c3ffd655" name="tur.5f"/>
     </rom>
 
     <!-- Index 1: Config -->

@@ -45,14 +45,14 @@
         <part crc="f157a8db" name="pe04.rom"/>
         <part crc="75085cb6" name="pe03.rom"/>
         <part crc="797d45c7" name="pe02.rom"/>
-        <part repeat="0xC000">00</part>
+        <part repeat="0x10000">00</part>
+        <part crc="25c79518" name="uniwars.clr"/>
+        <part repeat="0x2BFE0">00</part>
         <part crc="012941e0" name="pe07.rom"/>
         <part crc="c26132af" name="pe09.rom"/>
-        <part repeat="0x1000">00</part>
+        <part repeat="0x7000">00</part>
         <part crc="fc8b58fd" name="pe06.rom"/>
         <part crc="dcc2b33b" name="pe08.rom"/>
-        <part repeat="0x1000">00</part>
-        <part crc="25c79518" name="uniwars.clr"/>
     </rom>
 
     <!-- Index 1: Config -->

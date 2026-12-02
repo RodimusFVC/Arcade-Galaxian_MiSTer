@@ -42,15 +42,15 @@
         <part crc="249ee040" name="2j"/>
         <part crc="c7d2e608" name="2l"/>
         <part crc="bc4bc5b1" name="2m"/>
-        <part repeat="0x9000">00</part>
-        <part crc="61f137e7" name="5f"/>
-        <part repeat="0x1800">00</part>
-        <part crc="5581de5f" name="5h"/>
-        <part repeat="0x1800">00</part>
+        <part repeat="0xD000">00</part>
         <part crc="1108b816" name="ltprom"/>
         <part repeat="0x3FE0">00</part>
         <part crc="b899be2a" name="5c"/>
         <part crc="6907af31" name="5d"/>
+        <part repeat="0x27000">00</part>
+        <part crc="61f137e7" name="5f"/>
+        <part repeat="0x7800">00</part>
+        <part crc="5581de5f" name="5h"/>
     </rom>
 
     <!-- Index 1: Config -->

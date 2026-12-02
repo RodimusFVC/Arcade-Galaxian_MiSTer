@@ -43,16 +43,16 @@
         <part crc="75f274bb" name="u98.6"/>
         <part crc="497fd8d0" name="u114.7"/>
         <part crc="3d4cd59f" name="u133.8"/>
-        <part repeat="0xD000">00</part>
-        <part crc="279789d0" name="u72.1"/>
-        <part repeat="0x1800">00</part>
-        <part crc="c5dc627f" name="u101.2"/>
-        <part repeat="0x1800">00</part>
+        <part repeat="0x11000">00</part>
         <part crc="4e3caeab" name="c01s.6e"/>
         <part repeat="0x3FE0">00</part>
         <part crc="bb5968b9" name="u39.9"/>
         <part crc="75fd7720" name="u51.10"/>
         <part crc="72a492da" name="u78.11"/>
+        <part repeat="0x26800">00</part>
+        <part crc="279789d0" name="u72.1"/>
+        <part repeat="0x7800">00</part>
+        <part crc="c5dc627f" name="u101.2"/>
     </rom>
 
     <!-- Index 1: Config -->

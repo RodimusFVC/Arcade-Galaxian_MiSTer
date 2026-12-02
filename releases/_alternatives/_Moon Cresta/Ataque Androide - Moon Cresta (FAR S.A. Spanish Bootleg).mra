@@ -45,20 +45,20 @@
         <part crc="2a9c3f13" name="ataque_androide_6.bin"/>
         <part crc="eafd4d02" name="ataque_androide_7.bin"/>
         <part crc="6e614bd6" name="ataque_androide_8.bin"/>
-        <part repeat="0xC000">00</part>
+        <part repeat="0x10000">00</part>
+        <part crc="6a0c7d87" name="ataque_androide_p.bin"/>
+        <part repeat="0x2BFE0">00</part>
         <part crc="528da705" name="ataque_androide_d.bin"/>
         <part crc="5a4b17ea" name="ataque_androide_c.bin" offset="0x0" length="0x200"/>
         <part crc="5a4b17ea" name="ataque_androide_c.bin" offset="0x400" length="0x200"/>
         <part crc="5a4b17ea" name="ataque_androide_c.bin" offset="0x200" length="0x200"/>
         <part crc="5a4b17ea" name="ataque_androide_c.bin" offset="0x600" length="0x200"/>
-        <part repeat="0x1000">00</part>
+        <part repeat="0x7000">00</part>
         <part crc="4e79ff6b" name="ataque_androide_b.bin"/>
         <part crc="e0edccbd" name="ataque_androide_a.bin" offset="0x0" length="0x200"/>
         <part crc="e0edccbd" name="ataque_androide_a.bin" offset="0x400" length="0x200"/>
         <part crc="e0edccbd" name="ataque_androide_a.bin" offset="0x200" length="0x200"/>
         <part crc="e0edccbd" name="ataque_androide_a.bin" offset="0x600" length="0x200"/>
-        <part repeat="0x1000">00</part>
-        <part crc="6a0c7d87" name="ataque_androide_p.bin"/>
     </rom>
 
     <!-- Index 1: Config -->

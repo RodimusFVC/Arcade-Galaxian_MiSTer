@@ -42,15 +42,15 @@
         <part crc="66ae3320" name="a2.9l"/>
         <part crc="c369b877" name="a3.8l"/>
         <part crc="2194a1d3" name="a4.7l"/>
-        <part repeat="0xC000">00</part>
-        <part crc="2082ad0a" name="a6.3h"/>
-        <part repeat="0x1800">00</part>
-        <part crc="3029f94f" name="a5.5h"/>
-        <part repeat="0x1800">00</part>
+        <part repeat="0x10000">00</part>
         <part crc="01004d3f" name="sn74s288n.1k"/>
         <part repeat="0x3FE0">00</part>
         <part crc="8ca7b750" name="a7.3b"/>
         <part crc="9b5bdc0a" name="a8.4b"/>
+        <part repeat="0x26000">00</part>
+        <part crc="2082ad0a" name="a6.3h"/>
+        <part repeat="0x7800">00</part>
+        <part crc="3029f94f" name="a5.5h"/>
     </rom>
 
     <!-- Index 1: Config -->

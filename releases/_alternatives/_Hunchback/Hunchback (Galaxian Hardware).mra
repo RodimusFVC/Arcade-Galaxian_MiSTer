@@ -44,12 +44,12 @@
         <part crc="b016fd15" name="gal_hb_6"/>
         <part crc="d2731d27" name="gal_hb_7"/>
         <part crc="e4b1a666" name="gal_hb_8"/>
-        <part repeat="0xC000">00</part>
-        <part crc="3977650e" name="gal_hb_kl"/>
-        <part repeat="0x1800">00</part>
-        <part crc="db489c3d" name="gal_hb_hj"/>
-        <part repeat="0x1800">00</part>
+        <part repeat="0x10000">00</part>
         <part crc="cbff6762" name="gal_hb_cp"/>
+        <part repeat="0x2BFE0">00</part>
+        <part crc="3977650e" name="gal_hb_kl"/>
+        <part repeat="0x7800">00</part>
+        <part crc="db489c3d" name="gal_hb_hj"/>
     </rom>
 
     <!-- Index 1: Config -->

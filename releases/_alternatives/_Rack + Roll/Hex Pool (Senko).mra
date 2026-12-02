@@ -50,14 +50,15 @@
         <part crc="2ca8018d" name="rom.4l" offset="0x1000" length="0x1000"/>
         <part crc="2ca8018d" name="rom.4l" offset="0x2000" length="0x1000"/>
         <part crc="2ca8018d" name="rom.4l" offset="0x3000" length="0x1000"/>
-        <part repeat="0xC000">00</part>
-        <part crc="7e257e80" name="rom.1m" offset="0x0" length="0x2000"/>
-        <part crc="c5f0851e" name="rom.1l" offset="0x0" length="0x2000"/>
+        <part repeat="0x10000">00</part>
         <part crc="deb2fcf4" name="82s123.11r"/>
         <part repeat="0xE0">00</part>
         <part crc="cf496b1e" name="82s147.5pr" offset="0x0" length="0x40"/>
-        <part repeat="0xFEC0">00</part>
+        <part repeat="0x2BEC0">00</part>
+        <part crc="7e257e80" name="rom.1m" offset="0x0" length="0x2000"/>
         <part crc="7e257e80" name="rom.1m" offset="0x2000" length="0x2000"/>
+        <part repeat="0x4000">00</part>
+        <part crc="c5f0851e" name="rom.1l" offset="0x0" length="0x2000"/>
         <part crc="c5f0851e" name="rom.1l" offset="0x2000" length="0x2000"/>
     </rom>
 

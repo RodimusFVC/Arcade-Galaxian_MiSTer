@@ -42,12 +42,12 @@
         <part crc="4c7031c0" name="k7.7k"/>
         <part crc="9471cdd3" name="l7.7l"/>
         <part crc="5766c95b" name="m7.7m"/>
-        <part repeat="0xD800">00</part>
-        <part crc="977e37cf" name="kl1.1kl"/>
-        <part repeat="0x1800">00</part>
-        <part crc="d0ba22c9" name="hj1.1hj"/>
-        <part repeat="0x1800">00</part>
+        <part repeat="0x11800">00</part>
         <part crc="c3ac9467" name="6331-1j.6l"/>
+        <part repeat="0x2BFE0">00</part>
+        <part crc="977e37cf" name="kl1.1kl"/>
+        <part repeat="0x7800">00</part>
+        <part crc="d0ba22c9" name="hj1.1hj"/>
     </rom>
 
     <!-- Index 1: Config -->

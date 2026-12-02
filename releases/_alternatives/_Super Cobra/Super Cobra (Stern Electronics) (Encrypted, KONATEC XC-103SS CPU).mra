@@ -42,16 +42,16 @@
         <part crc="8762735b" name="super cobra ra1 2h 1981.2h"/>
         <part crc="5648f404" name="super cobra ra1 2j 1981.2j"/>
         <part crc="34476cc3" name="super cobra ra1 2l 1981.2l"/>
-        <part repeat="0xA000">00</part>
-        <part crc="64d113b4" name="super cobra ra1 5f 1981.5f"/>
-        <part repeat="0x1800">00</part>
-        <part crc="a96316d3" name="super cobra ra1 5h 1981.5h"/>
-        <part repeat="0x1800">00</part>
+        <part repeat="0xE000">00</part>
         <part crc="fd35c561" name="ss1.6e"/>
         <part repeat="0x3FE0">00</part>
         <part crc="deeb0dd3" name="super cobra ra1 5c 1981.5c"/>
         <part crc="872c1a74" name="super cobra ra1 5d 1981.5d"/>
         <part crc="ccd7a110" name="super cobra ra1 5e 1981.5e"/>
+        <part repeat="0x26800">00</part>
+        <part crc="64d113b4" name="super cobra ra1 5f 1981.5f"/>
+        <part repeat="0x7800">00</part>
+        <part crc="a96316d3" name="super cobra ra1 5h 1981.5h"/>
     </rom>
 
     <!-- Index 1: Config -->

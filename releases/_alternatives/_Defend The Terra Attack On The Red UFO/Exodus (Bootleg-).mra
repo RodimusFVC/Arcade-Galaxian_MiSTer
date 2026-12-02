@@ -45,12 +45,12 @@
         <part crc="994a90c4" name="exodus9.bin"/>
         <part crc="fbd11187" name="exodus10.bin"/>
         <part crc="fd07d811" name="exodus11.bin"/>
-        <part repeat="0xC800">00</part>
-        <part crc="b34c7cb4" name="exodus5.bin"/>
-        <part repeat="0x1800">00</part>
-        <part crc="50a2d447" name="exodus6.bin"/>
-        <part repeat="0x1800">00</part>
+        <part repeat="0x10800">00</part>
         <part crc="6a0c7d87" name="l06_prom.bin"/>
+        <part repeat="0x2BFE0">00</part>
+        <part crc="b34c7cb4" name="exodus5.bin"/>
+        <part repeat="0x7800">00</part>
+        <part crc="50a2d447" name="exodus6.bin"/>
     </rom>
 
     <!-- Index 1: Config -->

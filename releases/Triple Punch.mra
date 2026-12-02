@@ -41,12 +41,12 @@
         <part crc="c03ddc49" name="triplep.2h"/>
         <part crc="e83ca6b5" name="triplep.2k"/>
         <part crc="982cc3b9" name="triplep.2l"/>
-        <part repeat="0xC000">00</part>
-        <part crc="d51cbd6f" name="triplep.5f"/>
-        <part repeat="0x1800">00</part>
-        <part crc="f21c0059" name="triplep.5h"/>
-        <part repeat="0x1800">00</part>
+        <part repeat="0x10000">00</part>
         <part crc="624f75df" name="tripprom.6e"/>
+        <part repeat="0x2BFE0">00</part>
+        <part crc="d51cbd6f" name="triplep.5f"/>
+        <part repeat="0x7800">00</part>
+        <part crc="f21c0059" name="triplep.5h"/>
     </rom>
 
     <!-- Index 1: Config -->

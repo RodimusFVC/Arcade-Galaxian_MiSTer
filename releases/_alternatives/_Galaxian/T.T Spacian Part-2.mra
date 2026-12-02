@@ -42,12 +42,12 @@
         <part crc="ddeabdae" name="an3.7h"/>
         <part crc="232dd045" name="an4.7f"/>
         <part crc="e80fec29" name="an5.7l"/>
-        <part repeat="0xD800">00</part>
-        <part crc="b4784fac" name="an-2g.1k"/>
-        <part repeat="0x1800">00</part>
-        <part crc="a32b7270" name="an-1g.1h"/>
-        <part repeat="0x1800">00</part>
+        <part repeat="0x11800">00</part>
         <part crc="c3ac9467" name="6l.bpr"/>
+        <part repeat="0x2BFE0">00</part>
+        <part crc="b4784fac" name="an-2g.1k"/>
+        <part repeat="0x7800">00</part>
+        <part crc="a32b7270" name="an-1g.1h"/>
     </rom>
 
     <!-- Index 1: Config -->

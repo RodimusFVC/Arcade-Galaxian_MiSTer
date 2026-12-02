@@ -41,12 +41,12 @@
         <part crc="c06eeb10" name="gxrf.7f"/>
         <part crc="182ff334" name="gxrf.7j"/>
         <part crc="ee827e75" name="gxrf.7l"/>
-        <part repeat="0xD800">00</part>
-        <part crc="23e627ff" name="gxrf.1jh"/>
-        <part repeat="0x1800">00</part>
-        <part crc="0dbcee5b" name="gxrf.1lk"/>
-        <part repeat="0x1800">00</part>
+        <part repeat="0x11800">00</part>
         <part crc="992350e5" name="gxrf.6l"/>
+        <part repeat="0x2BFE0">00</part>
+        <part crc="23e627ff" name="gxrf.1jh"/>
+        <part repeat="0x7800">00</part>
+        <part crc="0dbcee5b" name="gxrf.1lk"/>
     </rom>
 
     <!-- Index 1: Config -->

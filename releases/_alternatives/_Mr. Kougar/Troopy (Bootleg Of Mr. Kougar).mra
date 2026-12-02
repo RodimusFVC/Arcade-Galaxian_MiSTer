@@ -40,16 +40,16 @@
         <part crc="a1798961" name="ic2cb.bin"/>
         <part crc="7f3572f9" name="ic2eb.bin"/>
         <part crc="42e666fd" name="ic2fb.bin"/>
-        <part repeat="0xD000">00</part>
-        <part crc="0f4a2394" name="ic5h_neu.bin"/>
-        <part repeat="0x1800">00</part>
-        <part crc="cbbfefc2" name="ic5f_neu.bin"/>
-        <part repeat="0x1800">00</part>
+        <part repeat="0x11000">00</part>
         <part crc="4e3caeab" name="82s123"/>
         <part repeat="0x3FE0">00</part>
         <part crc="af42a371" name="ic5c.bin"/>
         <part crc="862b8902" name="ic5d.bin"/>
         <part crc="a0396cc8" name="ic5e.bin"/>
+        <part repeat="0x25000">00</part>
+        <part crc="0f4a2394" name="ic5h_neu.bin"/>
+        <part repeat="0x7800">00</part>
+        <part crc="cbbfefc2" name="ic5f_neu.bin"/>
     </rom>
 
     <!-- Index 1: Config -->

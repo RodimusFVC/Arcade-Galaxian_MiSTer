@@ -41,19 +41,19 @@
         <part crc="6cb49046" name="prg1.7f"/>
         <part crc="c223b416" name="prg2.7j"/>
         <part crc="453634c0" name="prg3.7l"/>
-        <part repeat="0xD800">00</part>
-        <part crc="9cd550e7" name="chg1.1h" offset="0x0" length="0x800"/>
-        <part crc="9cd550e7" name="chg1.1h" offset="0x0" length="0x800"/>
-        <part repeat="0x1000">00</part>
-        <part crc="a206757d" name="chg2.1k" offset="0x0" length="0x800"/>
-        <part crc="a206757d" name="chg2.1k" offset="0x0" length="0x800"/>
-        <part repeat="0x1000">00</part>
+        <part repeat="0x11800">00</part>
         <part crc="15dd5b16" name="kb2-1"/>
         <part repeat="0x3FE0">00</part>
         <part crc="5be2c80a" name="kbe1.ic4"/>
         <part crc="bb59e965" name="kbe2.ic5"/>
         <part crc="fbc7d286" name="kbe3.ic6"/>
         <part crc="bb59e965" name="kbe2.ic7"/>
+        <part repeat="0x26000">00</part>
+        <part crc="9cd550e7" name="chg1.1h" offset="0x0" length="0x800"/>
+        <part crc="9cd550e7" name="chg1.1h" offset="0x0" length="0x800"/>
+        <part repeat="0x7000">00</part>
+        <part crc="a206757d" name="chg2.1k" offset="0x0" length="0x800"/>
+        <part crc="a206757d" name="chg2.1k" offset="0x0" length="0x800"/>
     </rom>
 
     <!-- Index 1: Config -->

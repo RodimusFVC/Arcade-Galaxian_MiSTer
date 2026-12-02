@@ -42,12 +42,12 @@
         <part crc="ddeabdae" name="f_b.bin"/>
         <part crc="c8530a88" name="f_r_c.bin"/>
         <part crc="da2d77e0" name="f_r_d.bin"/>
-        <part repeat="0xD800">00</part>
-        <part crc="977e37cf" name="r_b.bin"/>
-        <part repeat="0x1800">00</part>
-        <part crc="d0ba22c9" name="r_a.bin"/>
-        <part repeat="0x1800">00</part>
+        <part repeat="0x11800">00</part>
         <part crc="c3ac9467" name="6l.bpr"/>
+        <part repeat="0x2BFE0">00</part>
+        <part crc="977e37cf" name="r_b.bin"/>
+        <part repeat="0x7800">00</part>
+        <part crc="d0ba22c9" name="r_a.bin"/>
     </rom>
 
     <!-- Index 1: Config -->

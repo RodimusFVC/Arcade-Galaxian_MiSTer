@@ -26,12 +26,12 @@ module galaxian_konami_snd
 
     output chip_pool_pkg::z80sed_i_t     z80sed_1_i,
     input  chip_pool_pkg::z80sed_o_t     z80sed_1_o,
-    output chip_pool_pkg::ayr_i_t        ay_2_i,
-    input  chip_pool_pkg::ay_o_t         ay_2_o,
-    output chip_pool_pkg::ayr_i_t        ay_3_i,
-    input  chip_pool_pkg::ay_o_t         ay_3_o,
-    output chip_pool_pkg::ayr_i_t        ay_4_i,
-    input  chip_pool_pkg::ay_o_t         ay_4_o,
+    output chip_pool_pkg::ay8910_i_t ay_2_i,
+    input  chip_pool_pkg::ay8910_o_t ay_2_o,
+    output chip_pool_pkg::ay8910_i_t ay_3_i,
+    input  chip_pool_pkg::ay8910_o_t ay_3_o,
+    output chip_pool_pkg::ay8910_i_t ay_4_i,
+    input  chip_pool_pkg::ay8910_o_t ay_4_o,
     output chip_pool_pkg::tmsprom_i_t    tmsprom_0_i,
     input  chip_pool_pkg::tmsprom_o_t    tmsprom_0_o,
     output chip_pool_pkg::tms5110_i_t    tms5110_0_i,
@@ -40,8 +40,8 @@ module galaxian_konami_snd
     input  chip_pool_pkg::digitalker_o_t digitalker_0_o,
     output       [13:0] rom0_a,
     input         [7:0] rom0_d,
-    output ram_pool_pkg::pram_i_t [8:0] pr_i,
-    input  ram_pool_pkg::pram_o_t [8:0] pr_o,
+    output ram_pool_pkg::pram_i_t [9:0] pr_i,
+    input  ram_pool_pkg::pram_o_t [9:0] pr_o,
 
     input        [13:0] rom_addr,
     input         [7:0] rom_data,
@@ -114,7 +114,7 @@ assign pr_i[7].b_d    = 8'd0;
 assign pr_i[7].b_we   = 1'b0;
 assign ram_q = pr_o[7].a_q;
 assign pr_i[6:0] = '0;
-assign pr_i[8]   = '0;
+assign pr_i[9:8] = '0;
 
 wire io_w = io & ~wr_n;
 wire io_r = io & ~rd_n;
@@ -141,36 +141,41 @@ wire  [7:0] timer = {t_hi, t_low[14], t_low[13], t_low[11], 4'b1110};
 wire  [7:0] timer_fr = {timer[7:6], timer[3], timer[4], timer[5], timer[2:0]};
 
 wire [7:0] a1_dout, a2_dout;
-wire [7:0] a1A, a1B, a1C, a2A, a2B, a2C;
 
-assign ay_2_i.rst_n  = ~reset;
+assign ay_2_i.rst    = reset;
+assign ay_2_i.sel    = 1'b1;
+assign ay_2_i.bc2    = 1'b1;
 assign ay_2_i.ce     = cen;
 assign ay_2_i.bdir   = a1_addr_w | a1_data_w;
 assign ay_2_i.bc1    = a1_addr_w | a1_rd;
 assign ay_2_i.din    = dout;
 assign ay_2_i.ioa_in = latch;
 assign ay_2_i.iob_in = two_ay && !fr_timer ? timer : timer_fr;
-assign a1_dout = ay_2_o.dout;  assign a1A = ay_2_o.a;  assign a1B = ay_2_o.b;  assign a1C = ay_2_o.c;
+assign a1_dout = ay_2_o.dout;
 
-assign ay_3_i.rst_n  = ~reset;
+assign ay_3_i.rst    = reset;
+assign ay_3_i.sel    = 1'b1;
+assign ay_3_i.bc2    = 1'b1;
 assign ay_3_i.ce     = cen;
 assign ay_3_i.bdir   = a2_addr_w | a2_data_w;
 assign ay_3_i.bc1    = a2_addr_w | a2_rd;
 assign ay_3_i.din    = dout;
 assign ay_3_i.ioa_in = ad2083 | sdm ? timer : 8'hFF;
 assign ay_3_i.iob_in = 8'hFF;
-assign a2_dout = ay_3_o.dout;  assign a2A = ay_3_o.a;  assign a2B = ay_3_o.b;  assign a2C = ay_3_o.c;
+assign a2_dout = ay_3_o.dout;
 
-wire [7:0] a3_dout, a3A, a3B, a3C;
+wire [7:0] a3_dout;
 
-assign ay_4_i.rst_n  = ~reset & scorpion;
+assign ay_4_i.rst    = reset | ~scorpion;
+assign ay_4_i.sel    = 1'b1;
+assign ay_4_i.bc2    = 1'b1;
 assign ay_4_i.ce     = cen;
 assign ay_4_i.bdir   = a3_addr_w | a3_data_w;
 assign ay_4_i.bc1    = a3_addr_w | a3_rd;
 assign ay_4_i.din    = dout;
 assign ay_4_i.ioa_in = 8'hFF;
 assign ay_4_i.iob_in = 8'hFF;
-assign a3_dout = ay_4_o.dout;  assign a3A = ay_4_o.a;  assign a3B = ay_4_o.b;  assign a3C = ay_4_o.c;
+assign a3_dout = ay_4_o.dout;
 
 always @(*) begin
     din = 8'hFF;
@@ -199,9 +204,13 @@ function signed [15:0] pick(input [1:0] fsel, input signed [15:0] d, input signe
     endcase
 endfunction
 
-wire [7:0] ch_raw [6];
-assign ch_raw[0] = a1A; assign ch_raw[1] = a1B; assign ch_raw[2] = a1C;
-assign ch_raw[3] = a2A; assign ch_raw[4] = a2B; assign ch_raw[5] = a2C;
+// Per channel level of the resistor-output tables (1 kOhm loads, 0..6222 = 0..0.19 of full scale), times ay_gain / 4.
+// The filtered boards sit behind the filter netlist (x5.75); the boards without it (Hustler class: legacy tables at
+// route 0.33) take x0.75.
+wire [4:0] ay_gain = no_filter ? 5'd3 : 5'd23;
+wire [15:0] ch_raw [6];
+assign ch_raw[0] = ay_2_o.ch_val[0 +: 16]; assign ch_raw[1] = ay_2_o.ch_val[16 +: 16]; assign ch_raw[2] = ay_2_o.ch_val[32 +: 16];
+assign ch_raw[3] = ay_3_o.ch_val[0 +: 16]; assign ch_raw[4] = ay_3_o.ch_val[16 +: 16]; assign ch_raw[5] = ay_3_o.ch_val[32 +: 16];
 
 wire signed [15:0] ch_out [6];
 wire        [95:0] tpf_in;                                 // per channel the dc-removed level
@@ -211,7 +220,7 @@ genvar i;
 generate
     for (i = 0; i < 6; i = i + 1) begin : chan
         wire signed [15:0] dcr, lt, md, hv;
-        jt49_dcrm2 #(16) dcrm(.clk(clk), .cen(cen_dc), .rst(reset), .din({3'd0, ch_raw[i], 5'd0}), .dout(dcr));
+        jt49_dcrm2 #(16) dcrm(.clk(clk), .cen(cen_dc), .rst(reset), .din(16'((ch_raw[i] * ay_gain) >> 2)), .dout(dcr));
         assign tpf_in[16 * i +: 16] = dcr;
         assign lt = tpf_out[16 * (3 * i) +: 16];
         assign md = tpf_out[16 * (3 * i + 1) +: 16];
@@ -309,10 +318,11 @@ assign tms_m0   = tms5110_0_o.m0;
 assign tms_busy = tms5110_0_o.busy;
 assign tms_out  = tms5110_0_o.sample;
 
-wire [9:0]  a3_sum = {2'b00, a3A} + {2'b00, a3B} + {2'b00, a3C};
-wire signed [15:0] a3_dcr;
-jt49_dcrm2 #(16) a3_dcrm(.clk(clk), .cen(cen_dc), .rst(reset), .din({1'b0, a3_sum, 5'd0}), .dout(a3_dcr));
-wire signed [18:0] a3_out = scorpion ? (19'(a3_dcr) >>> 2) * 19'sd3 : 19'sd0;
+// Scorpion's third AY: default tables (legacy output, 1 kOhm; -12288 offset with every channel off), route 0.25
+reg  signed [32:0] a3_dc = -33'sd402653184;
+wire signed [17:0] a3_x  = $signed(ay_4_o.mix) - a3_dc[32:15];
+always @(posedge clk) if (reset) a3_dc <= -33'sd402653184; else if (cen_dc) a3_dc <= a3_dc + 33'(a3_x);
+wire signed [18:0] a3_out = scorpion ? 19'(a3_x) >>> 2 : 19'sd0;
 
 wire signed [18:0] sum = 19'(ch_out[0]) + 19'(ch_out[1]) + 19'(ch_out[2]) +
                          (two_ay ? 19'(ch_out[3]) + 19'(ch_out[4]) + 19'(ch_out[5]) : 19'sd0) + a3_out;

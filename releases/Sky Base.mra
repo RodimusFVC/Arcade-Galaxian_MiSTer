@@ -42,12 +42,14 @@
         <part crc="f57edb27" name="skybase.6a"/>
         <part crc="50365d95" name="skybase.5a"/>
         <part crc="cbd6647f" name="skybase.4a"/>
-        <part repeat="0xA000">00</part>
+        <part repeat="0xE000">00</part>
+        <part crc="6a0c7d87" name="82s123.bpr"/>
+        <part repeat="0x2BFE0">00</part>
         <part crc="9b471686" name="skybase.7t"/>
         <part crc="1cf723da" name="skybase.8t"/>
+        <part repeat="0x6000">00</part>
         <part crc="fe02e72c" name="skybase.10t"/>
         <part crc="0871291f" name="skybase.9t"/>
-        <part crc="6a0c7d87" name="82s123.bpr"/>
     </rom>
 
     <!-- Index 1: Config -->

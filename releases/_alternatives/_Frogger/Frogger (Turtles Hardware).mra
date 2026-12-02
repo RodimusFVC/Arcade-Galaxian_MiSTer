@@ -39,15 +39,15 @@
         <part crc="71c365d4" name="epr-1399.2e"/>
         <part crc="5bd230b5" name="epr-1400.2f"/>
         <part crc="4e94d34f" name="epr-1401.2h"/>
-        <part repeat="0xC000">00</part>
-        <part crc="05f7d883" name="epr-1391.5f"/>
-        <part repeat="0x1800">00</part>
-        <part crc="658745f8" name="epr-1392.5h"/>
-        <part repeat="0x1800">00</part>
+        <part repeat="0x10000">00</part>
         <part crc="413703bf" name="pr-91.6e"/>
         <part repeat="0x3FE0">00</part>
         <part crc="12890497" name="epr-1402.5c"/>
         <part crc="1d4d1083" name="epr-1403.5d"/>
+        <part repeat="0x26000">00</part>
+        <part crc="05f7d883" name="epr-1391.5f"/>
+        <part repeat="0x7800">00</part>
+        <part crc="658745f8" name="epr-1392.5h"/>
     </rom>
 
     <!-- Index 1: Config -->

@@ -50,14 +50,15 @@
         <part crc="bdb078fc" name="vert_p.bin" offset="0x1000" length="0x1000"/>
         <part crc="bdb078fc" name="vert_p.bin" offset="0x2000" length="0x1000"/>
         <part crc="bdb078fc" name="vert_p.bin" offset="0x3000" length="0x1000"/>
-        <part repeat="0xC000">00</part>
-        <part crc="7e257e80" name="vert_g.bin" offset="0x0" length="0x2000"/>
-        <part crc="c5f0851e" name="vert_r.bin" offset="0x0" length="0x2000"/>
+        <part repeat="0x10000">00</part>
         <part crc="737802bf" name="82s123.bin"/>
         <part repeat="0xE0">00</part>
         <part crc="aace7fa5" name="82s147.bin" offset="0x0" length="0x40"/>
-        <part repeat="0xFEC0">00</part>
+        <part repeat="0x2BEC0">00</part>
+        <part crc="7e257e80" name="vert_g.bin" offset="0x0" length="0x2000"/>
         <part crc="7e257e80" name="vert_g.bin" offset="0x2000" length="0x2000"/>
+        <part repeat="0x4000">00</part>
+        <part crc="c5f0851e" name="vert_r.bin" offset="0x0" length="0x2000"/>
         <part crc="c5f0851e" name="vert_r.bin" offset="0x2000" length="0x2000"/>
     </rom>
 

@@ -45,20 +45,20 @@
         <part crc="4825692c" name="tssa-6"/>
         <part crc="b45af1e8" name="tssa-7"/>
         <part crc="c9b77b85" name="tssa-8"/>
-        <part repeat="0xC000">00</part>
+        <part repeat="0x10000">00</part>
+        <part crc="6a0c7d87" name="l06_prom.bin"/>
+        <part repeat="0x2BFE0">00</part>
         <part crc="7d23e1f2" name="tssb-2"/>
         <part crc="e4977833" name="tssb-4" offset="0x0" length="0x200"/>
         <part crc="e4977833" name="tssb-4" offset="0x400" length="0x200"/>
         <part crc="e4977833" name="tssb-4" offset="0x200" length="0x200"/>
         <part crc="e4977833" name="tssb-4" offset="0x600" length="0x200"/>
-        <part repeat="0x1000">00</part>
+        <part repeat="0x7000">00</part>
         <part crc="9b9267c3" name="tssb-1"/>
         <part crc="5ca5e233" name="tssb-3" offset="0x0" length="0x200"/>
         <part crc="5ca5e233" name="tssb-3" offset="0x400" length="0x200"/>
         <part crc="5ca5e233" name="tssb-3" offset="0x200" length="0x200"/>
         <part crc="5ca5e233" name="tssb-3" offset="0x600" length="0x200"/>
-        <part repeat="0x1000">00</part>
-        <part crc="6a0c7d87" name="l06_prom.bin"/>
     </rom>
 
     <!-- Index 1: Config -->

@@ -44,15 +44,15 @@
         <part crc="5382f7ed" name="am2l"/>
         <part crc="1d7109e9" name="am2m"/>
         <part crc="c9163ac6" name="am2p"/>
-        <part repeat="0xC000">00</part>
-        <part crc="2082ad0a" name="2716.a6"/>
-        <part repeat="0x1800">00</part>
-        <part crc="3029f94f" name="2716.a5"/>
-        <part repeat="0x1800">00</part>
+        <part repeat="0x10000">00</part>
         <part crc="f940dcc3" name="amidar.clr"/>
         <part repeat="0x3FE0">00</part>
         <part crc="8ca7b750" name="amidarus.5c"/>
         <part crc="9b5bdc0a" name="amidarus.5d"/>
+        <part repeat="0x26000">00</part>
+        <part crc="2082ad0a" name="2716.a6"/>
+        <part repeat="0x7800">00</part>
+        <part crc="3029f94f" name="2716.a5"/>
     </rom>
 
     <!-- Index 1: Config -->

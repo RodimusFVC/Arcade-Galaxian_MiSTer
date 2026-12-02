@@ -44,17 +44,17 @@
         <part crc="c1e3f5d8" name="mcs.3"/>
         <part crc="9ed169e1" name="ali2.bin"/>
         <part crc="7f8a52d9" name="ali1.bin"/>
-        <part repeat="0xB000">00</part>
-        <part crc="3601b380" name="my09"/>
-        <part crc="b659e932" name="my11"/>
-        <part repeat="0x800">00</part>
-        <part crc="992b06cd" name="my08"/>
-        <part crc="d860e6ce" name="my10"/>
-        <part repeat="0x800">00</part>
+        <part repeat="0xF000">00</part>
         <part crc="ea0d1af0" name="mscprom1.bin"/>
         <part repeat="0x7FE0">00</part>
         <part crc="522a2920" name="my07"/>
         <part crc="4162be4d" name="my06.4r"/>
+        <part repeat="0x22000">00</part>
+        <part crc="3601b380" name="my09"/>
+        <part crc="b659e932" name="my11"/>
+        <part repeat="0x6800">00</part>
+        <part crc="992b06cd" name="my08"/>
+        <part crc="d860e6ce" name="my10"/>
     </rom>
 
     <!-- Index 1: Config -->

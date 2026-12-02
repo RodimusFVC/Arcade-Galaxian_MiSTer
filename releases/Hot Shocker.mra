@@ -44,15 +44,15 @@
         <part crc="0eab3246" name="1d.l9"/>
         <part crc="e646bde3" name="2d.l8"/>
         <part crc="5bde9312" name="3d.l7"/>
-        <part repeat="0xC000">00</part>
-        <part crc="751c850e" name="4d.h3"/>
-        <part repeat="0x1000">00</part>
-        <part crc="fc74282e" name="5d.h5"/>
-        <part repeat="0x1000">00</part>
+        <part repeat="0x10000">00</part>
         <part crc="4e3caeab" name="18s030.1k"/>
         <part repeat="0x3FE0">00</part>
         <part crc="c5e02651" name="6d.b3"/>
         <part crc="49dc113d" name="7d.b4"/>
+        <part repeat="0x26000">00</part>
+        <part crc="751c850e" name="4d.h3"/>
+        <part repeat="0x7000">00</part>
+        <part crc="fc74282e" name="5d.h5"/>
     </rom>
 
     <!-- Index 1: Config -->

@@ -45,16 +45,16 @@
         <part crc="42f08538" name="pacvideodens-9-2516.bin"/>
         <part crc="7aa90d69" name="pacvideodens-10-2516.bin"/>
         <part crc="2bbed46e" name="pacvideodens-11-2716.bin"/>
-        <part repeat="0xC800">00</part>
+        <part repeat="0x10800">00</part>
+        <part crc="c3ac9467" name="pacvideodens-im5610cpe.6l"/>
+        <part repeat="0x2BFE0">00</part>
         <part crc="b2ed320b" name="pacvideodens-15-2716.bin"/>
         <part repeat="0x800">00</part>
         <part crc="44a45b72" name="pacvideodens-17-2716.bin"/>
-        <part repeat="0x800">00</part>
+        <part repeat="0x6800">00</part>
         <part crc="ab88b2c4" name="pacvideodens-14-2716.bin"/>
         <part repeat="0x800">00</part>
         <part crc="fa84659f" name="pacvideodens-16-2716.bin"/>
-        <part repeat="0x800">00</part>
-        <part crc="c3ac9467" name="pacvideodens-im5610cpe.6l"/>
     </rom>
 
     <!-- Index 1: Config -->

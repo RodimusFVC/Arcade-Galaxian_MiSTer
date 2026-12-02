@@ -41,16 +41,17 @@
         <part repeat="0x1000">00</part>
         <part crc="4c3e8d42" name="4.2j.2763" offset="0x1000" length="0x1000"/>
         <part crc="4c3e8d42" name="4.2j.2763" offset="0x0" length="0x1000"/>
-        <part repeat="0x9000">00</part>
-        <part crc="97245ee5" name="5.7d.2763"/>
-        <part crc="942ca3c2" name="7.7h.2763"/>
+        <part repeat="0xD000">00</part>
         <part crc="d8e44fa5" name="10g.82s123"/>
         <part crc="1095e850" name="10h.82s123"/>
         <part repeat="0x3FC0">00</part>
         <part crc="31d4ebc1" name="s1.5c.2732"/>
         <part crc="5e170ba9" name="s2.5d.2732"/>
-        <part repeat="0xA000">00</part>
+        <part repeat="0x26000">00</part>
+        <part crc="97245ee5" name="5.7d.2763"/>
         <part crc="7185c167" name="6.7f.2763"/>
+        <part repeat="0x4000">00</part>
+        <part crc="942ca3c2" name="7.7h.2763"/>
         <part crc="68b5b6bb" name="8.7j.2763"/>
     </rom>
 

@@ -43,12 +43,12 @@
         <part crc="eea6c0f1" name="vidpool2.bin" offset="0x800" length="0x800"/>
         <part crc="309972a6" name="vidpool3.bin" offset="0x800" length="0x800"/>
         <part crc="c4f71c1d" name="vidpool4.bin" offset="0x800" length="0x800"/>
-        <part repeat="0xC000">00</part>
-        <part crc="0bdfad0e" name="hustler.5f"/>
-        <part repeat="0x1800">00</part>
-        <part crc="8e062177" name="hustler.5h"/>
-        <part repeat="0x1800">00</part>
+        <part repeat="0x10000">00</part>
         <part crc="aa1f7f5e" name="hustler.clr"/>
+        <part repeat="0x2BFE0">00</part>
+        <part crc="0bdfad0e" name="hustler.5f"/>
+        <part repeat="0x7800">00</part>
+        <part crc="8e062177" name="hustler.5h"/>
     </rom>
 
     <!-- Index 1: Config -->

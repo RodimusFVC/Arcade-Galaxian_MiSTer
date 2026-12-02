@@ -38,15 +38,15 @@
         <part crc="3a1ac6a9" name="hustler.2c"/>
         <part crc="dc6752ec" name="hustler.2f"/>
         <part crc="27c1e0f8" name="hustler.2j"/>
-        <part repeat="0xD000">00</part>
-        <part crc="0bdfad0e" name="hustler.5f"/>
-        <part repeat="0x1800">00</part>
-        <part crc="8e062177" name="hustler.5h"/>
-        <part repeat="0x1800">00</part>
+        <part repeat="0x11000">00</part>
         <part crc="aa1f7f5e" name="hustler.clr"/>
         <part repeat="0x3FE0">00</part>
         <part crc="b559bfde" name="hustler.11d"/>
         <part crc="6ef96cfb" name="hustler.10d"/>
+        <part repeat="0x27000">00</part>
+        <part crc="0bdfad0e" name="hustler.5f"/>
+        <part repeat="0x7800">00</part>
+        <part crc="8e062177" name="hustler.5h"/>
     </rom>
 
     <!-- Index 1: Config -->

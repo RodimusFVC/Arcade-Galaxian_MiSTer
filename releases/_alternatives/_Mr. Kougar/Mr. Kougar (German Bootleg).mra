@@ -43,16 +43,16 @@
         <part crc="b3c9754c" name="p04.bin"/>
         <part crc="8d94adbc" name="p05.bin"/>
         <part crc="acc921ff" name="p06.bin"/>
-        <part repeat="0xD000">00</part>
-        <part crc="0ecfd116" name="g07.bin"/>
-        <part repeat="0x1800">00</part>
-        <part crc="00bfa3c6" name="g08.bin"/>
-        <part repeat="0x1800">00</part>
+        <part repeat="0x11000">00</part>
         <part crc="c65db188" name="atw-prom.bin"/>
         <part repeat="0x3FE0">00</part>
         <part crc="af42a371" name="atw-6w-2.bin"/>
         <part crc="862b8902" name="atw-6y-3.bin"/>
         <part crc="a0396cc8" name="atw-6z-4.bin"/>
+        <part repeat="0x25000">00</part>
+        <part crc="0ecfd116" name="g07.bin"/>
+        <part repeat="0x7800">00</part>
+        <part crc="00bfa3c6" name="g08.bin"/>
     </rom>
 
     <!-- Index 1: Config -->

@@ -1,0 +1,79 @@
+<misterromdescription>
+    <name>Boggy '84 (Bootleg, Set 2)</name>
+    <region>World</region>
+    <homebrew>no</homebrew>
+    <bootleg>yes</bootleg>
+    <version></version>
+    <alternative></alternative>
+    <platform></platform>
+    <series>Boggy '84</series>
+    <year>1983</year>
+    <manufacturer>bootleg</manufacturer>
+    <category>Shooter</category>
+
+    <setname>boggy84b2</setname>
+    <parent>boggy84</parent>
+    <mameversion>0289</mameversion>
+    <rbf>Galaxian</rbf>
+    <about></about>
+
+    <resolution>15kHz</resolution>
+    <rotation>vertical (cw)</rotation>
+    <flip>yes</flip>
+
+    <players>2 (alternating)</players>
+    <joystick>8-way</joystick>
+    <special_controls></special_controls>
+    <num_buttons>2</num_buttons>
+    <buttons names="Fire,Button 2,-,-,Coin,Start 1P,Start 2P,Pause,-,-,-" default="A,B,Select,Start,R,L"/>
+
+    <switches default="00,00,00,FF">
+        <dip name="Coin A" bits="16,17" ids="6C/1C,2C/1C,1C/1C,1C/2C" values="3,2,0,1"/>
+        <dip name="Coin B" bits="18,19" ids="6C/1C,2C/1C,1C/1C,1C/2C" values="3,2,0,1"/>
+        <dip name="Lives" bits="20,21" ids="3,5,7,255 (Cheat)"/>
+        <dip name="Unused" bits="22" ids="Off,On"/>
+        <dip name="Cabinet" bits="23" ids="Upright,Cocktail"/>
+        <dip name="Unknown" bits="24" ids="Off,On" values="1,0"/>
+        <dip name="Unknown" bits="25" ids="Off,On" values="1,0"/>
+        <dip name="Unknown" bits="26" ids="Off,On" values="1,0"/>
+        <dip name="Unknown" bits="27" ids="Off,On" values="1,0"/>
+        <dip name="Unknown" bits="28" ids="Off,On" values="1,0"/>
+        <dip name="Unknown" bits="29" ids="Off,On" values="1,0"/>
+        <dip name="Unknown" bits="30" ids="Off,On" values="1,0"/>
+        <dip name="Unknown" bits="31" ids="Off,On" values="1,0"/>
+    </switches>
+
+    <!-- Index 0: ROM -->
+    <rom index="0" md5="none" zip="boggy84b2.zip|boggy84.zip">
+        <part crc="97235e3a" name="boggy84-1.bin"/>
+        <part crc="282f8830" name="boggy84-2.bin"/>
+        <part crc="b49c835a" name="boggy84-3.bin"/>
+        <part crc="1f98ce07" name="boggy84-4.bin"/>
+        <part crc="7b3fd5fb" name="boggy84-5.bin"/>
+        <part crc="a4083cc2" name="boggy84-6.bin"/>
+        <part crc="9da29eb9" name="boggy84-7.bin"/>
+        <part repeat="0x39000">00</part>
+        <part crc="f4238c68" name="boggy84-11.7a"/>
+        <part repeat="0x2000">00</part>
+        <part crc="24652bc4" name="6331.10f"/>
+        <part repeat="0xFE0">00</part>
+        <part crc="de3d8f06" name="boggy84-9.bin"/>
+        <part repeat="0x3800">00</part>
+        <part crc="1979d9a6" name="boggy84-10.9a"/>
+    </rom>
+
+    <!-- Index 1: Config -->
+    <rom index="1">
+        <part>
+            40 90 00 00 00 00 00 FF FF FF 80 80 02 03 80 80
+            11 12 06 13 14 00 05 00 03 04 00 00 01 02 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 84 00 00 03 00 10 00 00 00 00 00 00 00 00 00
+            00 00 00 00
+        </part>
+    </rom>
+
+    <remark>Boggy '84 (Bootleg, Set 2)</remark>
+    <mratimestamp>20260928000000</mratimestamp>
+</misterromdescription>

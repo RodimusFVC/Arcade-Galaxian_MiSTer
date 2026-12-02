@@ -67,12 +67,12 @@
         <part repeat="0x1000">00</part>
         <part crc="f27ee3e4" name="scorpio-5-2732.bin"/>
         <part crc="fdfc2c82" name="scorpio-6-2716.bin"/>
-        <part repeat="0x9800">00</part>
-        <part crc="1e5da9d6" name="scorpio-c2-2732.bin"/>
-        <part repeat="0x1000">00</part>
-        <part crc="a57adb0a" name="scorpio-c1-2732.bin"/>
-        <part repeat="0x1000">00</part>
+        <part repeat="0xD800">00</part>
         <part crc="4e3caeab" name="82s123.bin"/>
+        <part repeat="0x2BFE0">00</part>
+        <part crc="1e5da9d6" name="scorpio-c2-2732.bin"/>
+        <part repeat="0x7000">00</part>
+        <part crc="a57adb0a" name="scorpio-c1-2732.bin"/>
     </rom>
 
     <!-- Index 1: Config -->

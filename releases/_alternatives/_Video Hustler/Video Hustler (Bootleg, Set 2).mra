@@ -41,15 +41,15 @@
         <part crc="fdea3165" name="4.h2"/>
         <part crc="730100e1" name="5.j2"/>
         <part crc="68dff552" name="6.l2"/>
-        <part repeat="0xD000">00</part>
-        <part crc="0bdfad0e" name="7.f5"/>
-        <part repeat="0x1800">00</part>
-        <part crc="8e062177" name="8.h5"/>
-        <part repeat="0x1800">00</part>
+        <part repeat="0x11000">00</part>
         <part crc="aa1f7f5e" name="mni6331.e6"/>
         <part repeat="0x3FE0">00</part>
         <part crc="9fc1d60f" name="topa.c5"/>
         <part crc="3db57351" name="topb.d5"/>
+        <part repeat="0x27000">00</part>
+        <part crc="0bdfad0e" name="7.f5"/>
+        <part repeat="0x7800">00</part>
+        <part crc="8e062177" name="8.h5"/>
     </rom>
 
     <!-- Index 1: Config -->

@@ -43,12 +43,12 @@
         <part crc="aaf038d4" name="p03a-eh61-2716.bin"/>
         <part crc="786d690a" name="p04-17c7-2716.bin"/>
         <part crc="af9260d7" name="p05-07fe-2716.bin"/>
-        <part repeat="0xD800">00</part>
-        <part crc="39546539" name="7-2716.bin"/>
-        <part repeat="0x1800">00</part>
-        <part crc="d10337c3" name="6-2716.bin"/>
-        <part repeat="0x1800">00</part>
+        <part repeat="0x11800">00</part>
         <part crc="c3ac9467" name="mb7051.6l"/>
+        <part repeat="0x2BFE0">00</part>
+        <part crc="39546539" name="7-2716.bin"/>
+        <part repeat="0x7800">00</part>
+        <part crc="d10337c3" name="6-2716.bin"/>
     </rom>
 
     <!-- Index 1: Config -->

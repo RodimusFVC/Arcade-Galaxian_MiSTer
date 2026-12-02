@@ -40,15 +40,15 @@
         <part crc="62291652" name="m3"/>
         <part crc="9e71696c" name="turt_vid.2h"/>
         <part crc="7d2600f2" name="m5"/>
-        <part repeat="0xB000">00</part>
-        <part crc="e5999d52" name="turt_vid.5h"/>
-        <part repeat="0x1800">00</part>
-        <part crc="c3ffd655" name="turt_vid.5f"/>
-        <part repeat="0x1800">00</part>
+        <part repeat="0xF000">00</part>
         <part crc="f3ef02dd" name="turtles.clr"/>
         <part repeat="0x3FE0">00</part>
         <part crc="f0c30f9a" name="turt_snd.5c"/>
         <part crc="af5fc43c" name="turt_snd.5d"/>
+        <part repeat="0x26000">00</part>
+        <part crc="e5999d52" name="turt_vid.5h"/>
+        <part repeat="0x7800">00</part>
+        <part crc="c3ffd655" name="turt_vid.5f"/>
     </rom>
 
     <!-- Index 1: Config -->

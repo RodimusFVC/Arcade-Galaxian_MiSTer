@@ -36,12 +36,12 @@
         <part crc="59c389b9" name="ltprog1.bin"/>
         <part repeat="0x1800">00</part>
         <part crc="ac3893b1" name="ltprog2.bin"/>
-        <part repeat="0xD800">00</part>
-        <part crc="8cd73bdc" name="ltchar2.bin"/>
-        <part repeat="0x1800">00</part>
-        <part crc="b5ba9946" name="ltchar1.bin"/>
-        <part repeat="0x1800">00</part>
+        <part repeat="0x11800">00</part>
         <part crc="24652bc4" name="74s288.ch"/>
+        <part repeat="0x2BFE0">00</part>
+        <part crc="8cd73bdc" name="ltchar2.bin"/>
+        <part repeat="0x7800">00</part>
+        <part crc="b5ba9946" name="ltchar1.bin"/>
     </rom>
 
     <!-- Index 1: Config -->

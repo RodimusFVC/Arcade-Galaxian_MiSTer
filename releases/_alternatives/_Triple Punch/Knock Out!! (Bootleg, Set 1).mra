@@ -41,12 +41,12 @@
         <part crc="bc26d2c0" name="knockout.2k"/>
         <part crc="02025c10" name="knockout.2l"/>
         <part crc="e9abc42b" name="knockout.2m"/>
-        <part repeat="0xC000">00</part>
-        <part crc="d51cbd6f" name="triplep.5f"/>
-        <part repeat="0x1800">00</part>
-        <part crc="f21c0059" name="triplep.5h"/>
-        <part repeat="0x1800">00</part>
+        <part repeat="0x10000">00</part>
         <part crc="624f75df" name="tripprom.6e"/>
+        <part repeat="0x2BFE0">00</part>
+        <part crc="d51cbd6f" name="triplep.5f"/>
+        <part repeat="0x7800">00</part>
+        <part crc="f21c0059" name="triplep.5h"/>
     </rom>
 
     <!-- Index 1: Config -->

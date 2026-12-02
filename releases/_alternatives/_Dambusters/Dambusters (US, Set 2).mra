@@ -46,12 +46,14 @@
         <part crc="57164563" name="db9a.pr9"/>
         <part crc="075b9c5e" name="db10a.pr10"/>
         <part crc="ed01a68b" name="db12a.pr12"/>
-        <part repeat="0x4000">00</part>
+        <part repeat="0x8000">00</part>
+        <part crc="f131f92f" name="mi-7603-5.ic4"/>
+        <part repeat="0x2BFE0">00</part>
         <part crc="2347e26e" name="db3a.rom"/>
         <part crc="4cb964cd" name="db1a.pr1"/>
+        <part repeat="0x6000">00</part>
         <part crc="d9d2df33" name="db4a.pr3"/>
         <part crc="0a0a6af5" name="db2a.pr2"/>
-        <part crc="f131f92f" name="mi-7603-5.ic4"/>
     </rom>
 
     <!-- Index 1: Config -->

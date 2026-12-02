@@ -44,12 +44,12 @@
         <part repeat="0x1800">00</part>
         <part crc="26ac55ba" name="5.bin" offset="0x800" length="0x800"/>
         <part crc="26ac55ba" name="5.bin" offset="0x0" length="0x800"/>
-        <part repeat="0x9800">00</part>
-        <part crc="d51cbd6f" name="6.bin"/>
-        <part repeat="0x1800">00</part>
-        <part crc="f21c0059" name="7.bin"/>
-        <part repeat="0x1800">00</part>
+        <part repeat="0xD800">00</part>
         <part crc="624f75df" name="ta.6e"/>
+        <part repeat="0x2BFE0">00</part>
+        <part crc="d51cbd6f" name="6.bin"/>
+        <part repeat="0x7800">00</part>
+        <part crc="f21c0059" name="7.bin"/>
     </rom>
 
     <!-- Index 1: Config -->

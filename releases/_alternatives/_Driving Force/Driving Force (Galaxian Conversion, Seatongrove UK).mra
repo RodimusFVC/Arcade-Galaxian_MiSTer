@@ -57,13 +57,15 @@
         <part crc="bd06af8b" name="df3.7k" offset="0x800" length="0x800"/>
         <part crc="753c2b39" name="df4.7m" offset="0x800" length="0x800"/>
         <part crc="7a784097" name="df1.7f" offset="0x800" length="0x800"/>
-        <part repeat="0xC000">00</part>
-        <part crc="8e19f1e7" name="dfgj2.bin"/>
-        <part crc="86b60ca8" name="dfgj1.bin"/>
-        <part crc="ea5e9959" name="dfgl2.bin"/>
-        <part crc="b7ed195c" name="dfgl1.bin"/>
+        <part repeat="0x10000">00</part>
         <part crc="3110ddae" name="top.clr"/>
         <part crc="0f0782af" name="bot.clr"/>
+        <part repeat="0x2BFC0">00</part>
+        <part crc="8e19f1e7" name="dfgj2.bin"/>
+        <part crc="86b60ca8" name="dfgj1.bin"/>
+        <part repeat="0x6000">00</part>
+        <part crc="ea5e9959" name="dfgl2.bin"/>
+        <part crc="b7ed195c" name="dfgl1.bin"/>
     </rom>
 
     <!-- Index 1: Config -->

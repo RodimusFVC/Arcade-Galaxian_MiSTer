@@ -42,12 +42,12 @@
         <part crc="4c7031c0" name="galaxian.w"/>
         <part crc="96a7ac94" name="galaxian.y"/>
         <part crc="5341d75a" name="7l.bin"/>
-        <part repeat="0xD800">00</part>
-        <part crc="84decf98" name="galaxian.j1"/>
-        <part repeat="0x1800">00</part>
-        <part crc="c31ada9e" name="galaxian.l1"/>
-        <part repeat="0x1800">00</part>
+        <part repeat="0x11800">00</part>
         <part crc="c3ac9467" name="6l.bpr"/>
+        <part repeat="0x2BFE0">00</part>
+        <part crc="84decf98" name="galaxian.j1"/>
+        <part repeat="0x7800">00</part>
+        <part crc="c31ada9e" name="galaxian.l1"/>
     </rom>
 
     <!-- Index 1: Config -->

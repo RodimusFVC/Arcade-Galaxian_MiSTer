@@ -41,11 +41,7 @@
         <part crc="1dc9ab15" name="frogvd_r4-libro-s4.ah9"/>
         <part crc="35e11cd2" name="frogvd_r5-libro-s5.aj9"/>
         <part crc="5db899ed" name="frogvd_r6-libro-s6.al9"/>
-        <part repeat="0xD000">00</part>
-        <part crc="05f7d883" name="frogvd_r9-libro-c1.af9"/>
-        <part repeat="0x1800">00</part>
-        <part crc="658745f8" name="frogvd_r10-libro-c2.ah9"/>
-        <part repeat="0x1800">00</part>
+        <part repeat="0x11000">00</part>
         <part crc="c5f12bc3" name="frogvd.5e" offset="0x0" length="0x4"/>
         <part crc="c5f12bc3" name="frogvd.5e" offset="0x8" length="0x4"/>
         <part crc="c5f12bc3" name="frogvd.5e" offset="0x10" length="0x4"/>
@@ -58,6 +54,10 @@
         <part crc="79326efe" name="frogvd_r11-ot1.bc5"/>
         <part crc="7380a48f" name="frogvd_r12-ot2.bd5"/>
         <part crc="31d7eb27" name="frogvd_r13-ot3.be5"/>
+        <part repeat="0x26800">00</part>
+        <part crc="05f7d883" name="frogvd_r9-libro-c1.af9"/>
+        <part repeat="0x7800">00</part>
+        <part crc="658745f8" name="frogvd_r10-libro-c2.ah9"/>
     </rom>
 
     <!-- Index 1: Config -->

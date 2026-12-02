@@ -43,12 +43,12 @@
         <part crc="7c86fc8a" name="cirsagal.3"/>
         <part crc="786d690a" name="cirsagal.4"/>
         <part crc="863a688f" name="cirsagal.5"/>
-        <part repeat="0xD800">00</part>
-        <part crc="6babd14e" name="cirsagal.h"/>
-        <part repeat="0x1800">00</part>
-        <part crc="0997e81b" name="cirsagal.i"/>
-        <part repeat="0x1800">00</part>
+        <part repeat="0x11800">00</part>
         <part crc="c3ac9467" name="6113_1.bin"/>
+        <part repeat="0x2BFE0">00</part>
+        <part crc="6babd14e" name="cirsagal.h"/>
+        <part repeat="0x7800">00</part>
+        <part crc="0997e81b" name="cirsagal.i"/>
     </rom>
 
     <!-- Index 1: Config -->

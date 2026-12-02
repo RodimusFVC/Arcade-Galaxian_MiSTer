@@ -38,16 +38,16 @@
         <part crc="597696d6" name="epr-26.ic5"/>
         <part crc="b6e6fcc3" name="epr-27.ic6"/>
         <part crc="a9947b9a" name="ic7"/>
-        <part repeat="0xD000">00</part>
-        <part crc="05f7d883" name="epr-607.ic101"/>
-        <part repeat="0x1800">00</part>
-        <part crc="f524ee30" name="epr-606.ic102"/>
-        <part repeat="0x1800">00</part>
+        <part repeat="0x11000">00</part>
         <part crc="413703bf" name="pr-91.6l"/>
         <part repeat="0x3FE0">00</part>
         <part crc="e8ab0256" name="epr-608.ic32"/>
         <part crc="7380a48f" name="epr-609.ic33"/>
         <part crc="31d7eb27" name="epr-610.ic34"/>
+        <part repeat="0x26800">00</part>
+        <part crc="05f7d883" name="epr-607.ic101"/>
+        <part repeat="0x7800">00</part>
+        <part crc="f524ee30" name="epr-606.ic102"/>
     </rom>
 
     <!-- Index 1: Config -->

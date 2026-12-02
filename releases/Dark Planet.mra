@@ -44,14 +44,14 @@
         <part crc="5ad25154" name="drkplt2l.dat"/>
         <part crc="8d2f0122" name="drkplt2m.dat"/>
         <part crc="2d66253b" name="drkplt2p.dat"/>
-        <part repeat="0x8000">00</part>
-        <part crc="2af0ee66" name="drkplt5f.dat"/>
-        <part repeat="0x1800">00</part>
-        <part crc="66ef3225" name="drkplt5h.dat"/>
-        <part repeat="0x1800">00</part>
+        <part repeat="0xC000">00</part>
         <part crc="86b6e124" name="6e.cpu"/>
         <part repeat="0x3FE0">00</part>
         <part crc="672b9454" name="5c.snd"/>
+        <part repeat="0x27000">00</part>
+        <part crc="2af0ee66" name="drkplt5f.dat"/>
+        <part repeat="0x7800">00</part>
+        <part crc="66ef3225" name="drkplt5h.dat"/>
     </rom>
 
     <!-- Index 1: Config -->

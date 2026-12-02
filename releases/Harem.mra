@@ -39,15 +39,17 @@
         <part crc="4521b753" name="harem_prom0.ic85"/>
         <part repeat="0x6000">00</part>
         <part crc="3cc5d1e8" name="harem_prom1.ic87"/>
-        <part repeat="0x6000">00</part>
-        <part crc="cb0324fb" name="harem_mask1.ic37"/>
-        <part crc="64b3c6d6" name="harem_mask0.ic36"/>
+        <part repeat="0xA000">00</part>
         <part crc="c9a2bf73" name="74s288.ic46"/>
         <part repeat="0x3FE0">00</part>
         <part crc="b54799dd" name="harem_sound1.ic12"/>
         <part crc="2d5573a4" name="harem_sound2.ic13"/>
-        <part repeat="0x5000">00</part>
+        <part repeat="0x1000">00</part>
         <part crc="279f923a" name="harem_h1+h2.ic25"/>
+        <part repeat="0x22000">00</part>
+        <part crc="cb0324fb" name="harem_mask1.ic37"/>
+        <part repeat="0x6000">00</part>
+        <part crc="64b3c6d6" name="harem_mask0.ic36"/>
     </rom>
 
     <!-- Index 1: Config -->

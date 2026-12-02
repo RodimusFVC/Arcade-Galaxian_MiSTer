@@ -51,15 +51,15 @@
         <part crc="ab352805" name="ant2.bin" offset="0x500" length="0x1600"/>
         <part repeat="0xA00">00</part>
         <part crc="ab352805" name="ant2.bin" offset="0x1B00" length="0x500"/>
-        <part repeat="0x5800">00</part>
-        <part crc="1e2824b1" name="gfx_1.bin"/>
-        <part repeat="0x1800">00</part>
-        <part crc="784319b3" name="gfx_2.bin"/>
-        <part repeat="0x1800">00</part>
+        <part repeat="0x9800">00</part>
         <part crc="fce333c7" name="colr6f.cpu"/>
         <part repeat="0x3FE0">00</part>
         <part crc="87300b4f" name="ra4-5c"/>
         <part crc="af4e5ffe" name="ra4-5d"/>
+        <part repeat="0x27000">00</part>
+        <part crc="1e2824b1" name="gfx_1.bin"/>
+        <part repeat="0x7800">00</part>
+        <part crc="784319b3" name="gfx_2.bin"/>
     </rom>
 
     <!-- Index 1: Config -->

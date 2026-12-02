@@ -43,16 +43,16 @@
         <part crc="9fd96374" name="2716-9l.bin"/>
         <part crc="88ac07a0" name="2716-9m.bin"/>
         <part crc="015e580f" name="2716-9p.bin"/>
-        <part repeat="0xC000">00</part>
-        <part crc="4708845b" name="2716-6f.bin"/>
-        <part repeat="0x1800">00</part>
-        <part crc="11fd2887" name="2716-6h.bin"/>
-        <part repeat="0x1800">00</part>
+        <part repeat="0x10000">00</part>
         <part crc="4e3caeab" name="82s123-nmi6331-1j-5e.bin"/>
         <part repeat="0x3FE0">00</part>
         <part crc="be037cf6" name="2716-5c.bin"/>
         <part crc="de7912da" name="2716-5d.bin"/>
         <part crc="ba2fa933" name="2716-5e.bin"/>
+        <part repeat="0x26800">00</part>
+        <part crc="4708845b" name="2716-6f.bin"/>
+        <part repeat="0x7800">00</part>
+        <part crc="11fd2887" name="2716-6h.bin"/>
     </rom>
 
     <!-- Index 1: Config -->

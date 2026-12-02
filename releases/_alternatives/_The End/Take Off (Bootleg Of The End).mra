@@ -39,14 +39,14 @@
         <part crc="46712d43" name="0p.t.o.10l"/>
         <part crc="10256742" name="1p.t.o.9l"/>
         <part crc="5ee6660a" name="2p.t.o.8l"/>
-        <part repeat="0xD000">00</part>
-        <part crc="527fd384" name="ic30"/>
-        <part repeat="0x1800">00</part>
-        <part crc="af6d09b6" name="ic31"/>
-        <part repeat="0x1800">00</part>
+        <part repeat="0x11000">00</part>
         <part crc="24652bc4" name="6331-1j.86"/>
         <part repeat="0x3FE0">00</part>
         <part crc="cdc9da78" name="0s.t.o.3b"/>
+        <part repeat="0x27000">00</part>
+        <part crc="527fd384" name="ic30"/>
+        <part repeat="0x7800">00</part>
+        <part crc="af6d09b6" name="ic31"/>
     </rom>
 
     <!-- Index 1: Config -->

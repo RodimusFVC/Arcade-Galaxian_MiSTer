@@ -47,17 +47,19 @@
         <part crc="2faa9f53" name="pcb1_gx1.bin"/>
         <part crc="121c5f16" name="pcb1_gx2.bin"/>
         <part crc="02d81a21" name="pcb1_gx3.bin"/>
-        <part repeat="0x9000">00</part>
+        <part repeat="0xD000">00</part>
+        <part crc="499f4440" name="ghostmuncher_mb7051_top.6l"/>
+        <part crc="6a0c7d87" name="galaxian_mb7051_bottom.6l"/>
+        <part repeat="0x2BFC0">00</part>
         <part crc="7021bbc0" name="pcb2gfx1.bin" offset="0x0" length="0x800"/>
         <part crc="089c922b" name="pcb2gfx3.bin" offset="0x0" length="0x800"/>
         <part crc="7021bbc0" name="pcb2gfx1.bin" offset="0x800" length="0x800"/>
         <part crc="089c922b" name="pcb2gfx3.bin" offset="0x800" length="0x800"/>
+        <part repeat="0x6000">00</part>
         <part crc="51bf58ee" name="pcb2gfx2.bin" offset="0x0" length="0x800"/>
         <part crc="908fd0dc" name="pcb2gfx4.bin" offset="0x0" length="0x800"/>
         <part crc="51bf58ee" name="pcb2gfx2.bin" offset="0x800" length="0x800"/>
         <part crc="908fd0dc" name="pcb2gfx4.bin" offset="0x800" length="0x800"/>
-        <part crc="499f4440" name="ghostmuncher_mb7051_top.6l"/>
-        <part crc="6a0c7d87" name="galaxian_mb7051_bottom.6l"/>
     </rom>
 
     <!-- Index 1: Config -->

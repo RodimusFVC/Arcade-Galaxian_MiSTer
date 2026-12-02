@@ -43,12 +43,12 @@
         <part crc="2915e38b" name="astrians.7k"/>
         <part crc="2db56b2f" name="astrians.7l"/>
         <part crc="41075efb" name="astrians.7m"/>
-        <part repeat="0xD800">00</part>
-        <part crc="77c074b4" name="astrians.1h"/>
-        <part repeat="0x1800">00</part>
-        <part crc="c30fcc46" name="astrians.1k"/>
-        <part repeat="0x1800">00</part>
+        <part repeat="0x11800">00</part>
         <part crc="6a0c7d87" name="prom.6l"/>
+        <part repeat="0x2BFE0">00</part>
+        <part crc="77c074b4" name="astrians.1h"/>
+        <part repeat="0x7800">00</part>
+        <part crc="c30fcc46" name="astrians.1k"/>
     </rom>
 
     <!-- Index 1: Config -->

@@ -43,12 +43,12 @@
         <part crc="7c86fc8a" name="6_7h.bin"/>
         <part crc="786d690a" name="7_7f.bin"/>
         <part crc="af9260d7" name="3_7l.bin"/>
-        <part repeat="0xD800">00</part>
-        <part crc="bc7d0985" name="2_1hj.bin"/>
-        <part repeat="0x1800">00</part>
-        <part crc="c48b88d0" name="1_1kl.bin"/>
-        <part repeat="0x1800">00</part>
+        <part repeat="0x11800">00</part>
         <part crc="c3ac9467" name="6l.bpr"/>
+        <part repeat="0x2BFE0">00</part>
+        <part crc="bc7d0985" name="2_1hj.bin"/>
+        <part repeat="0x7800">00</part>
+        <part crc="c48b88d0" name="1_1kl.bin"/>
     </rom>
 
     <!-- Index 1: Config -->

@@ -44,16 +44,16 @@
         <part crc="5b7eac43" name="10041a.ma5"/>
         <part crc="4b83a795" name="10041a.ma6"/>
         <part crc="a09f402e" name="10041a.ma7"/>
-        <part repeat="0xC800">00</part>
-        <part crc="3bd970ba" name="10041a.c1"/>
-        <part repeat="0x1800">00</part>
-        <part crc="d9929b15" name="10041a.c2"/>
-        <part repeat="0x1800">00</part>
+        <part repeat="0x10800">00</part>
         <part crc="413703bf" name="10041a_7603-5.bin"/>
         <part repeat="0x3FE0">00</part>
         <part crc="fd47b688" name="09041a.s1"/>
         <part crc="de7912da" name="09041a.s2"/>
         <part crc="ebf90e0b" name="09041a.s3"/>
+        <part repeat="0x26800">00</part>
+        <part crc="3bd970ba" name="10041a.c1"/>
+        <part repeat="0x7800">00</part>
+        <part crc="d9929b15" name="10041a.c2"/>
     </rom>
 
     <!-- Index 1: Config -->

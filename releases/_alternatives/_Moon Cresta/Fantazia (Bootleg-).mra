@@ -44,14 +44,14 @@
         <part crc="e4da2dd4" name="f10.bin"/>
         <part crc="42869646" name="f11.bin"/>
         <part crc="a48d7fb0" name="f12.bin"/>
-        <part repeat="0xC000">00</part>
+        <part repeat="0x10000">00</part>
+        <part crc="a84ff0af" name="fantazia.clr"/>
+        <part repeat="0x2BFE0">00</part>
         <part crc="528da705" name="1h_1_10.bin"/>
         <part crc="13932a15" name="mcs_d"/>
-        <part repeat="0x1000">00</part>
+        <part repeat="0x7000">00</part>
         <part crc="4e79ff6b" name="1k_1_11.bin"/>
         <part crc="24cfd145" name="mcs_c"/>
-        <part repeat="0x1000">00</part>
-        <part crc="a84ff0af" name="fantazia.clr"/>
     </rom>
 
     <!-- Index 1: Config -->

@@ -43,12 +43,12 @@
         <part crc="aaf038d4" name="zt-3.016"/>
         <part crc="786d690a" name="zt-4.016"/>
         <part crc="af9260d7" name="zt-5.016"/>
-        <part repeat="0xD800">00</part>
-        <part crc="1b13ca05" name="ztc-2.016"/>
-        <part repeat="0x1800">00</part>
-        <part crc="5cd7df03" name="ztc-1.016"/>
-        <part repeat="0x1800">00</part>
+        <part repeat="0x11800">00</part>
         <part crc="c3ac9467" name="6l.bpr"/>
+        <part repeat="0x2BFE0">00</part>
+        <part crc="1b13ca05" name="ztc-2.016"/>
+        <part repeat="0x7800">00</part>
+        <part crc="5cd7df03" name="ztc-1.016"/>
     </rom>
 
     <!-- Index 1: Config -->

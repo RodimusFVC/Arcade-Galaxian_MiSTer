@@ -41,15 +41,15 @@
         <part crc="48e32788" name="9l.bin"/>
         <part crc="c0dbdbde" name="8l.bin"/>
         <part crc="9b30d227" name="7l.bin"/>
-        <part repeat="0xC000">00</part>
-        <part crc="4708845b" name="c2.5f"/>
-        <part repeat="0x1800">00</part>
-        <part crc="11fd2887" name="c1.5h"/>
-        <part repeat="0x1800">00</part>
+        <part repeat="0x10000">00</part>
         <part crc="4e3caeab" name="c01s.6e"/>
         <part repeat="0x3FE0">00</part>
         <part crc="9faf18cf" name="3f.bin"/>
         <part crc="e910b5c3" name="4b.bin"/>
+        <part repeat="0x26800">00</part>
+        <part crc="4708845b" name="c2.5f"/>
+        <part repeat="0x7800">00</part>
+        <part crc="11fd2887" name="c1.5h"/>
     </rom>
 
     <!-- Index 1: Config -->

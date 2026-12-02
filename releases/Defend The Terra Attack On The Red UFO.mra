@@ -45,12 +45,12 @@
         <part crc="ef965b24" name="redufo.5"/>
         <part crc="58b3e39b" name="redufo.6"/>
         <part crc="fd07d811" name="redufo.7"/>
-        <part repeat="0xC800">00</part>
-        <part crc="b34c7cb4" name="redufo.8"/>
-        <part repeat="0x1800">00</part>
-        <part crc="50a2d447" name="redufo.9"/>
-        <part repeat="0x1800">00</part>
+        <part repeat="0x10800">00</part>
         <part crc="6a0c7d87" name="tbp18s030n.6l"/>
+        <part repeat="0x2BFE0">00</part>
+        <part crc="b34c7cb4" name="redufo.8"/>
+        <part repeat="0x7800">00</part>
+        <part crc="50a2d447" name="redufo.9"/>
     </rom>
 
     <!-- Index 1: Config -->

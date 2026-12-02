@@ -47,12 +47,12 @@
         <part crc="8eeb4c6f" name="8-2708.bin"/>
         <part crc="de598114" name="9-2708.bin"/>
         <part crc="9ec63321" name="10-2708.bin"/>
-        <part repeat="0xD800">00</part>
-        <part crc="977e37cf" name="11-tms2516.bin"/>
-        <part repeat="0x1800">00</part>
-        <part crc="d0ba22c9" name="12-tms2516.bin"/>
-        <part repeat="0x1800">00</part>
+        <part repeat="0x11800">00</part>
         <part crc="24652bc4" name="mmi6331.bin"/>
+        <part repeat="0x2BFE0">00</part>
+        <part crc="977e37cf" name="11-tms2516.bin"/>
+        <part repeat="0x7800">00</part>
+        <part crc="d0ba22c9" name="12-tms2516.bin"/>
     </rom>
 
     <!-- Index 1: Config -->

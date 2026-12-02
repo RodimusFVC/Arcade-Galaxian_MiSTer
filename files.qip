@@ -16,6 +16,7 @@ set_global_assignment -name SYSTEMVERILOG_FILE rtl/boards/kingball_snd/galaxian_
 set_global_assignment -name SYSTEMVERILOG_FILE rtl/boards/sbhoei_snd/galaxian_sbsound.sv
 set_global_assignment -name SYSTEMVERILOG_FILE rtl/boards/sbhoei_snd/galaxian_sbspeech.sv
 set_global_assignment -name SYSTEMVERILOG_FILE rtl/boards/mshuttle_snd/galaxian_cclimb_snd.sv
+set_global_assignment -name SYSTEMVERILOG_FILE rtl/boards/kaneko_snd/galaxian_knsnd.sv
 
 set_global_assignment -name SYSTEMVERILOG_FILE rtl/rodimus/t80sv/t80sv_all.sv
 set_global_assignment -name SYSTEMVERILOG_FILE rtl/rodimus/s2650sv/s2650sv_all.sv
@@ -28,7 +29,8 @@ set_global_assignment -name SYSTEMVERILOG_FILE rtl/rodimus/sp0250/sp0250.sv
 set_global_assignment -name SYSTEMVERILOG_FILE rtl/rodimus/i8255/i8255.sv
 set_global_assignment -name SYSTEMVERILOG_FILE rtl/rodimus/digitalker/digitalker.sv
 set_global_assignment -name SYSTEMVERILOG_FILE rtl/rodimus/dsnd_engine/dsnd_engine.sv
-set_global_assignment -name QIP_FILE rtl/sound/jt49/hdl/jt49.qip
+set_global_assignment -name SYSTEMVERILOG_FILE rtl/rodimus/ay8910sv/ay8910sv.sv
+set_global_assignment -name SYSTEMVERILOG_FILE rtl/rodimus/ay8910sv/ay8910sv_fleet.sv
 set_global_assignment -name VERILOG_FILE rtl/sound/jt49/hdl/filter/jt49_dcrm2.v
 set_global_assignment -name QIP_FILE rtl/sound/jt89/syn/quartus/jt89_verilog.qip
 

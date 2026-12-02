@@ -41,13 +41,15 @@
         <part crc="a3a8111b" name="calipso.2h"/>
         <part crc="fcbd7b9e" name="calipso.2j"/>
         <part crc="f7630cab" name="calipso.2l"/>
-        <part repeat="0xA000">00</part>
-        <part crc="fd4252e9" name="calipso.5f"/>
-        <part crc="1663a73a" name="calipso.5h"/>
+        <part repeat="0xE000">00</part>
         <part crc="01165832" name="calipso.clr"/>
         <part repeat="0x3FE0">00</part>
         <part crc="9cbc65ab" name="calipso.5c"/>
         <part crc="a225ee3b" name="calipso.5d"/>
+        <part repeat="0x27000">00</part>
+        <part crc="fd4252e9" name="calipso.5f"/>
+        <part repeat="0x6000">00</part>
+        <part crc="1663a73a" name="calipso.5h"/>
     </rom>
 
     <!-- Index 1: Config -->

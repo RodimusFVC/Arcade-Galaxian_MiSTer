@@ -1,0 +1,77 @@
+<misterromdescription>
+    <name>119</name>
+    <region>World</region>
+    <homebrew>no</homebrew>
+    <bootleg>no</bootleg>
+    <version></version>
+    <alternative></alternative>
+    <platform></platform>
+    <series>119</series>
+    <year>1986</year>
+    <manufacturer>Coreland / Sega</manufacturer>
+    <category>Shooter</category>
+
+    <setname>119</setname>
+    <parent>119</parent>
+    <mameversion>0289</mameversion>
+    <rbf>Galaxian</rbf>
+    <about></about>
+
+    <resolution>15kHz</resolution>
+    <rotation>horizontal</rotation>
+    <flip>yes</flip>
+
+    <players>2 (alternating)</players>
+    <joystick>8-way</joystick>
+    <special_controls></special_controls>
+    <num_buttons>1</num_buttons>
+    <buttons names="Fire,-,-,-,Coin,Start 1P,Start 2P,Pause,-,-,-" default="A,Select,Start,R,L"/>
+
+    <switches default="00,80,FC,FF">
+        <dip name="Cabinet" bits="16" ids="Upright,Cocktail"/>
+        <dip name="Demo Sounds" bits="17" ids="Off,On" values="1,0"/>
+        <dip name="Lives" bits="18,19" ids="3,4,5,Free" values="3,2,1,0"/>
+        <dip name="Unknown" bits="20" ids="Off,On" values="1,0"/>
+        <dip name="Unknown" bits="21" ids="Off,On" values="1,0"/>
+        <dip name="Unknown" bits="22" ids="Off,On" values="1,0"/>
+        <dip name="Flip Screen" bits="23" ids="Off,On" values="1,0"/>
+        <dip name="Coin B" bits="24,26" ids="3C/1C,2C/1C,2C/2C,1C/1C,2C/3C,1C/2C,1C/3C,1C/4C" values="0,3,2,7,1,6,5,4"/>
+        <dip name="Coin A" bits="27,29" ids="3C/1C,2C/1C,2C/2C,1C/1C,2C/3C,1C/2C,1C/3C,1C/4C" values="0,3,2,7,1,6,5,4"/>
+        <dip name="Unknown" bits="30" ids="Off,On" values="1,0"/>
+        <dip name="Unknown" bits="31" ids="Off,On" values="1,0"/>
+    </switches>
+
+    <!-- Index 0: ROM -->
+    <rom index="0" md5="none" zip="119.zip">
+        <part crc="b614229e" name="119_4"/>
+        <part crc="d2a984bf" name="119_3"/>
+        <part crc="d96611bc" name="119_2"/>
+        <part crc="368723e2" name="119_1"/>
+        <part repeat="0xC000">00</part>
+        <part crc="b73e79f3" name="6331"/>
+        <part repeat="0x3FE0">00</part>
+        <part crc="6570149c" name="119_8"/>
+        <part crc="b917e2c2" name="119_9"/>
+        <part repeat="0x24000">00</part>
+        <part crc="1a7490a4" name="119_6"/>
+        <part repeat="0x2000">00</part>
+        <part crc="1b08c881" name="119_5"/>
+        <part repeat="0x2000">00</part>
+        <part crc="fcff7f59" name="119_7"/>
+    </rom>
+
+    <!-- Index 1: Config -->
+    <rom index="1">
+        <part>
+            E0 00 00 00 00 80 FC FF FF FF 80 80 02 03 80 80
+            04 03 01 02 05 13 14 16 0C 0B 09 0A 0D 11 12 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 04 00 00 03 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00
+        </part>
+    </rom>
+
+    <remark>119 (Bootleg?) (Coreland / Sega)</remark>
+    <mratimestamp>20260928000000</mratimestamp>
+</misterromdescription>

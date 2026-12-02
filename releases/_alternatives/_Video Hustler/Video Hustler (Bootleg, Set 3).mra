@@ -41,15 +41,15 @@
         <part crc="fdea3165" name="b4.bin"/>
         <part crc="730100e1" name="b5.bin"/>
         <part crc="68dff552" name="b6.bin"/>
-        <part repeat="0xD000">00</part>
-        <part crc="0bdfad0e" name="c1.bin"/>
-        <part repeat="0x1800">00</part>
-        <part crc="8e062177" name="c2.bin"/>
-        <part repeat="0x1800">00</part>
+        <part repeat="0x11000">00</part>
         <part crc="aa1f7f5e" name="mni6331.e6"/>
         <part repeat="0x3FE0">00</part>
         <part crc="b559bfde" name="bs1.bin"/>
         <part crc="6ef96cfb" name="bs2.bin"/>
+        <part repeat="0x27000">00</part>
+        <part crc="0bdfad0e" name="c1.bin"/>
+        <part repeat="0x7800">00</part>
+        <part crc="8e062177" name="c2.bin"/>
     </rom>
 
     <!-- Index 1: Config -->

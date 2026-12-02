@@ -40,14 +40,14 @@
         <part crc="d088550f" name="003.e7"/>
         <part crc="a228446a" name="004.h7"/>
         <part crc="14d680bb" name="005.j7"/>
-        <part repeat="0xD800">00</part>
-        <part crc="1ab1dd4d" name="001.h1"/>
-        <part repeat="0x1800">00</part>
-        <part crc="4be375ee" name="002.k1"/>
-        <part repeat="0x1800">00</part>
+        <part repeat="0x11800">00</part>
         <part crc="3061d0f9" name="18s030.l6"/>
         <part repeat="0x3FE0">00</part>
         <part crc="047092e0" name="6.7l"/>
+        <part repeat="0x27000">00</part>
+        <part crc="1ab1dd4d" name="001.h1"/>
+        <part repeat="0x7800">00</part>
+        <part crc="4be375ee" name="002.k1"/>
     </rom>
 
     <!-- Index 1: Config -->

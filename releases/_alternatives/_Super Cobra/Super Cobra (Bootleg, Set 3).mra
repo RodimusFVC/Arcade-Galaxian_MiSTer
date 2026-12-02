@@ -42,16 +42,16 @@
         <part crc="99dee0c6" name="2h_b.bin"/>
         <part crc="db7fb865" name="2j_b.bin"/>
         <part crc="5825d73b" name="2l_b.bin"/>
-        <part repeat="0xA000">00</part>
-        <part crc="64d113b4" name="5h_b.bin"/>
-        <part repeat="0x1800">00</part>
-        <part crc="a96316d3" name="5f_b.bin"/>
-        <part repeat="0x1800">00</part>
+        <part repeat="0xE000">00</part>
         <part crc="4e3caeab" name="6e_b.bin"/>
         <part repeat="0x3FE0">00</part>
         <part crc="d4346959" name="1_13_a.bin"/>
         <part crc="cc025d95" name="2_13_a.bin"/>
         <part crc="1628c53f" name="3_13_a.bin"/>
+        <part repeat="0x26800">00</part>
+        <part crc="64d113b4" name="5h_b.bin"/>
+        <part repeat="0x7800">00</part>
+        <part crc="a96316d3" name="5f_b.bin"/>
     </rom>
 
     <!-- Index 1: Config -->

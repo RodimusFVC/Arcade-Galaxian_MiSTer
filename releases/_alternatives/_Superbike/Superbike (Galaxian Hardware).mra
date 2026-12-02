@@ -44,12 +44,12 @@
         <part crc="ba38fe2c" name="moto4-2516.bin"/>
         <part crc="ac1180a3" name="moto5-2532.bin"/>
         <part crc="f5b7627a" name="moto6-2532.bin"/>
-        <part repeat="0xC000">00</part>
-        <part crc="b1d76b59" name="m0hj-2716.bin"/>
-        <part repeat="0x1800">00</part>
-        <part crc="ea5f9f88" name="m0kl-2716.bin"/>
-        <part repeat="0x1800">00</part>
+        <part repeat="0x10000">00</part>
         <part crc="c5f12bc3" name="mmi6331.6l"/>
+        <part repeat="0x2BFE0">00</part>
+        <part crc="b1d76b59" name="m0hj-2716.bin"/>
+        <part repeat="0x7800">00</part>
+        <part crc="ea5f9f88" name="m0kl-2716.bin"/>
     </rom>
 
     <!-- Index 1: Config -->

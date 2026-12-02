@@ -60,12 +60,12 @@
         <part crc="1f9dd8fb" name="5g-2516.bin" offset="0x0" length="0x200"/>
         <part crc="f65edad1" name="6h-trg8-2716.bin" offset="0x200" length="0x600"/>
         <part crc="d18b8e78" name="7h-2716.bin"/>
-        <part repeat="0xB800">00</part>
-        <part crc="2003b2b2" name="9a-tr1-2732.bin"/>
-        <part repeat="0x1000">00</part>
-        <part crc="790e09d3" name="7a-2732.bin"/>
-        <part repeat="0x1000">00</part>
+        <part repeat="0xF800">00</part>
         <part crc="4e3caeab" name="7f-6331-1.bin"/>
+        <part repeat="0x2BFE0">00</part>
+        <part crc="2003b2b2" name="9a-tr1-2732.bin"/>
+        <part repeat="0x7000">00</part>
+        <part crc="790e09d3" name="7a-2732.bin"/>
     </rom>
 
     <!-- Index 1: Config -->

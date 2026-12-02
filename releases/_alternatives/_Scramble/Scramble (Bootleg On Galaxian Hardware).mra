@@ -43,12 +43,12 @@
         <part crc="b8c07b3c" name="scramble.1j"/>
         <part crc="88ac07a0" name="scramble.2j"/>
         <part crc="c67d57ca" name="scramble.3j"/>
-        <part repeat="0xC000">00</part>
-        <part crc="4708845b" name="5f.k"/>
-        <part repeat="0x1800">00</part>
-        <part crc="11fd2887" name="5h.k"/>
-        <part repeat="0x1800">00</part>
+        <part repeat="0x10000">00</part>
         <part crc="4e3caeab" name="82s123.6e"/>
+        <part repeat="0x2BFE0">00</part>
+        <part crc="4708845b" name="5f.k"/>
+        <part repeat="0x7800">00</part>
+        <part crc="11fd2887" name="5h.k"/>
     </rom>
 
     <!-- Index 1: Config -->

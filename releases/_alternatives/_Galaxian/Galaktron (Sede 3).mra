@@ -48,12 +48,12 @@
         <part crc="8eeb4c6f" name="8a.8a"/>
         <part crc="7bd2befa" name="9a.9a"/>
         <part crc="05bf58ed" name="10a.10a"/>
-        <part repeat="0xD800">00</part>
-        <part crc="833e112c" name="7.7a"/>
-        <part repeat="0x1800">00</part>
-        <part crc="eca21395" name="9.9a"/>
-        <part repeat="0x1800">00</part>
+        <part repeat="0x11800">00</part>
         <part crc="24652bc4" name="ims5610.bin"/>
+        <part repeat="0x2BFE0">00</part>
+        <part crc="833e112c" name="7.7a"/>
+        <part repeat="0x7800">00</part>
+        <part crc="eca21395" name="9.9a"/>
     </rom>
 
     <!-- Index 1: Config -->

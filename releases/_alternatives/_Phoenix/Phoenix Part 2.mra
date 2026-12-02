@@ -50,14 +50,14 @@
         <part crc="f31fb9d6" name="6"/>
         <part crc="d3a480c1" name="7"/>
         <part crc="edf9779e" name="8"/>
-        <part repeat="0xC000">00</part>
+        <part repeat="0x10000">00</part>
+        <part crc="6a0c7d87" name="sn74s288n.6l"/>
+        <part repeat="0x2BFE0">00</part>
         <part crc="1a657b1f" name="09"/>
         <part crc="7a2b48e5" name="11"/>
-        <part repeat="0x1000">00</part>
+        <part repeat="0x7000">00</part>
         <part crc="9b570016" name="10"/>
         <part crc="73956244" name="12"/>
-        <part repeat="0x1000">00</part>
-        <part crc="6a0c7d87" name="sn74s288n.6l"/>
     </rom>
 
     <!-- Index 1: Config -->

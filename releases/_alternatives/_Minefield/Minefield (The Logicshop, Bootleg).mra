@@ -50,15 +50,15 @@
         <part crc="00205e04" name="sub-2.bin" offset="0xA00" length="0x1600"/>
         <part repeat="0x1C00">00</part>
         <part crc="98c05d8d" name="sub-3.bin"/>
-        <part repeat="0x6E00">00</part>
-        <part crc="8b5e187a" name="gfx.5f"/>
-        <part repeat="0x1800">00</part>
-        <part crc="4b7e1fbc" name="gfx.5h"/>
-        <part repeat="0x1800">00</part>
+        <part repeat="0xAE00">00</part>
         <part crc="1877368e" name="82s123.6e"/>
         <part repeat="0x3FE0">00</part>
         <part crc="8bef736b" name="snd.2l"/>
         <part crc="f67b3f97" name="snd.2m"/>
+        <part repeat="0x27000">00</part>
+        <part crc="8b5e187a" name="gfx.5f"/>
+        <part repeat="0x7800">00</part>
+        <part crc="4b7e1fbc" name="gfx.5h"/>
     </rom>
 
     <!-- Index 1: Config -->

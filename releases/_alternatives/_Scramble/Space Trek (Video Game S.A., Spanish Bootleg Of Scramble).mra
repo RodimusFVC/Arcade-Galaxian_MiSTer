@@ -43,16 +43,16 @@
         <part crc="9fd96374" name="t6.bin"/>
         <part crc="88ac07a0" name="t7.bin"/>
         <part crc="d20088ee" name="7108.bin"/>
-        <part repeat="0xC000">00</part>
-        <part crc="4708845b" name="t9.bin"/>
-        <part repeat="0x1800">00</part>
-        <part crc="11fd2887" name="10.bin"/>
-        <part repeat="0x1800">00</part>
+        <part repeat="0x10000">00</part>
         <part crc="4e3caeab" name="c01s.6e"/>
         <part repeat="0x3FE0">00</part>
         <part crc="be037cf6" name="s1.bin"/>
         <part crc="de7912da" name="s2.bin"/>
         <part crc="ba2fa933" name="s3.bin"/>
+        <part repeat="0x26800">00</part>
+        <part crc="4708845b" name="t9.bin"/>
+        <part repeat="0x7800">00</part>
+        <part crc="11fd2887" name="10.bin"/>
     </rom>
 
     <!-- Index 1: Config -->

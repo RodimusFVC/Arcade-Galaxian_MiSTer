@@ -44,14 +44,14 @@
         <part crc="f25ed680" name="2l_hb06.bin"/>
         <part crc="c72e0e17" name="2m_hb07.bin"/>
         <part crc="412087b0" name="2p_hb08.bin"/>
-        <part repeat="0xC000">00</part>
-        <part crc="db489c3d" name="5f_hb09.bin"/>
-        <part repeat="0x1800">00</part>
-        <part crc="3977650e" name="5h_hb10.bin"/>
-        <part repeat="0x1800">00</part>
+        <part repeat="0x10000">00</part>
         <part crc="01004d3f" name="6e_prom.bin"/>
         <part repeat="0x3FE0">00</part>
         <part crc="88226086" name="11d_snd.bin"/>
+        <part repeat="0x27800">00</part>
+        <part crc="db489c3d" name="5f_hb09.bin"/>
+        <part repeat="0x7800">00</part>
+        <part crc="3977650e" name="5h_hb10.bin"/>
     </rom>
 
     <!-- Index 1: Config -->

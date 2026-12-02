@@ -42,14 +42,14 @@
         <part crc="be829694" name="2h.cpu"/>
         <part crc="6e197271" name="2j.cpu"/>
         <part crc="a1eb453b" name="2k.cpu"/>
-        <part repeat="0xA000">00</part>
-        <part crc="2c5b612b" name="5f.cpu"/>
-        <part repeat="0x1800">00</part>
-        <part crc="3f5ff3ac" name="5h.cpu"/>
-        <part repeat="0x1800">00</part>
+        <part repeat="0xE000">00</part>
         <part crc="fce333c7" name="colr6f.cpu"/>
         <part repeat="0x3FE0">00</part>
         <part crc="b8d741f1" name="rom0.snd"/>
+        <part repeat="0x27800">00</part>
+        <part crc="2c5b612b" name="5f.cpu"/>
+        <part repeat="0x7800">00</part>
+        <part crc="3f5ff3ac" name="5h.cpu"/>
     </rom>
 
     <!-- Index 1: Config -->

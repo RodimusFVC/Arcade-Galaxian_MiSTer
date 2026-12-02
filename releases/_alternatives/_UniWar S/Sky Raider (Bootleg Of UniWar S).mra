@@ -45,14 +45,14 @@
         <part crc="d915a389" name="sr.06"/>
         <part crc="c9245346" name="m08p_7a.bin"/>
         <part crc="797d45c7" name="n08p_8a.bin"/>
-        <part repeat="0xC000">00</part>
+        <part repeat="0x10000">00</part>
+        <part crc="25c79518" name="uniwars.clr"/>
+        <part repeat="0x2BFE0">00</part>
         <part crc="af069cba" name="sr.10"/>
         <part crc="c26132af" name="h01_2.bin"/>
-        <part repeat="0x1000">00</part>
+        <part repeat="0x7000">00</part>
         <part crc="ff2c20d5" name="sr.09"/>
         <part crc="dcc2b33b" name="k01_2.bin"/>
-        <part repeat="0x1000">00</part>
-        <part crc="25c79518" name="uniwars.clr"/>
     </rom>
 
     <!-- Index 1: Config -->

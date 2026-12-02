@@ -44,15 +44,15 @@
         <part crc="5382f7ed" name="eg-06.2l"/>
         <part crc="1d7109e9" name="eg-07.2m"/>
         <part crc="cf52fb24" name="eg-08.2p"/>
-        <part repeat="0xC000">00</part>
-        <part crc="09ed5818" name="eg-09.5f"/>
-        <part repeat="0x1800">00</part>
-        <part crc="3029f94f" name="eg-10.5h"/>
-        <part repeat="0x1800">00</part>
+        <part repeat="0x10000">00</part>
         <part crc="4e3caeab" name="eg-mb7051.6e"/>
         <part repeat="0x3FE0">00</part>
         <part crc="8ca7b750" name="eg-m11s.5c"/>
         <part crc="9b5bdc0a" name="eg-m12s.5d"/>
+        <part repeat="0x26000">00</part>
+        <part crc="09ed5818" name="eg-09.5f"/>
+        <part repeat="0x7800">00</part>
+        <part crc="3029f94f" name="eg-10.5h"/>
     </rom>
 
     <!-- Index 1: Config -->

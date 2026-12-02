@@ -44,14 +44,16 @@
         <part crc="838c1462" name="5b.bin"/>
         <part crc="df4139fe" name="5c.bin"/>
         <part crc="d07a1fcb" name="5d.bin"/>
-        <part repeat="0xA000">00</part>
+        <part repeat="0xE000">00</part>
+        <part crc="9fe412ff" name="82s123.bin"/>
+        <part repeat="0x2BFE0">00</part>
         <part crc="c26409b5" name="bottom-tms2532.bin" offset="0x0" length="0x800"/>
         <part crc="a2790089" name="top-tms2532.bin" offset="0x800" length="0x800"/>
         <part crc="a2790089" name="top-tms2532.bin" offset="0x0" length="0x1000"/>
+        <part repeat="0x6000">00</part>
         <part crc="4fdd460f" name="c3-bottom-tms2532.bin" offset="0x0" length="0x800"/>
         <part crc="b63cfae4" name="c3-top-tms2532.bin" offset="0x800" length="0x800"/>
         <part crc="b63cfae4" name="c3-top-tms2532.bin" offset="0x0" length="0x1000"/>
-        <part crc="9fe412ff" name="82s123.bin"/>
     </rom>
 
     <!-- Index 1: Config -->

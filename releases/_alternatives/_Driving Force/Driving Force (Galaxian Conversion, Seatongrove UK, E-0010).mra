@@ -65,11 +65,13 @@
         <part crc="42d99594" name="6m-1-2764a.bin" offset="0x1C00" length="0x400"/>
         <part crc="42d99594" name="6m-1-2764a.bin" offset="0x0" length="0x400"/>
         <part crc="42d99594" name="6m-1-2764a.bin" offset="0x400" length="0x400"/>
-        <part repeat="0xC000">00</part>
-        <part crc="156e20bd" name="1j-2764a.bin"/>
-        <part crc="88d0f70b" name="1l-2764a.bin"/>
+        <part repeat="0x10000">00</part>
         <part crc="3110ddae" name="82s123-1.bin"/>
         <part crc="0f0782af" name="82s123-2.bin"/>
+        <part repeat="0x2BFC0">00</part>
+        <part crc="156e20bd" name="1j-2764a.bin"/>
+        <part repeat="0x6000">00</part>
+        <part crc="88d0f70b" name="1l-2764a.bin"/>
     </rom>
 
     <!-- Index 1: Config -->

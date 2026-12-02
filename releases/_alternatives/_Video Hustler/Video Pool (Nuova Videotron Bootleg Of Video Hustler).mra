@@ -39,14 +39,14 @@
     <rom index="0" md5="none" zip="hustlerb3.zip|hustler.zip">
         <part crc="545a27fd" name="billiard_ic4.a4"/>
         <part crc="bec503b1" name="billiard_ic3.a3"/>
-        <part repeat="0xC000">00</part>
-        <part crc="0bdfad0e" name="billiard_ic11.d1"/>
-        <part repeat="0x1800">00</part>
-        <part crc="8e062177" name="billiard_ic12.d2"/>
-        <part repeat="0x1800">00</part>
+        <part repeat="0x10000">00</part>
         <part crc="aa1f7f5e" name="ic10.c3"/>
         <part repeat="0xE0">00</part>
         <part crc="4ac17114" name="ic7.b3"/>
+        <part repeat="0x2BEE0">00</part>
+        <part crc="0bdfad0e" name="billiard_ic11.d1"/>
+        <part repeat="0x7800">00</part>
+        <part crc="8e062177" name="billiard_ic12.d2"/>
     </rom>
 
     <!-- Index 1: Config -->

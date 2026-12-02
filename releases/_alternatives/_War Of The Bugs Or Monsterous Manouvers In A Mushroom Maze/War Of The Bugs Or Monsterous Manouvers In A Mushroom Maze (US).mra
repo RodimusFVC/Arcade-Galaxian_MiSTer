@@ -41,12 +41,12 @@
         <part crc="4495aa14" name="wb-prog-3.7j"/>
         <part crc="e4bd257c" name="wb-prog-4.7n"/>
         <part crc="71257bb4" name="wb-prog-5.7p"/>
-        <part repeat="0xD800">00</part>
-        <part crc="8100fa85" name="warofbug.1k"/>
-        <part repeat="0x1800">00</part>
-        <part crc="d1220ae9" name="warofbug.1j"/>
-        <part repeat="0x1800">00</part>
+        <part repeat="0x11800">00</part>
         <part crc="8688e64b" name="warofbug.clr"/>
+        <part repeat="0x2BFE0">00</part>
+        <part crc="8100fa85" name="warofbug.1k"/>
+        <part repeat="0x7800">00</part>
+        <part crc="d1220ae9" name="warofbug.1j"/>
     </rom>
 
     <!-- Index 1: Config -->

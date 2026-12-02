@@ -41,14 +41,14 @@
         <part crc="72eef4f2" name="3"/>
         <part crc="887c95dd" name="4"/>
         <part crc="e5b777ca" name="1"/>
-        <part repeat="0xB000">00</part>
+        <part repeat="0xF000">00</part>
+        <part crc="4e3caeab" name="prom.bin"/>
+        <part repeat="0x2BFE0">00</part>
         <part crc="7efb9dc5" name="lbuggx.a" offset="0x800" length="0x800"/>
         <part crc="7efb9dc5" name="lbuggx.a" offset="0x0" length="0x800"/>
-        <part repeat="0x1000">00</part>
+        <part repeat="0x7000">00</part>
         <part crc="351d4ddc" name="lbuggx.b" offset="0x800" length="0x800"/>
         <part crc="351d4ddc" name="lbuggx.b" offset="0x0" length="0x800"/>
-        <part repeat="0x1000">00</part>
-        <part crc="4e3caeab" name="prom.bin"/>
     </rom>
 
     <!-- Index 1: Config -->

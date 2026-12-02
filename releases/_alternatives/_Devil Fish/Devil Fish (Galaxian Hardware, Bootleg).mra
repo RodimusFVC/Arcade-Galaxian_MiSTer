@@ -45,16 +45,16 @@
         <part crc="4e77f097" name="dfish2.7h" offset="0x0" length="0x800"/>
         <part crc="3f16a4c6" name="dfish3.7k" offset="0x0" length="0x800"/>
         <part crc="11fc7e59" name="dfish4.7m" offset="0x0" length="0x800"/>
-        <part repeat="0xC000">00</part>
+        <part repeat="0x10000">00</part>
+        <part crc="4e3caeab" name="82s123.6e"/>
+        <part repeat="0x2BFE0">00</part>
         <part crc="ace6e31f" name="dfish5.1h" offset="0x800" length="0x800"/>
         <part repeat="0x800">00</part>
         <part crc="ace6e31f" name="dfish5.1h" offset="0x0" length="0x800"/>
-        <part repeat="0x800">00</part>
+        <part repeat="0x6800">00</part>
         <part crc="d7a6c4c4" name="dfish6.1k" offset="0x800" length="0x800"/>
         <part repeat="0x800">00</part>
         <part crc="d7a6c4c4" name="dfish6.1k" offset="0x0" length="0x800"/>
-        <part repeat="0x800">00</part>
-        <part crc="4e3caeab" name="82s123.6e"/>
     </rom>
 
     <!-- Index 1: Config -->

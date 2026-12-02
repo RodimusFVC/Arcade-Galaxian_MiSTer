@@ -50,14 +50,15 @@
         <part crc="32ca5b43" name="horz_p.bin" offset="0x1000" length="0x1000"/>
         <part crc="32ca5b43" name="horz_p.bin" offset="0x2000" length="0x1000"/>
         <part crc="32ca5b43" name="horz_p.bin" offset="0x3000" length="0x1000"/>
-        <part repeat="0xC000">00</part>
-        <part crc="97069ad5" name="horz_g.bin" offset="0x0" length="0x2000"/>
-        <part crc="ff64e84b" name="horz_r.bin" offset="0x0" length="0x2000"/>
+        <part repeat="0x10000">00</part>
         <part crc="737802bf" name="82s123.bin"/>
         <part repeat="0xE0">00</part>
         <part crc="aace7fa5" name="82s147.bin" offset="0x0" length="0x40"/>
-        <part repeat="0xFEC0">00</part>
+        <part repeat="0x2BEC0">00</part>
+        <part crc="97069ad5" name="horz_g.bin" offset="0x0" length="0x2000"/>
         <part crc="97069ad5" name="horz_g.bin" offset="0x2000" length="0x2000"/>
+        <part repeat="0x4000">00</part>
+        <part crc="ff64e84b" name="horz_r.bin" offset="0x0" length="0x2000"/>
         <part crc="ff64e84b" name="horz_r.bin" offset="0x2000" length="0x2000"/>
     </rom>
 

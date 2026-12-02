@@ -38,12 +38,12 @@
         <part crc="54899e8b" name="rom1.bin"/>
         <part crc="3c90fbfc" name="rom2.bin"/>
         <part crc="79fe313b" name="rom3.bin"/>
-        <part repeat="0xD000">00</part>
-        <part crc="464285e8" name="rom7.bin"/>
-        <part repeat="0x1800">00</part>
-        <part crc="92056dcc" name="rom8.bin"/>
-        <part repeat="0x1800">00</part>
+        <part repeat="0x11000">00</part>
         <part crc="605ea6e9" name="ozon1.clr"/>
+        <part repeat="0x2BFE0">00</part>
+        <part crc="464285e8" name="rom7.bin"/>
+        <part repeat="0x7800">00</part>
+        <part crc="92056dcc" name="rom8.bin"/>
     </rom>
 
     <!-- Index 1: Config -->

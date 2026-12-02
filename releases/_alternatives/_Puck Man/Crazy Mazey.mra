@@ -46,12 +46,12 @@
         <part crc="27aeff15" name="cm.7h" offset="0x800" length="0x800"/>
         <part crc="0ae404f3" name="cm.7k" offset="0x800" length="0x800"/>
         <part crc="f553eca3" name="cm.7m" offset="0x800" length="0x800"/>
-        <part repeat="0xC000">00</part>
-        <part crc="5b347525" name="cm.1h"/>
-        <part repeat="0x1000">00</part>
-        <part crc="30203318" name="cm.1k"/>
-        <part repeat="0x1000">00</part>
+        <part repeat="0x10000">00</part>
         <part crc="fbb00a71" name="cm.6l"/>
+        <part repeat="0x2BFE0">00</part>
+        <part crc="5b347525" name="cm.1h"/>
+        <part repeat="0x7000">00</part>
+        <part crc="30203318" name="cm.1k"/>
     </rom>
 
     <!-- Index 1: Config -->

@@ -41,12 +41,12 @@
         <part crc="735ff481" name="bh4"/>
         <part crc="3f657be9" name="bh5"/>
         <part crc="a057ab35" name="bh6"/>
-        <part repeat="0xD000">00</part>
-        <part crc="975ba821" name="bh7"/>
-        <part repeat="0x1800">00</part>
-        <part crc="03d11020" name="bh8"/>
-        <part repeat="0x1800">00</part>
+        <part repeat="0x11000">00</part>
         <part crc="c3ac9467" name="6l.bpr"/>
+        <part repeat="0x2BFE0">00</part>
+        <part crc="975ba821" name="bh7"/>
+        <part repeat="0x7800">00</part>
+        <part crc="03d11020" name="bh8"/>
     </rom>
 
     <!-- Index 1: Config -->

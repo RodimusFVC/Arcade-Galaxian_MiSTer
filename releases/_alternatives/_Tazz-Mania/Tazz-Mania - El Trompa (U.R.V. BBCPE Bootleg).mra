@@ -43,14 +43,14 @@
         <part crc="5d0651bd" name="13203.bin"/>
         <part crc="9082ac06" name="13204.bin"/>
         <part crc="9c2a08a2" name="13205.bin"/>
-        <part repeat="0xA000">00</part>
-        <part crc="2c5b612b" name="13206.bin"/>
-        <part repeat="0x1800">00</part>
-        <part crc="3f5ff3ac" name="13207.bin"/>
-        <part repeat="0x1800">00</part>
+        <part repeat="0xE000">00</part>
         <part crc="aa1f7f5e" name="prom.bin"/>
         <part repeat="0x3FE0">00</part>
         <part crc="b8d741f1" name="13208.bin"/>
+        <part repeat="0x27800">00</part>
+        <part crc="2c5b612b" name="13206.bin"/>
+        <part repeat="0x7800">00</part>
+        <part crc="3f5ff3ac" name="13207.bin"/>
     </rom>
 
     <!-- Index 1: Config -->

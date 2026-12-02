@@ -43,15 +43,15 @@
         <part crc="9fd96374" name="3d.bin"/>
         <part crc="88ac07a0" name="3c.bin"/>
         <part crc="75232e09" name="3a.bin"/>
-        <part repeat="0xC000">00</part>
-        <part crc="4708845b" name="5f.bin"/>
-        <part repeat="0x1800">00</part>
-        <part crc="11fd2887" name="5h.bin"/>
-        <part repeat="0x1800">00</part>
+        <part repeat="0x10000">00</part>
         <part crc="4e3caeab" name="mb7051.bin"/>
         <part repeat="0x3FE0">00</part>
         <part crc="97ba15e8" name="8k.bin"/>
         <part crc="6510761d" name="8l.bin"/>
+        <part repeat="0x27000">00</part>
+        <part crc="4708845b" name="5f.bin"/>
+        <part repeat="0x7800">00</part>
+        <part crc="11fd2887" name="5h.bin"/>
     </rom>
 
     <!-- Index 1: Config -->

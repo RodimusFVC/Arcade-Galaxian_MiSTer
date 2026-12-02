@@ -40,15 +40,15 @@
         <part crc="9f4c8ed7" name="600_vid.2f"/>
         <part crc="a92ef056" name="600_vid.2h"/>
         <part crc="6dadd72d" name="600_vid.2j"/>
-        <part repeat="0xB000">00</part>
-        <part crc="006c3d56" name="600_vid.5h"/>
-        <part repeat="0x1800">00</part>
-        <part crc="7dbc0426" name="600_vid.5f"/>
-        <part repeat="0x1800">00</part>
+        <part repeat="0xF000">00</part>
         <part crc="f3ef02dd" name="turtles.clr"/>
         <part repeat="0x3FE0">00</part>
         <part crc="1773c68e" name="600_snd.5c"/>
         <part crc="a311b998" name="600_snd.5d"/>
+        <part repeat="0x26000">00</part>
+        <part crc="006c3d56" name="600_vid.5h"/>
+        <part repeat="0x7800">00</part>
+        <part crc="7dbc0426" name="600_vid.5f"/>
     </rom>
 
     <!-- Index 1: Config -->

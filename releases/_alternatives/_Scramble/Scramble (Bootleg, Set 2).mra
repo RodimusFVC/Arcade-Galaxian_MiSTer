@@ -39,12 +39,12 @@
         <part crc="f2179cf5" name="r2.7h"/>
         <part crc="941c804e" name="r3.7k"/>
         <part crc="0c3297a6" name="top32"/>
-        <part repeat="0xC000">00</part>
-        <part crc="4708845b" name="6.1h"/>
-        <part repeat="0x1800">00</part>
-        <part crc="11fd2887" name="5.1k"/>
-        <part repeat="0x1800">00</part>
+        <part repeat="0x10000">00</part>
         <part crc="4e3caeab" name="c01s.6e"/>
+        <part repeat="0x2BFE0">00</part>
+        <part crc="4708845b" name="6.1h"/>
+        <part repeat="0x7800">00</part>
+        <part crc="11fd2887" name="5.1k"/>
     </rom>
 
     <!-- Index 1: Config -->

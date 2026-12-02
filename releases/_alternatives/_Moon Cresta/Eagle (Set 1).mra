@@ -44,20 +44,20 @@
         <part crc="0dea20d5" name="e6"/>
         <part crc="b45af1e8" name="e7"/>
         <part crc="c437a876" name="e8"/>
-        <part repeat="0xC000">00</part>
+        <part repeat="0x10000">00</part>
+        <part crc="6a0c7d87" name="l06_prom.bin"/>
+        <part repeat="0x2BFE0">00</part>
         <part crc="40ce58bf" name="e10"/>
         <part crc="628fdeed" name="e12" offset="0x0" length="0x200"/>
         <part crc="628fdeed" name="e12" offset="0x400" length="0x200"/>
         <part crc="628fdeed" name="e12" offset="0x200" length="0x200"/>
         <part crc="628fdeed" name="e12" offset="0x600" length="0x200"/>
-        <part repeat="0x1000">00</part>
+        <part repeat="0x7000">00</part>
         <part crc="ba664099" name="e9"/>
         <part crc="ee4ec5fd" name="e11" offset="0x0" length="0x200"/>
         <part crc="ee4ec5fd" name="e11" offset="0x400" length="0x200"/>
         <part crc="ee4ec5fd" name="e11" offset="0x200" length="0x200"/>
         <part crc="ee4ec5fd" name="e11" offset="0x600" length="0x200"/>
-        <part repeat="0x1000">00</part>
-        <part crc="6a0c7d87" name="l06_prom.bin"/>
     </rom>
 
     <!-- Index 1: Config -->

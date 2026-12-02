@@ -45,16 +45,16 @@
         <part crc="6d475afc" name="co05.bin"/>
         <part crc="cbe863d3" name="co06.bin"/>
         <part crc="9b6ee47a" name="co07.bin"/>
-        <part repeat="0xC800">00</part>
+        <part repeat="0x10800">00</part>
+        <part crc="6a0c7d87" name="cocamatic_prom.bin"/>
+        <part repeat="0x2BFE0">00</part>
         <part crc="b2ed320b" name="co10.bin"/>
         <part repeat="0x800">00</part>
         <part crc="44a45b72" name="co11.bin"/>
-        <part repeat="0x800">00</part>
+        <part repeat="0x6800">00</part>
         <part crc="ab88b2c4" name="co09.bin"/>
         <part repeat="0x800">00</part>
         <part crc="fa84659f" name="co12.bin"/>
-        <part repeat="0x800">00</part>
-        <part crc="6a0c7d87" name="cocamatic_prom.bin"/>
     </rom>
 
     <!-- Index 1: Config -->

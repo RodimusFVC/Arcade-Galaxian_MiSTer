@@ -55,12 +55,12 @@
         <part crc="8a4018ae" name="omc_9-2516.bin"/>
         <part repeat="0x8000">00</part>
         <part crc="e4cbb827" name="omc_3-2716.bin"/>
-        <part repeat="0x3800">00</part>
-        <part crc="2c51f2f1" name="omc_10-2516.bin"/>
-        <part repeat="0x1800">00</part>
-        <part crc="3029f94f" name="omc_11-2716.bin"/>
-        <part repeat="0x1800">00</part>
+        <part repeat="0x7800">00</part>
         <part crc="6a0c7d87" name="omc_27s19.bin"/>
+        <part repeat="0x2BFE0">00</part>
+        <part crc="2c51f2f1" name="omc_10-2516.bin"/>
+        <part repeat="0x7800">00</part>
+        <part crc="3029f94f" name="omc_11-2716.bin"/>
     </rom>
 
     <!-- Index 1: Config -->

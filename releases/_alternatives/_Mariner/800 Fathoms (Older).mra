@@ -42,15 +42,15 @@
         <part repeat="0x1800">00</part>
         <part crc="d7ebcb8e" name="tm5.2p" offset="0x800" length="0x800"/>
         <part crc="d7ebcb8e" name="tm5.2p" offset="0x0" length="0x800"/>
-        <part repeat="0x9800">00</part>
-        <part crc="70ae611f" name="tm8.5f"/>
-        <part repeat="0x1000">00</part>
-        <part crc="8e4e999e" name="tm9.5h"/>
-        <part repeat="0x1000">00</part>
+        <part repeat="0xD800">00</part>
         <part crc="ca42b6dd" name="t4.6e"/>
         <part repeat="0xE0">00</part>
         <part crc="ad208ccc" name="t6.6p" offset="0x0" length="0x40"/>
         <part crc="1bd88cff" name="t5.7p"/>
+        <part repeat="0x2BEA0">00</part>
+        <part crc="70ae611f" name="tm8.5f"/>
+        <part repeat="0x7000">00</part>
+        <part crc="8e4e999e" name="tm9.5h"/>
     </rom>
 
     <!-- Index 1: Config -->

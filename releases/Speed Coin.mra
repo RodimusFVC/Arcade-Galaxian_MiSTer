@@ -39,15 +39,15 @@
     <rom index="0" md5="none" zip="spdcoin.zip">
         <part crc="65cf1e49" name="spdcoin.2c"/>
         <part crc="1ee59232" name="spdcoin.2e"/>
-        <part repeat="0xE000">00</part>
-        <part crc="dd5f1dbc" name="spdcoin.5f"/>
-        <part repeat="0x1800">00</part>
-        <part crc="ab1fe81b" name="spdcoin.5h"/>
-        <part repeat="0x1800">00</part>
+        <part repeat="0x12000">00</part>
         <part crc="1a2ccc56" name="spdcoin.clr"/>
         <part repeat="0x3FE0">00</part>
         <part crc="b4cf64b7" name="spdcoin.5c"/>
         <part crc="92304df0" name="spdcoin.5d"/>
+        <part repeat="0x27000">00</part>
+        <part crc="dd5f1dbc" name="spdcoin.5f"/>
+        <part repeat="0x7800">00</part>
+        <part crc="ab1fe81b" name="spdcoin.5h"/>
     </rom>
 
     <!-- Index 1: Config -->

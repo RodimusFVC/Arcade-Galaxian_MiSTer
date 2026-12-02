@@ -81,12 +81,12 @@
         <part crc="f29642bf" name="4-2732.bin" offset="0xC00" length="0x200"/>
         <part crc="e864c286" name="5-2732.bin" offset="0xE00" length="0x200"/>
         <part crc="dcf98f2c" name="6-2716.bin"/>
-        <part repeat="0x9800">00</part>
-        <part crc="1e5da9d6" name="2732.j1"/>
-        <part repeat="0x1000">00</part>
-        <part crc="a57adb0a" name="2732.l1"/>
-        <part repeat="0x1000">00</part>
+        <part repeat="0xD800">00</part>
         <part crc="24652bc4" name="mb7051.6l"/>
+        <part repeat="0x2BFE0">00</part>
+        <part crc="1e5da9d6" name="2732.j1"/>
+        <part repeat="0x7000">00</part>
+        <part crc="a57adb0a" name="2732.l1"/>
     </rom>
 
     <!-- Index 1: Config -->

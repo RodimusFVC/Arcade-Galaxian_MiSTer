@@ -46,16 +46,16 @@
         <part crc="5b2e4293" name="rom2.bin" offset="0x800" length="0x800"/>
         <part crc="c06e30a4" name="rom3.bin" offset="0x800" length="0x800"/>
         <part crc="592b4ba8" name="rom4.bin" offset="0x800" length="0x800"/>
-        <part repeat="0xC000">00</part>
+        <part repeat="0x10000">00</part>
+        <part crc="24652bc4" name="sn74s288n.6l"/>
+        <part repeat="0x2BFE0">00</part>
         <part crc="f2d8c01e" name="rom5.bin" offset="0x800" length="0x800"/>
         <part repeat="0x800">00</part>
         <part crc="f2d8c01e" name="rom5.bin" offset="0x0" length="0x800"/>
-        <part repeat="0x800">00</part>
+        <part repeat="0x6800">00</part>
         <part crc="346a1720" name="rom6.bin" offset="0x800" length="0x800"/>
         <part repeat="0x800">00</part>
         <part crc="346a1720" name="rom6.bin" offset="0x0" length="0x800"/>
-        <part repeat="0x800">00</part>
-        <part crc="24652bc4" name="sn74s288n.6l"/>
     </rom>
 
     <!-- Index 1: Config -->

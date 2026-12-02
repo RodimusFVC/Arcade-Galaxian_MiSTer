@@ -40,16 +40,16 @@
         <part crc="18db074d" name="pac2.bin"/>
         <part crc="abb98b1d" name="pac3.bin"/>
         <part crc="2403c78e" name="pac4.bin"/>
-        <part repeat="0xC000">00</part>
+        <part repeat="0x10000">00</part>
+        <part crc="759647e3" name="ghostmun.clr"/>
+        <part repeat="0x2BFE0">00</part>
         <part crc="b2ed320b" name="blpac12b"/>
         <part repeat="0x800">00</part>
         <part crc="44a45b72" name="blpac10b"/>
-        <part repeat="0x800">00</part>
+        <part repeat="0x6800">00</part>
         <part crc="ab88b2c4" name="blpac11b"/>
         <part repeat="0x800">00</part>
         <part crc="fa84659f" name="blpac9b"/>
-        <part repeat="0x800">00</part>
-        <part crc="759647e3" name="ghostmun.clr"/>
     </rom>
 
     <!-- Index 1: Config -->

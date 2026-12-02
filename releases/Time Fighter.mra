@@ -45,12 +45,14 @@
         <part crc="eff73185" name="tp04"/>
         <part crc="85023e4a" name="tp05"/>
         <part crc="b6b8aaf9" name="tp06"/>
-        <part repeat="0xA000">00</part>
+        <part repeat="0xE000">00</part>
+        <part crc="800f5718" name="prom-74g138"/>
+        <part repeat="0x2BFE0">00</part>
         <part crc="5f57342c" name="tp07"/>
         <part crc="636fd772" name="tp09"/>
+        <part repeat="0x6000">00</part>
         <part crc="2dc3c48b" name="tp08"/>
         <part crc="b27b450c" name="tp10"/>
-        <part crc="800f5718" name="prom-74g138"/>
     </rom>
 
     <!-- Index 1: Config -->

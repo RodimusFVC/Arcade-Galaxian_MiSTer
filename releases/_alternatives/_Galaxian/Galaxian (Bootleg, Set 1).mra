@@ -47,12 +47,12 @@
         <part crc="78c53607" name="8.bn"/>
         <part crc="901894cc" name="9.bn"/>
         <part crc="5876f695" name="10.bn"/>
-        <part repeat="0xD800">00</part>
-        <part crc="39fb43a4" name="11.bn"/>
-        <part repeat="0x1800">00</part>
-        <part crc="7e3f56a2" name="12.bn"/>
-        <part repeat="0x1800">00</part>
+        <part repeat="0x11800">00</part>
         <part crc="c3ac9467" name="6l.bpr"/>
+        <part repeat="0x2BFE0">00</part>
+        <part crc="39fb43a4" name="11.bn"/>
+        <part repeat="0x7800">00</part>
+        <part crc="7e3f56a2" name="12.bn"/>
     </rom>
 
     <!-- Index 1: Config -->

@@ -50,12 +50,13 @@
         <part crc="db34f130" name="cpu.bin" offset="0x1000" length="0x1000"/>
         <part crc="db34f130" name="cpu.bin" offset="0x2000" length="0x1000"/>
         <part crc="db34f130" name="cpu.bin" offset="0x3000" length="0x1000"/>
-        <part repeat="0xC000">00</part>
-        <part crc="c2ad5c84" name="vid_j1.bin" offset="0x0" length="0x2000"/>
-        <part crc="535be505" name="vid_p.bin" offset="0x0" length="0x2000"/>
+        <part repeat="0x10000">00</part>
         <part crc="16b19bfa" name="prom.bin"/>
-        <part repeat="0xFFE0">00</part>
+        <part repeat="0x2BFE0">00</part>
+        <part crc="c2ad5c84" name="vid_j1.bin" offset="0x0" length="0x2000"/>
         <part crc="c2ad5c84" name="vid_j1.bin" offset="0x2000" length="0x2000"/>
+        <part repeat="0x4000">00</part>
+        <part crc="535be505" name="vid_p.bin" offset="0x0" length="0x2000"/>
         <part crc="535be505" name="vid_p.bin" offset="0x2000" length="0x2000"/>
     </rom>
 

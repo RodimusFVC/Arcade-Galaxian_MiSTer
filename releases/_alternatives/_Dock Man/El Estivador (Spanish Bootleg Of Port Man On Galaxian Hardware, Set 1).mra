@@ -45,12 +45,12 @@
         <part crc="72a38ad0" name="port_man_sub_7.f2"/>
         <part crc="d7017450" name="port_man_sub_8.f1"/>
         <part crc="2459fe44" name="port_man_sub_9.1d"/>
-        <part repeat="0xB000">00</part>
-        <part crc="71e3debd" name="port_man_4k.kl"/>
-        <part repeat="0x1000">00</part>
-        <part crc="b66a763d" name="port_man_4k.hj"/>
-        <part repeat="0x1000">00</part>
+        <part repeat="0xF000">00</part>
         <part crc="6a0c7d87" name="port_man_82s123.6l"/>
+        <part repeat="0x2BFE0">00</part>
+        <part crc="71e3debd" name="port_man_4k.kl"/>
+        <part repeat="0x7000">00</part>
+        <part crc="b66a763d" name="port_man_4k.hj"/>
     </rom>
 
     <!-- Index 1: Config -->

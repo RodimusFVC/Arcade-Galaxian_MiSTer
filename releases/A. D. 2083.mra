@@ -45,17 +45,19 @@
         <part repeat="0x6000">00</part>
         <part crc="bcfa655f" name="ad2.8o"/>
         <part crc="60655225" name="ad3.7o"/>
-        <part repeat="0x2000">00</part>
-        <part crc="388cdd21" name="ad4.5k"/>
-        <part crc="f53f3449" name="ad5.3k"/>
+        <part repeat="0x6000">00</part>
         <part crc="2759aebd" name="prom-am27s19dc.1m"/>
         <part repeat="0x3FE0">00</part>
         <part crc="80f39b0f" name="ad1s.3d"/>
         <part crc="5177fe2b" name="ad2s.4d"/>
-        <part repeat="0xD000">00</part>
+        <part repeat="0x1000">00</part>
         <part crc="4cb93fff" name="ad1v.9a"/>
         <part crc="4b530ea7" name="ad2v.10a"/>
         <part crc="c58a4f6a" name="prom-sn74s188.8a"/>
+        <part repeat="0x21FE0">00</part>
+        <part crc="388cdd21" name="ad4.5k"/>
+        <part repeat="0x6000">00</part>
+        <part crc="f53f3449" name="ad5.3k"/>
     </rom>
 
     <!-- Index 1: Config -->

@@ -45,16 +45,16 @@
         <part crc="287fcbe0" name="moon7"/>
         <part crc="d1542234" name="moon1"/>
         <part crc="93d22cee" name="moon3"/>
-        <part repeat="0xC800">00</part>
+        <part repeat="0x10800">00</part>
+        <part crc="4e3caeab" name="mb7051.6l"/>
+        <part repeat="0x2BFE0">00</part>
         <part crc="f2d8c01e" name="moon_4l.bin" offset="0x800" length="0x800"/>
         <part repeat="0x800">00</part>
         <part crc="f2d8c01e" name="moon_4l.bin" offset="0x0" length="0x800"/>
-        <part repeat="0x800">00</part>
+        <part repeat="0x6800">00</part>
         <part crc="346a1720" name="moon_h5.bin" offset="0x800" length="0x800"/>
         <part repeat="0x800">00</part>
         <part crc="346a1720" name="moon_h5.bin" offset="0x0" length="0x800"/>
-        <part repeat="0x800">00</part>
-        <part crc="4e3caeab" name="mb7051.6l"/>
     </rom>
 
     <!-- Index 1: Config -->

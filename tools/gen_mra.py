@@ -70,7 +70,8 @@ class Core(mra_lib.Core):
     RBF = RBF
     MAME_VERSION = MAME_VERSION
     MRA_TIMESTAMP = "20260928000000"
-    DRIVERS = ["galaxian.cpp", "galaxold.cpp", "scramble.cpp", "scobra.cpp", "dambustr.cpp", "galaxian_rockclim.cpp"]
+    DRIVERS = ["galaxian.cpp", "galaxold.cpp", "scramble.cpp", "scobra.cpp", "dambustr.cpp", "galaxian_rockclim.cpp",
+               "fastfred.cpp", "119.cpp"]
     PER_DRIVER = True
     # drivers that only hold parent sets of our clones (dockman, thepit, ckong, scorpion ...)
     PARENT_DRIVERS = ["bagman.cpp", "cclimber.cpp", "centiped.cpp", "cvs.cpp", "ladybug.cpp", "pacman.cpp", "phoenix.cpp",
@@ -101,11 +102,20 @@ class Core(mra_lib.Core):
     WORKING_HERE = WORKING_HERE
     PORT_REWRITE = {m: vtr_coins for m in ("dkingjrv", "dingov", "junglekv")}
     REGION_FROM = REGION_FROM
+    # stores read in the same clock as the main CPU program (passaudit 5c): everything else packs into prog_rom
+    ROM_PARALLEL = {"gfx0": "video: plane 0 (tiles + sprites) every pixel, while the CPUs run",
+                    "gfx1": "video: plane 1, in the same clock as plane 0",
+                    "gfx2": "video: third plane / Kaneko blue PROM, in the same clock as planes 0 / 1",
+                    "gfx3": "video: Rock Climber background, in the same clock as the sprite / tile planes",
+                    "audiocpu": "sound CPU program (rom0), fetched while the main CPU runs",
+                    "aux": "sample / speech ROM, read by its chip (Moon Shuttle samples, Digitalker, TMS5110, 8039) while "
+                           "the CPUs run"}
     ROM_MOVE = ROM_MOVE
     WORD_SWAP_AS_DUMPED = True                          # BMX Stunts: the board swaps the byte pair (A0 inverted)
     SUPPORTED = SUPPORTED
 
-    PORTS = [("IN0",), ("IN1",), ("IN2", "DSW0", "DSW1"), ("IN3", "FAKE", "DSW", "DSW1"), ("IN4", "COINAGE", "LIVES"), ("",)]
+    PORTS = [("IN0", "BUTTONS"), ("IN1", "JOYS"), ("IN2", "DSW0", "DSW1"), ("IN3", "FAKE", "DSW", "DSW1", "DSW2"),
+             ("IN4", "COINAGE", "LIVES"), ("",)]
     UNIQUE_PORT_TAGS = True
     MAX_DIP_PORTS = 5
     DIP_BYTE_PER_PORT = True
@@ -127,6 +137,8 @@ class Core(mra_lib.Core):
     def pre_place(self, segs, g, variant):
         """S2650 ROM pages 0000 / 2000 / 4000 / 6000 (4K) -> 0000-3FFF; gfx1 / gfx2 bitplanes to their plane stores."""
         cfg, name = self.cfg(variant), g["name"]
+        if cfg[0] & 0x40:
+            segs = self.kn_split(segs, cfg[0])
         if cfg[13] & B7_S2650:
             for s in segs:
                 if s["region"] == "maincpu":
@@ -148,9 +160,61 @@ class Core(mra_lib.Core):
             planes = [dict(s, region={"gfx2_p0": "gfx1_p0h", "gfx2_p1": "gfx1_p1h"}.get(s["region"], s["region"]))
                       for s in planes]
         if g["machine"] in WIDE_GFX:                    # 32K planes: gfx1_w0 / gfx1_w1
-            return [dict(s, region={"gfx1_p0": "gfx1_w0", "gfx1_p1": "gfx1_w1"}.get(s["region"], s["region"]))
-                    for s in planes]
-        return self.split_high(planes)
+            planes = [dict(s, region={"gfx1_p0": "gfx1_w0", "gfx1_p1": "gfx1_w1"}.get(s["region"], s["region"]))
+                      for s in planes]
+        else:
+            planes = self.split_high(planes)
+        return self.to_store(planes, name)
+
+    @staticmethod
+    def to_store(segs, setname):
+        """sub-regions (STORE) -> their physical store at the store's offset: one download window per store."""
+        out = []
+        for s in segs:
+            st = STORE.get(s["region"])
+            if st is None:
+                out.append(s)
+                continue
+            store, off, size = st
+            if s["dst"] >= size:
+                continue
+            if s["dst"] + s["len"] > size:
+                raise SystemExit(f"{setname}: {s['name']} overruns {s['region']}")
+            out.append(dict(s, region=store, dst=s["dst"] + off))
+        return out
+
+    @staticmethod
+    def kn_split(segs, variant):
+        """Extra boards (fastfred.cpp / 119.cpp): each 3-plane gfx region by thirds into the KN windows (third n = plane
+        n); Kaneko colour PROMs (R / G / B, 0x100 each) to their gfx blocks. Imago: gfx2 = sprite DMA source, gfx3 = fg
+        (only plane 0 is ROM, the rest ROM_FILL), gfx4 = web (1 plane)."""
+        xmap = (variant >> 6 & 2) | (variant >> 5 & 1)
+        out = []
+        for s in segs:
+            rg = s["region"]
+            if rg in ("gfx1", "tiles"):
+                names = ("kn_t0", "kn_t1", "kn_t2")
+            elif rg == "gfx2":
+                names = ("kn_d0", "kn_d1", "kn_s2") if xmap == 2 else ("kn_s0", "kn_s1", "kn_s2")
+            elif rg == "gfx3":
+                names = ("kn_fg", None, None)
+            elif rg == "gfx4":
+                out.append(dict(s, region="kn_web"))
+                continue
+            elif rg == "proms" and xmap != 3 and s["rsize"] == 0x300:
+                names = ("kn_r", "kn_g", "kn_b")
+            elif rg == "proms" and xmap != 3:          # Boggy '84 bootleg set 2: one 32-byte PROM (MAME: not working)
+                out.append(dict(s, region="kn_r"))
+                continue
+            else:
+                out.append(s)
+                continue
+            third = s["rsize"] // 3
+            for i, nm in enumerate(names):
+                lo, hi = max(s["dst"], i * third), min(s["dst"] + s["len"], (i + 1) * third)
+                if nm and lo < hi:
+                    out.append(dict(s, region=nm, src=s["src"] + lo - s["dst"], dst=lo - i * third, len=hi - lo))
+        return out
 
     @staticmethod
     def split_planes(segs, packed, bpp3, setname):
@@ -205,7 +269,7 @@ class Core(mra_lib.Core):
     def index0(self, segs, g, variant):
         """4K gfx planes read with 8K codes (GFX_MIRROR): the upper 4K mirrors the lower; bytes 64+ = board config."""
         if g["name"] in GFX_MIRROR:
-            for base in (REGIONS["gfx1_p0"][0], REGIONS["gfx1_p1"][0]):
+            for base in (REGIONS["gfx0"][0], REGIONS["gfx1"][0]):
                 half = [s for s in segs if base <= s["addr"] < base + 0x1000]
                 if not half or any(s["addr"] + s["len"] > base + 0x1000 for s in half):
                     raise SystemExit(f'{g["name"]}: gfx mirror')

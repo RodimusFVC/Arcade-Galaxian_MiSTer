@@ -42,14 +42,14 @@
         <part crc="b2170d3b" name="c_2_galactica_cirsa"/>
         <part crc="51c95126" name="f_2_galactica_cirsa"/>
         <part crc="16b9d56d" name="g_2_galactica_cirsa"/>
-        <part repeat="0xD000">00</part>
-        <part crc="6babd14e" name="h_2_galactica_cirsa" offset="0x0" length="0x800"/>
-        <part crc="6babd14e" name="h_2_galactica_cirsa" offset="0x0" length="0x800"/>
-        <part repeat="0x1000">00</part>
-        <part crc="0997e81b" name="i_2_galactica_cirsa" offset="0x0" length="0x800"/>
-        <part crc="0997e81b" name="i_2_galactica_cirsa" offset="0x0" length="0x800"/>
-        <part repeat="0x1000">00</part>
+        <part repeat="0x11000">00</part>
         <part crc="c3ac9467" name="74s288n"/>
+        <part repeat="0x2BFE0">00</part>
+        <part crc="6babd14e" name="h_2_galactica_cirsa" offset="0x0" length="0x800"/>
+        <part crc="6babd14e" name="h_2_galactica_cirsa" offset="0x0" length="0x800"/>
+        <part repeat="0x7000">00</part>
+        <part crc="0997e81b" name="i_2_galactica_cirsa" offset="0x0" length="0x800"/>
+        <part crc="0997e81b" name="i_2_galactica_cirsa" offset="0x0" length="0x800"/>
     </rom>
 
     <!-- Index 1: Config -->

@@ -38,15 +38,15 @@
         <part crc="7cb6a940" name="vh1.ic5"/>
         <part crc="4ca45239" name="vh2.ic6"/>
         <part crc="4c752453" name="vh3.ic7"/>
-        <part repeat="0xD000">00</part>
-        <part crc="0bdfad0e" name="hc2"/>
-        <part repeat="0x1800">00</part>
-        <part crc="8e062177" name="hc1"/>
-        <part repeat="0x1800">00</part>
+        <part repeat="0x11000">00</part>
         <part crc="aa1f7f5e" name="hustler.clr"/>
         <part repeat="0x3FE0">00</part>
         <part crc="7a946544" name="ho1.ic32"/>
         <part crc="3db57351" name="ho2.ic33"/>
+        <part repeat="0x27000">00</part>
+        <part crc="0bdfad0e" name="hc2"/>
+        <part repeat="0x7800">00</part>
+        <part crc="8e062177" name="hc1"/>
     </rom>
 
     <!-- Index 1: Config -->

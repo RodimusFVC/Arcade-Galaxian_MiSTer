@@ -42,12 +42,12 @@
         <part crc="c9ca1d0a" name="tazzm4.7e"/>
         <part crc="f50cd8a6" name="tazzm5.7l"/>
         <part crc="5cf2e7d2" name="tazzm6.7l"/>
-        <part repeat="0xA000">00</part>
-        <part crc="2c5b612b" name="tazm8.1lk"/>
-        <part repeat="0x1800">00</part>
-        <part crc="3f5ff3ac" name="tazzm7.1jh"/>
-        <part repeat="0x1800">00</part>
+        <part repeat="0xE000">00</part>
         <part crc="6a0c7d87" name="prom.6l"/>
+        <part repeat="0x2BFE0">00</part>
+        <part crc="2c5b612b" name="tazm8.1lk"/>
+        <part repeat="0x7800">00</part>
+        <part crc="3f5ff3ac" name="tazzm7.1jh"/>
     </rom>
 
     <!-- Index 1: Config -->

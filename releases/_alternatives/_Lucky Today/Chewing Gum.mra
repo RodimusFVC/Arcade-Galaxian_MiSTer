@@ -36,12 +36,12 @@
         <part crc="7470b347" name="1.bin"/>
         <part repeat="0x1000">00</part>
         <part crc="78ebed36" name="7l.bin"/>
-        <part repeat="0xD800">00</part>
-        <part crc="88c605f3" name="2.bin"/>
-        <part repeat="0x1800">00</part>
-        <part crc="77ac016a" name="3.bin"/>
-        <part repeat="0x1800">00</part>
+        <part repeat="0x11800">00</part>
         <part crc="24652bc4" name="74s288.ch"/>
+        <part repeat="0x2BFE0">00</part>
+        <part crc="88c605f3" name="2.bin"/>
+        <part repeat="0x7800">00</part>
+        <part crc="77ac016a" name="3.bin"/>
     </rom>
 
     <!-- Index 1: Config -->

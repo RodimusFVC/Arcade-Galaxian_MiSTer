@@ -55,12 +55,12 @@
         <part crc="8a4018ae" name="2716-5.bin"/>
         <part repeat="0x8000">00</part>
         <part crc="d8bf57e7" name="2716-2.bin"/>
-        <part repeat="0x3800">00</part>
-        <part crc="2082ad0a" name="2716-10.bin"/>
-        <part repeat="0x1800">00</part>
-        <part crc="1891fc68" name="2716-11.bin"/>
-        <part repeat="0x1800">00</part>
+        <part repeat="0x7800">00</part>
         <part crc="4e3caeab" name="82s123.bin"/>
+        <part repeat="0x2BFE0">00</part>
+        <part crc="2082ad0a" name="2716-10.bin"/>
+        <part repeat="0x7800">00</part>
+        <part crc="1891fc68" name="2716-11.bin"/>
     </rom>
 
     <!-- Index 1: Config -->

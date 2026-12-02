@@ -43,12 +43,12 @@
         <part crc="aaf038d4" name="3.bin"/>
         <part crc="786d690a" name="4.bin"/>
         <part crc="af9260d7" name="5.bin"/>
-        <part repeat="0xD800">00</part>
-        <part crc="84decf98" name="hj.bin"/>
-        <part repeat="0x1800">00</part>
-        <part crc="18df5c90" name="kl.bin"/>
-        <part repeat="0x1800">00</part>
+        <part repeat="0x11800">00</part>
         <part crc="c3ac9467" name="82s123.bin"/>
+        <part repeat="0x2BFE0">00</part>
+        <part crc="84decf98" name="hj.bin"/>
+        <part repeat="0x7800">00</part>
+        <part crc="18df5c90" name="kl.bin"/>
     </rom>
 
     <!-- Index 1: Config -->

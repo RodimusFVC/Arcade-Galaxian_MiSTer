@@ -42,12 +42,12 @@
         <part crc="4c7031c0" name="sg3"/>
         <part crc="04329e33" name="sg4"/>
         <part crc="878de26d" name="sg5.7l"/>
-        <part repeat="0xD800">00</part>
-        <part crc="39fb43a4" name="sg6.1h"/>
-        <part repeat="0x1800">00</part>
-        <part crc="7e3f56a2" name="sg7.1k"/>
-        <part repeat="0x1800">00</part>
+        <part repeat="0x11800">00</part>
         <part crc="c3ac9467" name="sgprom.6l"/>
+        <part repeat="0x2BFE0">00</part>
+        <part crc="39fb43a4" name="sg6.1h"/>
+        <part repeat="0x7800">00</part>
+        <part crc="7e3f56a2" name="sg7.1k"/>
     </rom>
 
     <!-- Index 1: Config -->

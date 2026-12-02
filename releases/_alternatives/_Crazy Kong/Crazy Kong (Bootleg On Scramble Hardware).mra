@@ -41,15 +41,15 @@
         <part crc="2052ba8a" name="vid_2h.bin"/>
         <part crc="b377afd0" name="vid_2j.bin"/>
         <part crc="fe65e691" name="vid_2l.bin"/>
-        <part repeat="0xA000">00</part>
-        <part crc="7866d2cb" name="vid_5f.bin"/>
-        <part repeat="0x1000">00</part>
-        <part crc="7311a101" name="vid_5h.bin"/>
-        <part repeat="0x1000">00</part>
+        <part repeat="0xE000">00</part>
         <part crc="5039af97" name="vid_6e.bin"/>
         <part repeat="0x3FE0">00</part>
         <part crc="f0c30f9a" name="turt_snd.5c"/>
         <part crc="892c9547" name="snd_5d.bin"/>
+        <part repeat="0x26000">00</part>
+        <part crc="7866d2cb" name="vid_5f.bin"/>
+        <part repeat="0x7000">00</part>
+        <part crc="7311a101" name="vid_5h.bin"/>
     </rom>
 
     <!-- Index 1: Config -->

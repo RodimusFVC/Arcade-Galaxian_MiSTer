@@ -44,12 +44,12 @@
         <part repeat="0x1800">00</part>
         <part crc="60c1aa52" name="k5-2p.bin" offset="0x800" length="0x800"/>
         <part crc="60c1aa52" name="k5-2p.bin" offset="0x0" length="0x800"/>
-        <part repeat="0x9800">00</part>
-        <part crc="d51cbd6f" name="ta6.5f"/>
-        <part repeat="0x1800">00</part>
-        <part crc="f21c0059" name="ta7.5h"/>
-        <part repeat="0x1800">00</part>
+        <part repeat="0xD800">00</part>
         <part crc="624f75df" name="ta.6e"/>
+        <part repeat="0x2BFE0">00</part>
+        <part crc="d51cbd6f" name="ta6.5f"/>
+        <part repeat="0x7800">00</part>
+        <part crc="f21c0059" name="ta7.5h"/>
     </rom>
 
     <!-- Index 1: Config -->

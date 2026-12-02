@@ -38,14 +38,14 @@
     <rom index="0" md5="none" zip="froggerv.zip|frogger.zip">
         <part crc="ed39f6d8" name="rana_ic4.ic4"/>
         <part crc="f8313d5d" name="rana_ic3.ic3"/>
-        <part repeat="0xC000">00</part>
-        <part crc="a1199087" name="rana_ic11.ic11"/>
-        <part repeat="0x1800">00</part>
-        <part crc="c1690dfc" name="rana_ic12.ic12"/>
-        <part repeat="0x1800">00</part>
+        <part repeat="0x10000">00</part>
         <part crc="4e3caeab" name="ic10"/>
         <part repeat="0xE0">00</part>
         <part crc="4ac17114" name="ic7"/>
+        <part repeat="0x2BEE0">00</part>
+        <part crc="a1199087" name="rana_ic11.ic11"/>
+        <part repeat="0x7800">00</part>
+        <part crc="c1690dfc" name="rana_ic12.ic12"/>
     </rom>
 
     <!-- Index 1: Config -->

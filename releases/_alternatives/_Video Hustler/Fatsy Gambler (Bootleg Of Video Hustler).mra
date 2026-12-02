@@ -38,15 +38,15 @@
         <part crc="2ce5e7b9" name="b1.1"/>
         <part crc="dc6752ec" name="b1.2"/>
         <part crc="23092f67" name="b3.3"/>
-        <part repeat="0xD000">00</part>
-        <part crc="0bdfad0e" name="b4.r2"/>
-        <part repeat="0x1800">00</part>
-        <part crc="8e062177" name="b5"/>
-        <part repeat="0x1800">00</part>
+        <part repeat="0x11000">00</part>
         <part crc="aa1f7f5e" name="27s19.bin"/>
         <part repeat="0x3FE0">00</part>
         <part crc="7a946544" name="b6.bin"/>
         <part crc="3db57351" name="b7.bin"/>
+        <part repeat="0x27000">00</part>
+        <part crc="0bdfad0e" name="b4.r2"/>
+        <part repeat="0x7800">00</part>
+        <part crc="8e062177" name="b5"/>
     </rom>
 
     <!-- Index 1: Config -->

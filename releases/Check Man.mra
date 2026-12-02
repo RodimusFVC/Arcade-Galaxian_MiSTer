@@ -42,17 +42,17 @@
         <part crc="15a97f61" name="cm3"/>
         <part crc="8c12ecc0" name="cm4"/>
         <part crc="2352cfd6" name="cm5"/>
-        <part repeat="0xD800">00</part>
-        <part crc="8d1bcca0" name="cm11" offset="0x0" length="0x800"/>
-        <part crc="8d1bcca0" name="cm11" offset="0x0" length="0x800"/>
-        <part repeat="0x1000">00</part>
-        <part crc="3cd5c751" name="cm9" offset="0x0" length="0x800"/>
-        <part crc="3cd5c751" name="cm9" offset="0x0" length="0x800"/>
-        <part repeat="0x1000">00</part>
+        <part repeat="0x11800">00</part>
         <part crc="57a45057" name="checkman.clr"/>
         <part repeat="0x3FE0">00</part>
         <part crc="0b09a3e8" name="cm13"/>
         <part crc="47f043be" name="cm14"/>
+        <part repeat="0x27000">00</part>
+        <part crc="8d1bcca0" name="cm11" offset="0x0" length="0x800"/>
+        <part crc="8d1bcca0" name="cm11" offset="0x0" length="0x800"/>
+        <part repeat="0x7000">00</part>
+        <part crc="3cd5c751" name="cm9" offset="0x0" length="0x800"/>
+        <part crc="3cd5c751" name="cm9" offset="0x0" length="0x800"/>
     </rom>
 
     <!-- Index 1: Config -->

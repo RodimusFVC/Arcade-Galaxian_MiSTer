@@ -62,28 +62,38 @@ CLK_HZ, FRAME_HZ = 49_152_000, 60.61
 # region -> (base in ioctl index 0, size taken); "gfx1" is split by plane into gfx1_p0 / gfx1_p1
 REGIONS = {
     "maincpu": (0x00000, 0x10000),
-    "gfx1_p0": (0x10000, 0x02000),
-    "gfx1_p1": (0x12000, 0x02000),
     "proms":   (0x14000, 0x00040),         # 64 bytes on Driving Force
     "audiocpu": (0x18000, 0x04000),
     "user1":   (0x14100, 0x00040),         # background PROM (Strategy X; Mariner uses the first 0x40 of 0x100)
-    "user2":   (0x14140, 0x00020),
-    "gfx1_p2": (0x16000, 0x01000),         # third bitplane (V4_BPP3)         # Mariner char bank / star column PROM
-    "gfx2_p0": (0x11000, 0x01000),         # separate sprite ROM: upper half of each plane (code extension 8)
-    "gfx2_p1": (0x13000, 0x01000),
-    "cclimber_audio:samples": (0x1C000, 0x02000),                 # Moon Shuttle sample ROM
-    "digitalker": (0x20000, 0x03000),                             # Scorpion speech ROM (Digitalker)
-    "gfx1_p0h": (0x24000, 0x02000),                               # upper 8K of 16K planes (Rack + Roll)
-    "gfx1_p1h": (0x26000, 0x02000),
-    "tmsprom": (0x28000, 0x02000),                                # A.D. 2083 speech ROMs (TMS5110)
-    "5110ctrl": (0x2A000, 0x00020),                               # A.D. 2083 speech sequencer PROM
-    "i8039": (0x1E000, 0x00800),                                  # Space Battle speech CPU
-    "sbhoei_sound_rom": (0x1F000, 0x01000),                       # Space Battle speech data
-    "bg_gfx": (0x2C000, 0x02000),                                 # Rock Climber background tiles (lc13 / lc14)
+    "user2":   (0x14140, 0x00020),         # Mariner char bank / star column PROM
     "maincpu_hi": (0x30000, 0x10000),                             # program ROM 10000-1FFFF (Video Eight)
-    "gfx1_w0": (0x40000, 0x08000),                                # 32K bitplanes (WIDE_GFX: Video Eight)
-    "gfx1_w1": (0x48000, 0x08000),
     "bg_proms": (0x14020, 0x00020),                               # Rock Climber background PROM: colour PROM entries 20-3F
+    # physical stores (rtl/dispatcher/rom_loader.sv): one download window each, every set packed from the start
+    "gfx0": (0x40000, 0x08000),                                   # gfx block 0 (plane 0)
+    "gfx1": (0x48000, 0x08000),                                   # gfx block 1 (plane 1)
+    "gfx2": (0x16000, 0x01000),                                   # gfx block 2 (third plane / Kaneko blue PROM)
+    "gfx3": (0x2C000, 0x02000),                                   # gfx block 3 (Rock Climber background tiles)
+    "aux":  (0x1C000, 0x04000),                                   # samples / speech ROM store
+}
+# sub-region -> (store, offset in the store, size): Galaxian_video.sv / the dispatcher read each at this offset
+STORE = {
+    "gfx1_p0": ("gfx0", 0x0000, 0x2000), "gfx2_p0": ("gfx0", 0x1000, 0x1000),     # separate sprite ROM: upper 4K
+    "gfx1_p0h": ("gfx0", 0x2000, 0x2000), "gfx1_w0": ("gfx0", 0x0000, 0x8000),    # 16K planes (Rack + Roll) / 32K (Video Eight)
+    "gfx1_p1": ("gfx1", 0x0000, 0x2000), "gfx2_p1": ("gfx1", 0x1000, 0x1000),
+    "gfx1_p1h": ("gfx1", 0x2000, 0x2000), "gfx1_w1": ("gfx1", 0x0000, 0x8000),
+    "gfx1_p2": ("gfx2", 0x0000, 0x1000),                                           # third bitplane (V4_BPP3)
+    "bg_gfx": ("gfx3", 0x0000, 0x2000),                                            # Rock Climber background (lc13 / lc14)
+    # extra boards (fastfred.cpp / 119.cpp, variant 0x40): KN layout; plane n = third n of the MAME region
+    "kn_t0": ("gfx0", 0x0000, 0x2000), "kn_s0": ("gfx0", 0x2000, 0x1000), "kn_web": ("gfx0", 0x2000, 0x1000),
+    "kn_r": ("gfx0", 0x3000, 0x0100), "kn_t2": ("gfx0", 0x4000, 0x2000), "kn_s2": ("gfx0", 0x6000, 0x2000),
+    "kn_t1": ("gfx1", 0x0000, 0x2000), "kn_s1": ("gfx1", 0x2000, 0x1000), "kn_fg": ("gfx1", 0x2000, 0x1000),
+    "kn_g": ("gfx1", 0x3000, 0x0100), "kn_d0": ("gfx1", 0x4000, 0x2000), "kn_d1": ("gfx1", 0x6000, 0x2000),
+    "kn_b": ("gfx2", 0x0000, 0x0100),
+    # aux: no set uses two of these
+    "cclimber_audio:samples": ("aux", 0x0000, 0x2000),                            # Moon Shuttle samples
+    "digitalker": ("aux", 0x0000, 0x3000),                                         # Scorpion / Harem speech (Digitalker)
+    "tmsprom": ("aux", 0x0000, 0x2000), "5110ctrl": ("aux", 0x2000, 0x0020),      # A.D. 2083 TMS5110 data + sequencer PROM
+    "i8039": ("aux", 0x0000, 0x0800), "sbhoei_sound_rom": ("aux", 0x1000, 0x1000), # Space Battle 8039 program / data
 }
 
 IGNORED_REGIONS = {"plds", "pld", "unknown", "unk", "unused_proms",   # dumps MAME does not use
@@ -450,6 +460,23 @@ FIN_DIPS = {"4in1": {"FAKE1": [(0x03, 3, 0x03), (0xC0, 3, 0x0C)], "FAKE3": [(0x0
                      "FAKE2": [(0x08, 4, 0x08), (0x10, 4, 0x10), (0x20, 4, 0x20), (0xC0, 4, 0xC0)]}}
 
 # Rack + Roll / Hex Pool / Bulls Eye Darts (needs the sgs2650 sIO write-cycle fix: the bank loop runs from RAM)
+# extra boards (variant bit 6; map = {variant 7, variant 5}): MAME fastfred.cpp (Kaneko) and 119.cpp
+X_JUMPCOAS, X_FASTFRED, X_IMAGO, X_119 = 0x40, 0x60, 0xC0, 0xE0
+V2_KN_BOGGY = 0x10                                              # Boggy '84 sprite code / flip bits
+KP_63, KP_6A, KP_PC = 0x40, 0x80, 0xC0                          # board flags [7:6]: C900 = 63 / 6A, PC-keyed table
+B4_KN_FLYBOY = 0x40                                             # PC table: Fly-Boy (C085-C099 / C8FB-C900), else Fast Freddie
+KN_NOSND = B2_NOWDOG | B2_NODISC
+SUPPORTED.update({
+    ("fastfred.cpp", "jumpcoas", "init_jumpcoas"):  (X_JUMPCOAS, 0, B_NOSTARS | KP_63, 0, 0, KN_NOSND),
+    ("fastfred.cpp", "jumpcoas", "init_boggy84b"):  (X_JUMPCOAS, 0, B_NOSTARS | KP_63, 0, 0, KN_NOSND, 0, V2_KN_BOGGY),
+    ("fastfred.cpp", "jumpcoas", "init_boggy84"):   (X_JUMPCOAS, 0, B_NOSTARS | KP_6A, 0, 0, KN_NOSND, 0, V2_KN_BOGGY),
+    ("fastfred.cpp", "fastfred", "init_fastfred"):  (X_FASTFRED, 0, B_NOSTARS | KP_PC, 0, 0, KN_NOSND),
+    ("fastfred.cpp", "fastfred", "init_flyboy"):    (X_FASTFRED, 0, B_NOSTARS | KP_PC, 0, 0, KN_NOSND, 0, 0, B4_KN_FLYBOY),
+    ("fastfred.cpp", "fastfred", "init_flyboyb"):   (X_FASTFRED, 0, B_NOSTARS, 0, 0, KN_NOSND),
+    ("fastfred.cpp", "imago", "init_imago"):        (X_IMAGO, 0, 0, 0, 0, KN_NOSND),
+    ("119.cpp", "_119", "init_119"):            (X_119, 0, B_NOSTARS, 0, 0, KN_NOSND),
+})
+
 SUPPORTED_PARKED = {
     # Rack + Roll board (board flags 13: 0x01 map / INT / banks, 0x02 SN at I/O 1D, 0x04 SN on the data port, 0x08 / 0x10
     # data port protection, 0x20 Bulls Eye Darts gfx patch); S2650 3.072 MHz, code extension 15 (column tile banks)
@@ -463,7 +490,8 @@ SUPPORTED_PARKED = {
 SUPPORTED.update(SUPPORTED_PARKED)
 
 # MAME MACHINE_NOT_WORKING sets built anyway (user, 2026-11-05: "'not working' is often not that well defined")
-WORKING_HERE = {"dkingjrv"}
+WORKING_HERE = {"dkingjrv",
+                "boggy84b2"}   # program ROM 8 NO_DUMP: built because the user asked for all 13 fastfred.cpp / 119.cpp sets
 # sets deliberately not built (gen_mra.py --check): the reason
 NW = "MAME MACHINE_NOT_WORKING; board not implemented"
 SKIP = {"highroll": NW, "warofbugg": NW, "tenspot": NW, "porterb": NW, "dingoe": NW, "ncentury": NW, "scrammr": NW,

@@ -45,14 +45,14 @@
         <part crc="69bcafdb" name="mc6.8d"/>
         <part crc="b50dbc46" name="mc7.8e"/>
         <part crc="ce727ad4" name="8_uk.bin"/>
-        <part repeat="0xC000">00</part>
+        <part repeat="0x10000">00</part>
+        <part crc="6a0c7d87" name="mmi6331.6l"/>
+        <part repeat="0x2BFE0">00</part>
         <part crc="fb0f1f81" name="mcs_b"/>
         <part crc="13932a15" name="mcs_d"/>
-        <part repeat="0x1000">00</part>
+        <part repeat="0x7000">00</part>
         <part crc="631ebb5a" name="mcs_a"/>
         <part crc="24cfd145" name="mcs_c"/>
-        <part repeat="0x1000">00</part>
-        <part crc="6a0c7d87" name="mmi6331.6l"/>
     </rom>
 
     <!-- Index 1: Config -->

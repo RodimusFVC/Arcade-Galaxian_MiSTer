@@ -45,20 +45,20 @@
         <part crc="74a6f0ca" name="b2.7h" offset="0x800" length="0x800"/>
         <part crc="eeb34cc9" name="b3.7j" offset="0x800" length="0x800"/>
         <part crc="714330e5" name="b4.7k" offset="0x800" length="0x800"/>
-        <part repeat="0xC000">00</part>
+        <part repeat="0x10000">00</part>
+        <part crc="6a0c7d87" name="mmi6331.6l"/>
+        <part repeat="0x2BFE0">00</part>
         <part crc="528da705" name="o.1h"/>
         <part crc="5a4b17ea" name="q.1h" offset="0x0" length="0x200"/>
         <part crc="5a4b17ea" name="q.1h" offset="0x400" length="0x200"/>
         <part crc="5a4b17ea" name="q.1h" offset="0x200" length="0x200"/>
         <part crc="5a4b17ea" name="q.1h" offset="0x600" length="0x200"/>
-        <part repeat="0x1000">00</part>
+        <part repeat="0x7000">00</part>
         <part crc="4e79ff6b" name="p.1k"/>
         <part crc="e0edccbd" name="r.1k" offset="0x0" length="0x200"/>
         <part crc="e0edccbd" name="r.1k" offset="0x400" length="0x200"/>
         <part crc="e0edccbd" name="r.1k" offset="0x200" length="0x200"/>
         <part crc="e0edccbd" name="r.1k" offset="0x600" length="0x200"/>
-        <part repeat="0x1000">00</part>
-        <part crc="6a0c7d87" name="mmi6331.6l"/>
     </rom>
 
     <!-- Index 1: Config -->

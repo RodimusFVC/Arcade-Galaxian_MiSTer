@@ -45,16 +45,16 @@
         <part crc="5681d1f9" name="df6"/>
         <part crc="16a4b6c3" name="df7"/>
         <part crc="236fd69d" name="df8"/>
-        <part repeat="0xC000">00</part>
+        <part repeat="0x10000">00</part>
+        <part crc="6a0c7d87" name="mmi6331.6l"/>
+        <part repeat="0x2BFE0">00</part>
         <part crc="aa62441d" name="df12"/>
         <part repeat="0x800">00</part>
         <part crc="5da97ccf" name="df10"/>
-        <part repeat="0x800">00</part>
+        <part repeat="0x6800">00</part>
         <part crc="12a1f15d" name="df11"/>
         <part repeat="0x800">00</part>
         <part crc="edd41c4c" name="df9"/>
-        <part repeat="0x800">00</part>
-        <part crc="6a0c7d87" name="mmi6331.6l"/>
     </rom>
 
     <!-- Index 1: Config -->

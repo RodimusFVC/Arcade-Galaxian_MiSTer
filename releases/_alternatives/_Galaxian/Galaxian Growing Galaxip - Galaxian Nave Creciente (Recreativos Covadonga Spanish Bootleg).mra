@@ -41,12 +41,12 @@
         <part crc="c06eeb10" name="7f.bin"/>
         <part crc="182ff334" name="7j.bin"/>
         <part crc="420dbbf6" name="7l.bin"/>
-        <part repeat="0xD000">00</part>
-        <part crc="23e627ff" name="1hj.bin"/>
-        <part repeat="0x1800">00</part>
-        <part crc="0dbcee5b" name="1kl.bin"/>
-        <part repeat="0x1800">00</part>
+        <part repeat="0x11000">00</part>
         <part crc="992350e5" name="gxrf.6l"/>
+        <part repeat="0x2BFE0">00</part>
+        <part crc="23e627ff" name="1hj.bin"/>
+        <part repeat="0x7800">00</part>
+        <part crc="0dbcee5b" name="1kl.bin"/>
     </rom>
 
     <!-- Index 1: Config -->

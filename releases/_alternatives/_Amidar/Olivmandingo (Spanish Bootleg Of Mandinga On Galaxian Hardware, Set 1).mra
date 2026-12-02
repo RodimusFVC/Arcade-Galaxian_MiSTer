@@ -55,12 +55,12 @@
         <part crc="8a4018ae" name="olmandingo_8.bin"/>
         <part repeat="0x8000">00</part>
         <part crc="e4cbb827" name="olmandingo_9.bin"/>
-        <part repeat="0x3800">00</part>
-        <part crc="09ed5818" name="olmandingo_jh.bin"/>
-        <part repeat="0x1800">00</part>
-        <part crc="3029f94f" name="olmandingo_lk.bin"/>
-        <part repeat="0x1800">00</part>
+        <part repeat="0x7800">00</part>
         <part crc="c3ac9467" name="olmandingo_pr.bin"/>
+        <part repeat="0x2BFE0">00</part>
+        <part crc="09ed5818" name="olmandingo_jh.bin"/>
+        <part repeat="0x7800">00</part>
+        <part crc="3029f94f" name="olmandingo_lk.bin"/>
     </rom>
 
     <!-- Index 1: Config -->

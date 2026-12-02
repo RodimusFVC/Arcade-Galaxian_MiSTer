@@ -49,12 +49,12 @@
         <part crc="45f7cf34" name="4"/>
         <part crc="f335b96b" name="5"/>
         <part crc="a50bf8d5" name="6"/>
-        <part repeat="0xC800">00</part>
-        <part crc="55cd5acd" name="8"/>
-        <part repeat="0x1800">00</part>
-        <part crc="72e773b8" name="7"/>
-        <part repeat="0x1800">00</part>
+        <part repeat="0x10800">00</part>
         <part crc="6a0c7d87" name="sn74s288n.6l"/>
+        <part repeat="0x2BFE0">00</part>
+        <part crc="55cd5acd" name="8"/>
+        <part repeat="0x7800">00</part>
+        <part crc="72e773b8" name="7"/>
     </rom>
 
     <!-- Index 1: Config -->

@@ -65,15 +65,17 @@
         <part crc="9ab604cb" name="03.bin" offset="0x3C00" length="0x400"/>
         <part crc="9ab604cb" name="03.bin" offset="0x2000" length="0x400"/>
         <part crc="9ab604cb" name="03.bin" offset="0x2400" length="0x400"/>
-        <part repeat="0xC000">00</part>
-        <part crc="300a6750" name="01.bin" offset="0x1000" length="0x1000"/>
-        <part crc="300a6750" name="01.bin" offset="0x0" length="0x1000"/>
-        <part crc="f04e14c4" name="02.bin" offset="0x1000" length="0x1000"/>
-        <part crc="f04e14c4" name="02.bin" offset="0x0" length="0x1000"/>
+        <part repeat="0x10000">00</part>
         <part crc="3110ddae" name="tbp18s030.02"/>
         <part crc="0f0782af" name="tbp18s030.01"/>
         <part repeat="0xC0">00</part>
         <part crc="8c0d886d" name="tbp24s10.bin" offset="0x0" length="0x40"/>
+        <part repeat="0x2BEC0">00</part>
+        <part crc="300a6750" name="01.bin" offset="0x1000" length="0x1000"/>
+        <part crc="300a6750" name="01.bin" offset="0x0" length="0x1000"/>
+        <part repeat="0x6000">00</part>
+        <part crc="f04e14c4" name="02.bin" offset="0x1000" length="0x1000"/>
+        <part crc="f04e14c4" name="02.bin" offset="0x0" length="0x1000"/>
     </rom>
 
     <!-- Index 1: Config -->

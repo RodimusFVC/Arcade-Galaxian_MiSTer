@@ -42,16 +42,16 @@
         <part crc="c2197fac" name="2h"/>
         <part crc="80b8270f" name="2j"/>
         <part crc="f03475f6" name="2l"/>
-        <part repeat="0xA000">00</part>
-        <part crc="64d113b4" name="5f"/>
-        <part repeat="0x1800">00</part>
-        <part crc="a96316d3" name="5h"/>
-        <part repeat="0x1800">00</part>
+        <part repeat="0xE000">00</part>
         <part crc="9b87f90d" name="82s123.6e"/>
         <part repeat="0x3FE0">00</part>
         <part crc="d4346959" name="5c"/>
         <part crc="cc025d95" name="5d"/>
         <part crc="1628c53f" name="5e"/>
+        <part repeat="0x26800">00</part>
+        <part crc="64d113b4" name="5f"/>
+        <part repeat="0x7800">00</part>
+        <part crc="a96316d3" name="5h"/>
     </rom>
 
     <!-- Index 1: Config -->

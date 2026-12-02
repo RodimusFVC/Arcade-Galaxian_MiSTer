@@ -40,15 +40,15 @@
         <part crc="e67380a4" name="2g"/>
         <part crc="72af7b37" name="2h"/>
         <part crc="e6b0dd7f" name="2j"/>
-        <part repeat="0xB000">00</part>
-        <part crc="8a3da4d1" name="cpu.5f"/>
-        <part repeat="0x1800">00</part>
-        <part crc="85bdb113" name="cpu.5h"/>
-        <part repeat="0x1800">00</part>
+        <part repeat="0xF000">00</part>
         <part crc="9b87f90d" name="82s123.6e"/>
         <part repeat="0x3FE0">00</part>
         <part crc="54ee7753" name="sound.5c"/>
         <part crc="5218fec0" name="sound.5d"/>
+        <part repeat="0x27000">00</part>
+        <part crc="8a3da4d1" name="cpu.5f"/>
+        <part repeat="0x7800">00</part>
+        <part crc="85bdb113" name="cpu.5h"/>
     </rom>
 
     <!-- Index 1: Config -->

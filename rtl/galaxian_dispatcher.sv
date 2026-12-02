@@ -63,8 +63,7 @@ module galaxian_dispatcher
     input               hs_write
 );
 
-wire prog_cs, gfx0_cs, gfx1_cs, gfx2_cs, pal_cs, snd_cs, bgp_cs, samp_cs, sbp_cs, sbd_cs, dk_cs, gfxh_cs, tms_cs, tmsp_cs, rcg_cs,
-     progh_cs, gfxw_cs;
+wire prog_cs, gfx2_cs, pal_cs, snd_cs, bgp_cs, aux_cs, tmsp_cs, rcg_cs, progh_cs, gfxw_cs;
 
 selector rom_selector
 (
@@ -72,16 +71,9 @@ selector rom_selector
     .prog_cs(prog_cs),
     .snd_cs(snd_cs),
     .bgp_cs(bgp_cs),
-    .gfx0_cs(gfx0_cs),
-    .gfx1_cs(gfx1_cs),
     .gfx2_cs(gfx2_cs),
     .pal_cs(pal_cs),
-    .samp_cs(samp_cs),
-    .sbp_cs(sbp_cs),
-    .sbd_cs(sbd_cs),
-    .dk_cs(dk_cs),
-    .gfxh_cs(gfxh_cs),
-    .tms_cs(tms_cs),
+    .aux_cs(aux_cs),
     .tmsp_cs(tmsp_cs),
     .rcg_cs(rcg_cs),
     .progh_cs(progh_cs),
@@ -99,6 +91,12 @@ wire fmc       = bflags10[6];
 wire hsk       = variant[4:0] == 5'd16;
 wire hm        = variant[4:0] == 5'd28;
 wire ad        = hsk && bflags13[7];
+// extra boards (variant[6], map {variant[7], variant[5]}): Kaneko sound board (Fast Freddie map, Imago), 119 sound board
+wire xb        = variant[6];
+wire kns       = xb && {variant[7], variant[5]} != 2'd0 && {variant[7], variant[5]} != 2'd3;
+wire k19       = xb && {variant[7], variant[5]} == 2'd3;
+wire kim       = xb && {variant[7], variant[5]} == 2'd2;
+wire kxs       = kns | k19;                     // galaxian_knsnd runs
 
 wire [8:0] gal_hcnt, gal_vcnt;
 wire       gal_n3a, gal_vbl_irq, gal_line8_irq, gal_cmd_wr, gal_msh_trig, gal_snd_irq, gal_snd_cmd_we, gal_sb_cmd_we;
@@ -106,12 +104,14 @@ wire [3:0] gal_lfo;
 wire [7:0] gal_snd, gal_pitch, gal_cpu_dout, gal_kb_latch, gal_msh_rate, gal_ppi_din, gal_snd_ctl, sb_p1;
 wire [1:0] gal_sb_noise;
 wire [4:0] gal_msh_vol;
+wire       gal_xs_cmd_we;                      // fastfred.cpp / 119.cpp sound command write
+wire [7:0] kn_dac;                             // 119 sound board MC1408 DAC
 
 /////////////////////////////  Shared CPU / sound chip pool  /////////////////////////////
 
 chip_pool_pkg::z80sed_i_t     z80sed_0_i;
 chip_pool_pkg::z80sed_o_t     z80sed_0_o;
-chip_pool_pkg::z80sed_i_t     sc_z80sed_1_i, kb_z80sed_1_i, ko_z80sed_1_i, vt_z80sed_1_i, z80sed_1_idle, z80sed_1_i;
+chip_pool_pkg::z80sed_i_t     sc_z80sed_1_i, kb_z80sed_1_i, ko_z80sed_1_i, vt_z80sed_1_i, kn_z80sed_1_i, z80sed_1_idle, z80sed_1_i;
 chip_pool_pkg::z80sed_o_t     z80sed_1_o;
 chip_pool_pkg::s2650_i_t      s2650_0_i;
 chip_pool_pkg::s2650_o_t      s2650_0_o;
@@ -121,10 +121,10 @@ chip_pool_pkg::mcs48bus_i_t   mcs48bus_0_i;
 chip_pool_pkg::mcs48bus_o_t   mcs48bus_0_o;
 chip_pool_pkg::sn76489_i_t    sn76489_0_i;
 chip_pool_pkg::sn76489_o_t    sn76489_0_o;
-chip_pool_pkg::ayr_i_t        gal_ay_0_i, sc_ay_0_i, vt_ay_0_i, ay_0_i;
-chip_pool_pkg::ayio_o_t       ay_0_o;
-chip_pool_pkg::ayr_i_t        ay_1_i, ay_2_i, ay_3_i, ay_4_i;
-chip_pool_pkg::ay_o_t         ay_1_o, ay_2_o, ay_3_o, ay_4_o;
+chip_pool_pkg::ay8910_i_t     gal_ay_0_i, sc_ay_0_i, vt_ay_0_i, kn_ay_0_i, ay_0_i;
+chip_pool_pkg::ay8910_o_t     ay_0_o;
+chip_pool_pkg::ay8910_i_t     gal_ay_1_i, kn_ay_1_i, ay_1_i, ay_2_i, ay_3_i, ay_4_i;
+chip_pool_pkg::ay8910_o_t     ay_1_o, ay_2_o, ay_3_o, ay_4_o;
 chip_pool_pkg::i8255_i_t      i8255_0_i, i8255_1_i;
 chip_pool_pkg::i8255_o_t      i8255_0_o, i8255_1_o;
 chip_pool_pkg::sp0250_i_t     sp0250_0_i;
@@ -161,7 +161,8 @@ assign z80sed_0_o.rd_n = z80sed_0_rd_n;     assign z80sed_0_o.wr_n = z80sed_0_wr
 // z80sed_1: sound CPU - Konami, King & Balloon, Check Man / Dingo, Nuova Videotron sound boards; held in reset on sets with none
 assign z80sed_1_idle.reset_n = 1'b0;  assign z80sed_1_idle.ce = 1'b0;     assign z80sed_1_idle.wait_n = 1'b1;
 assign z80sed_1_idle.int_n = 1'b1;    assign z80sed_1_idle.nmi_n = 1'b1;  assign z80sed_1_idle.di = 8'hFF;
-assign z80sed_1_i = ko ? ko_z80sed_1_i : kb ? kb_z80sed_1_i : snd_board ? sc_z80sed_1_i : vt ? vt_z80sed_1_i : z80sed_1_idle;
+assign z80sed_1_i = kxs ? kn_z80sed_1_i : ko ? ko_z80sed_1_i : kb ? kb_z80sed_1_i : snd_board ? sc_z80sed_1_i : vt ? vt_z80sed_1_i :
+                    z80sed_1_idle;
 
 wire [15:0] z80sed_1_a;
 wire  [7:0] z80sed_1_do;
@@ -244,74 +245,28 @@ jt89 sn76489_0
 
 assign sn76489_0_o.sound = sn76489_0_sound;  assign sn76489_0_o.ready = sn76489_0_ready;
 
-// ay_0: Galaxian board AY (Jump Bug, Bongo, Zig Zag, Fantastic, Moon Shuttle, Triple Punch), or the Check Man sound board's
-assign ay_0_i = snd_board ? sc_ay_0_i : vt ? vt_ay_0_i : gal_ay_0_i;
+// ay_0: Galaxian board AY (Jump Bug, Bongo, Zig Zag, Fantastic, Moon Shuttle, Triple Punch, Jump Coaster), or the Check
+// Man / Videotron / Kaneko / 119 sound board's
+assign ay_0_i = kxs ? kn_ay_0_i : snd_board ? sc_ay_0_i : vt ? vt_ay_0_i : gal_ay_0_i;
+assign ay_1_i = kns ? kn_ay_1_i : gal_ay_1_i;
 
-wire [7:0] ay_0_dout, ay_0_a, ay_0_b, ay_0_c, ay_0_ioa, ay_0_iob;
-wire [9:0] ay_0_snd;
+// ay8910sv (AY-3-8910 model) on the fleet bus types. Galaxian-board / Check Man / Videotron AYs and the Fantastic /
+// Scorpion extras use the default tables (legacy output, 1 kOhm loads); the Konami board AYs use the resistor output
+// (1 kOhm loads), whose per channel level feeds the board's filters.
+localparam logic [767:0]  KRES_VOL = 768'h184e13d50fe60c60095c075c052b0316028e018f011000b8007f0057003e0000184e13d50fe60c60095c075c052b0316028e018f011000b8007f0057003e0000184e13d50fe60c60095c075c052b0316028e018f011000b8007f0057003e0000;
+localparam logic [1535:0] KRES_ENV = 1536'h0000000000000000000000000000000000000000000000000000000000000000184e13d50fe60c60095c075c052b0316028e018f011000b8007f0057003e00000000000000000000000000000000000000000000000000000000000000000000184e13d50fe60c60095c075c052b0316028e018f011000b8007f0057003e00000000000000000000000000000000000000000000000000000000000000000000184e13d50fe60c60095c075c052b0316028e018f011000b8007f0057003e0000;
 
-jt49_bus #(.COMP(3'b010)) ay_0
-(
-    .rst_n(ay_0_i.rst_n), .clk(clk), .clk_en(ay_0_i.ce), .bdir(ay_0_i.bdir), .bc1(ay_0_i.bc1), .din(ay_0_i.din),
-    .sel(1'b1), .dout(ay_0_dout), .sound(ay_0_snd), .A(ay_0_a), .B(ay_0_b), .C(ay_0_c), .sample(),
-    .IOA_in(ay_0_i.ioa_in), .IOA_out(ay_0_ioa), .IOB_in(ay_0_i.iob_in), .IOB_out(ay_0_iob)
-);
+// ay_0 port A read = the board's pins (Bongo DSW, Check Man Jr. latch); port outputs = Moon Shuttle sample start / loop
+ay8910sv_fleet #(.PORTA_PINS(1'b1)) ay_0 (.clk(clk), .i(ay_0_i), .o(ay_0_o));
 
-assign ay_0_o.dout = ay_0_dout;  assign ay_0_o.a = ay_0_a;  assign ay_0_o.b = ay_0_b;  assign ay_0_o.c = ay_0_c;
-assign ay_0_o.ioa_out = ay_0_ioa;  assign ay_0_o.iob_out = ay_0_iob;  assign ay_0_o.sound = ay_0_snd;
+// ay_1: Fantastic second AY (Galaxian board) or the Kaneko board's AY #2; ay_2 / ay_3 / ay_4: Konami sound board AY #1 / #2 / Scorpion's third
+ay8910sv_fleet ay_1 (.clk(clk), .i(ay_1_i), .o(ay_1_o));
 
-// ay_1: Fantastic second AY (Galaxian board); ay_2 / ay_3 / ay_4: Konami sound board AY #1 / #2 / Scorpion's third
-wire [7:0] ay_1_dout, ay_1_a, ay_1_b, ay_1_c, ay_1_iob;
-wire [9:0] ay_1_snd;
+ay8910sv_fleet #(.PORTA_PINS(1'b1), .PORTB_PINS(1'b1), .VOL_TAB(KRES_VOL), .ENV_TAB(KRES_ENV)) ay_2 (.clk(clk), .i(ay_2_i), .o(ay_2_o));
 
-jt49_bus #(.COMP(3'b010)) ay_1
-(
-    .rst_n(ay_1_i.rst_n), .clk(clk), .clk_en(ay_1_i.ce), .bdir(ay_1_i.bdir), .bc1(ay_1_i.bc1), .din(ay_1_i.din),
-    .sel(1'b1), .dout(ay_1_dout), .sound(ay_1_snd), .A(ay_1_a), .B(ay_1_b), .C(ay_1_c), .sample(),
-    .IOA_in(ay_1_i.ioa_in), .IOA_out(), .IOB_in(ay_1_i.iob_in), .IOB_out(ay_1_iob)
-);
+ay8910sv_fleet #(.PORTA_PINS(1'b1), .VOL_TAB(KRES_VOL), .ENV_TAB(KRES_ENV)) ay_3 (.clk(clk), .i(ay_3_i), .o(ay_3_o));
 
-assign ay_1_o.dout = ay_1_dout;  assign ay_1_o.a = ay_1_a;  assign ay_1_o.b = ay_1_b;  assign ay_1_o.c = ay_1_c;
-assign ay_1_o.iob_out = ay_1_iob;  assign ay_1_o.sound = ay_1_snd;
-
-wire [7:0] ay_2_dout, ay_2_a, ay_2_b, ay_2_c, ay_2_iob;
-wire [9:0] ay_2_snd;
-
-jt49_bus #(.COMP(3'b100)) ay_2
-(
-    .rst_n(ay_2_i.rst_n), .clk(clk), .clk_en(ay_2_i.ce), .bdir(ay_2_i.bdir), .bc1(ay_2_i.bc1), .din(ay_2_i.din),
-    .sel(1'b1), .dout(ay_2_dout), .sound(ay_2_snd), .A(ay_2_a), .B(ay_2_b), .C(ay_2_c), .sample(),
-    .IOA_in(ay_2_i.ioa_in), .IOA_out(), .IOB_in(ay_2_i.iob_in), .IOB_out(ay_2_iob)
-);
-
-assign ay_2_o.dout = ay_2_dout;  assign ay_2_o.a = ay_2_a;  assign ay_2_o.b = ay_2_b;  assign ay_2_o.c = ay_2_c;
-assign ay_2_o.iob_out = ay_2_iob;  assign ay_2_o.sound = ay_2_snd;
-
-wire [7:0] ay_3_dout, ay_3_a, ay_3_b, ay_3_c, ay_3_iob;
-wire [9:0] ay_3_snd;
-
-jt49_bus #(.COMP(3'b100)) ay_3
-(
-    .rst_n(ay_3_i.rst_n), .clk(clk), .clk_en(ay_3_i.ce), .bdir(ay_3_i.bdir), .bc1(ay_3_i.bc1), .din(ay_3_i.din),
-    .sel(1'b1), .dout(ay_3_dout), .sound(ay_3_snd), .A(ay_3_a), .B(ay_3_b), .C(ay_3_c), .sample(),
-    .IOA_in(ay_3_i.ioa_in), .IOA_out(), .IOB_in(ay_3_i.iob_in), .IOB_out(ay_3_iob)
-);
-
-assign ay_3_o.dout = ay_3_dout;  assign ay_3_o.a = ay_3_a;  assign ay_3_o.b = ay_3_b;  assign ay_3_o.c = ay_3_c;
-assign ay_3_o.iob_out = ay_3_iob;  assign ay_3_o.sound = ay_3_snd;
-
-wire [7:0] ay_4_dout, ay_4_a, ay_4_b, ay_4_c, ay_4_iob;
-wire [9:0] ay_4_snd;
-
-jt49_bus #(.COMP(3'b100)) ay_4
-(
-    .rst_n(ay_4_i.rst_n), .clk(clk), .clk_en(ay_4_i.ce), .bdir(ay_4_i.bdir), .bc1(ay_4_i.bc1), .din(ay_4_i.din),
-    .sel(1'b1), .dout(ay_4_dout), .sound(ay_4_snd), .A(ay_4_a), .B(ay_4_b), .C(ay_4_c), .sample(),
-    .IOA_in(ay_4_i.ioa_in), .IOA_out(), .IOB_in(ay_4_i.iob_in), .IOB_out(ay_4_iob)
-);
-
-assign ay_4_o.dout = ay_4_dout;  assign ay_4_o.a = ay_4_a;  assign ay_4_o.b = ay_4_b;  assign ay_4_o.c = ay_4_c;
-assign ay_4_o.iob_out = ay_4_iob;  assign ay_4_o.sound = ay_4_snd;
+ay8910sv_fleet ay_4 (.clk(clk), .i(ay_4_i), .o(ay_4_o));
 
 // i8255_0 / i8255_1: Konami-style PPIs of the Galaxian board (0 = inputs, 1 = sound command / control / DSW)
 wire [7:0] i8255_0_dout, i8255_0_pa, i8255_0_pb, i8255_0_pc, i8255_1_dout, i8255_1_pa, i8255_1_pb, i8255_1_pc;
@@ -415,7 +370,7 @@ end
 /////////////////////////////  Shared ROM blocks  /////////////////////////////
 
 wire [16:0] gal_rom_a;
-wire [13:0] sc_r0a, kb_r0a, ko_r0a, vt_r0a;
+wire [13:0] sc_r0a, kb_r0a, ko_r0a, vt_r0a, kn_r0a;
 wire [12:0] msh_rom_a;
 wire [10:0] sb_prog_a;
 wire [11:0] sb_data_a;
@@ -432,41 +387,29 @@ dpram_dc #(.widthad_a(17)) prog_rom
 dpram_dc #(.widthad_a(14)) rom0
 (
     .clock_a(clk), .address_a(ioctl_addr[13:0]), .data_a(ioctl_dout), .wren_a(ioctl_wr0 & snd_cs), .q_a(),
-    .clock_b(clk), .address_b(ko ? ko_r0a : kb ? kb_r0a : vt ? vt_r0a : sc_r0a), .data_b(8'd0), .wren_b(1'b0), .q_b(rom0_d)
+    .clock_b(clk), .address_b(kxs ? kn_r0a : ko ? ko_r0a : kb ? kb_r0a : vt ? vt_r0a : sc_r0a), .data_b(8'd0), .wren_b(1'b0),
+    .q_b(rom0_d)
 );
 
-dpram_dc #(.widthad_a(13)) samp_rom
+// aux: one 16K store for the per-game sample / speech ROM (no set uses two of these): Moon Shuttle samples, Digitalker
+// (Scorpion, Harem), TMS5110 data (A.D. 2083) from 0; Space Battle 8039 program from 0 on port A, speech data from 1000
+// on port B. Port A writes at download (the game is held in reset).
+wire        aux_we = ioctl_wr0 & aux_cs;
+wire  [7:0] aux_qa, aux_qb;
+dpram_dc #(.widthad_a(14)) aux_rom
 (
-    .clock_a(clk), .address_a(ioctl_addr[12:0]), .data_a(ioctl_dout), .wren_a(ioctl_wr0 & samp_cs), .q_a(),
-    .clock_b(clk), .address_b(msh_rom_a), .data_b(8'd0), .wren_b(1'b0), .q_b(samp_q)
+    .clock_a(clk), .address_a(aux_we ? ioctl_addr[13:0] : {3'd0, sb_prog_a}), .data_a(ioctl_dout), .wren_a(aux_we), .q_a(aux_qa),
+    .clock_b(clk), .address_b(msh ? {1'b0, msh_rom_a} : scp | hm ? dk_rom_a : ad ? {1'b0, tms_rom_a} : {2'b01, sb_data_a}),
+    .data_b(8'd0), .wren_b(1'b0), .q_b(aux_qb)
 );
+assign sb_prog_q = aux_qa;
+assign samp_q    = aux_qb;
+assign sb_data_q = aux_qb;
+assign tms_rom_q = aux_qb;
+assign dk_rom_q  = aux_qb;
 
-dpram_dc #(.widthad_a(11)) sbp_rom
-(
-    .clock_a(clk), .address_a(ioctl_addr[10:0]), .data_a(ioctl_dout), .wren_a(ioctl_wr0 & sbp_cs), .q_a(),
-    .clock_b(clk), .address_b(sb_prog_a), .data_b(8'd0), .wren_b(1'b0), .q_b(sb_prog_q)
-);
-
-dpram_dc #(.widthad_a(12)) sbd_rom
-(
-    .clock_a(clk), .address_a(ioctl_addr[11:0]), .data_a(ioctl_dout), .wren_a(ioctl_wr0 & sbd_cs), .q_a(),
-    .clock_b(clk), .address_b(sb_data_a), .data_b(8'd0), .wren_b(1'b0), .q_b(sb_data_q)
-);
-
-dpram_dc #(.widthad_a(13)) tms_rom
-(
-    .clock_a(clk), .address_a(ioctl_addr[12:0]), .data_a(ioctl_dout), .wren_a(ioctl_wr0 & tms_cs), .q_a(),
-    .clock_b(clk), .address_b(tms_rom_a), .data_b(8'd0), .wren_b(1'b0), .q_b(tms_rom_q)
-);
-
-dpram_dc #(.widthad_a(14)) dk_rom
-(
-    .clock_a(clk), .address_a(ioctl_addr[13:0]), .data_a(ioctl_dout), .wren_a(ioctl_wr0 & dk_cs), .q_a(),
-    .clock_b(clk), .address_b(dk_rom_a), .data_b(8'd0), .wren_b(1'b0), .q_b(dk_rom_q)
-);
-
-//   block 0 (32K) gfx plane 0 (ioctl 0x10000 + upper 8K at 0x24000; 32K planes at 0x40000)
-//   block 1 (32K) gfx plane 1 (ioctl 0x12000 + upper 8K at 0x26000; 32K planes at 0x48000)
+//   block 0 (32K) gfx plane 0 (ioctl 0x40000-0x47FFF)
+//   block 1 (32K) gfx plane 1 (ioctl 0x48000-0x4FFFF)
 //   block 2 (4K)  gfx plane 2 (ioctl 0x16000)
 //   block 3 (8K)  Rock Climber background gfx (ioctl 0x2C000)
 localparam int GFX_BLOCKS = 4;
@@ -500,20 +443,22 @@ endgenerate
 //   block 3 (1K)   object RAM, sprite copy
 //   block 4 (256)  sprite line buffer
 //   block 5 (256)  second sprite line buffer
-//   block 6 (2K)   Rock Climber background RAM
-//   block 7 (4K)   Konami sound board work RAM
-//   block 8 (1K)   Check Man sound board work RAM
-localparam int RAM_BLOCKS = 9;
+//   block 6 (4K)   Rock Climber background RAM (2K), or Imago sprite plane 2 + fg video RAM
+//   block 7 (4K)   Konami sound board work RAM, or Imago sprite planes 0 / 1 (Galaxian board)
+//   block 8 (1K)   Check Man / Videotron / Kaneko / 119 sound board work RAM
+//   block 9 (512)  colour PROM (000-0FF) + background / column PROM (100-17F), read by the Galaxian video
+localparam int RAM_BLOCKS = 10;
 
-ram_pool_pkg::pram_i_t [RAM_BLOCKS-1:0] gal_pr_i, ko_pr_i, sc_pr_i, vt_pr_i, pool_i;
+ram_pool_pkg::pram_i_t [RAM_BLOCKS-1:0] gal_pr_i, ko_pr_i, sc_pr_i, vt_pr_i, kn_pr_i, pool_i;
 ram_pool_pkg::pram_o_t [RAM_BLOCKS-1:0] pool_o;
 
 assign pool_i[6:0] = gal_pr_i[6:0];
-assign pool_i[7]   = ko_pr_i[7];
-assign pool_i[8]   = vt ? vt_pr_i[8] : sc_pr_i[8];
+assign pool_i[7]   = kim ? gal_pr_i[7] : ko_pr_i[7];
+assign pool_i[8]   = kxs ? kn_pr_i[8] : vt ? vt_pr_i[8] : sc_pr_i[8];
+assign pool_i[9]   = gal_pr_i[9];
 
 function automatic int ram_aw(input int n);
-    ram_aw = n == 0 || n == 7 ? 12 : n == 4 || n == 5 ? 8 : n == 6 ? 11 : 10;
+    ram_aw = n == 0 || n == 6 || n == 7 ? 12 : n == 4 || n == 5 ? 8 : n == 9 ? 9 : 10;
 endfunction
 
 genvar pn;
@@ -577,10 +522,7 @@ galaxian_board galaxian
     .dip4(dip4),
     .ioctl_addr(ioctl_addr),
     .ioctl_dout(ioctl_dout),
-    .gfx0_we(ioctl_wr0 & gfx0_cs),
-    .gfx1_we(ioctl_wr0 & gfx1_cs),
     .gfx2_we(ioctl_wr0 & gfx2_cs),
-    .gfxh_we(ioctl_wr0 & gfxh_cs),
     .gfxw_we(ioctl_wr0 & gfxw_cs),
     .pal_we(ioctl_wr0 & pal_cs),
     .bgp_we(ioctl_wr0 & bgp_cs),
@@ -615,6 +557,7 @@ galaxian_board galaxian
     .ppi_din_o(gal_ppi_din),
     .snd_ctl_o(gal_snd_ctl),
     .sb_cmd_we_o(gal_sb_cmd_we),
+    .xs_cmd_we_o(gal_xs_cmd_we),
     .sb_p1(sb_p1),
     .hs_address(hs_address),
     .hs_data_in(hs_data_in),
@@ -630,7 +573,7 @@ galaxian_board galaxian
     .sn76489_0_o(sn76489_0_o),
     .ay_0_i(gal_ay_0_i),
     .ay_0_o(ay_0_o),
-    .ay_1_i(ay_1_i),
+    .ay_1_i(gal_ay_1_i),
     .ay_1_o(ay_1_o),
     .i8255_0_i(i8255_0_i),
     .i8255_0_o(i8255_0_o),
@@ -724,6 +667,28 @@ galaxian_sndcpu checkman_snd
 wire       vt_gb0_we, vt_gb1_we;
 wire [7:0] vt_gb_d;
 
+
+galaxian_knsnd kaneko_snd
+(
+    .clk(clk),
+    .reset(reset | ~kxs),
+    .mode(k19),
+    .pause(pause),
+    .cmd_wr(gal_xs_cmd_we),
+    .cmd(gal_cpu_dout),
+    .dac(kn_dac),
+    .z80sed_1_i(kn_z80sed_1_i),
+    .z80sed_1_o(z80sed_1_o),
+    .ay_0_i(kn_ay_0_i),
+    .ay_0_o(ay_0_o),
+    .ay_1_i(kn_ay_1_i),
+    .ay_1_o(ay_1_o),
+    .rom0_a(kn_r0a),
+    .rom0_d(rom0_d),
+    .pr_i(kn_pr_i),
+    .pr_o(pool_o)
+);
+
 galaxian_vtsnd videotron_snd
 (
     .clk(clk),
@@ -753,8 +718,8 @@ galaxian_cclimb_snd mshuttle_snd
     .trigger(gal_msh_trig),
     .rate(gal_msh_rate),
     .volume(gal_msh_vol),
-    .start_addr(ay_0_ioa),
-    .loop_addr(ay_0_iob),
+    .start_addr(ay_0_o.ioa_out),
+    .loop_addr(ay_0_o.iob_out),
     .rom_a(msh_rom_a),
     .rom_q(samp_q),
     .out(samp_out)
@@ -823,19 +788,22 @@ galaxian_konami_snd konami_snd
 
 assign disc_audio = sbh ? sbs_audio : gal_audio;
 
-wire [9:0]  ay_sum  = {2'b00, ay_0_a} + {2'b00, ay_0_b} + {2'b00, ay_0_c} + {2'b00, samp_out} + {2'b00, kb_dac, kb_dac};
-wire [10:0] ay_sum2 = {1'b0, ay_sum} + {3'b000, ay_1_o.a} + {3'b000, ay_1_o.b} + {3'b000, ay_1_o.c};
+// AY mix (ay8910sv mix: 32768 = full scale). Route gain 0.5 (one AY) / 0.25 each (Fantastic's two); the PCM sources
+// (Moon Shuttle samples, King & Balloon DAC) ride on the same path. The default tables carry a -12288 offset on
+// mix with every channel off; the blocker starts at that idle level.
 reg  [9:0] dc_div = 10'd0;
 always @(posedge clk) dc_div <= dc_div + 10'd1;
 
-jt49_dcrm2 #(.sw(16)) ay_dcrm
-(
-    .clk(clk),
-    .cen(dc_div == 10'd0),
-    .rst(reset),
-    .din(bflags4[3] ? {1'b0, ay_sum2, 4'd0} : {1'b0, ay_sum, 5'd0}),
-    .dout(ay_audio)
-);
+// Kaneko board: two AYs at 0.25 each (as Fantastic); 119: AY 0.25 + MC1408 DAC 0.5
+wire signed [17:0] kn_pcm = {{3{~kn_dac[7]}}, kn_dac[6:0], 8'd0};          // DAC 80 = 0, full scale +-32768
+wire signed [17:0] ay_pcm = 18'({5'd0, samp_out, 5'd0}) + 18'({5'd0, kb_dac, kb_dac, 5'd0});
+wire signed [17:0] ay_raw = bflags4[3] | kns ? (($signed(ay_0_o.mix) + $signed(ay_1_o.mix)) >>> 2) + (ay_pcm >>> 1) :
+                            k19            ? ($signed(ay_0_o.mix) >>> 2) + (kn_pcm >>> 1)
+                                           : ($signed(ay_0_o.mix) >>> 1) + ay_pcm;
+reg  signed [32:0] ay_dc = -33'sd201326592;
+wire signed [17:0] ay_x  = ay_raw - ay_dc[32:15];
+always @(posedge clk) if (reset) ay_dc <= -33'sd201326592; else if (dc_div == 10'd0) ay_dc <= ay_dc + 33'(ay_x);
+assign ay_audio = ay_x[15:0];
 
 wire signed [10:0] sn_out = sn76489_0_o.sound;
 

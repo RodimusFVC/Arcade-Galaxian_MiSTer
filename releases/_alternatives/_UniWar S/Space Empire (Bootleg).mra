@@ -46,14 +46,14 @@
         <part crc="d915a389" name="uw06"/>
         <part crc="c9245346" name="uw07"/>
         <part crc="a237c394" name="uw08"/>
-        <part repeat="0xC000">00</part>
+        <part repeat="0x10000">00</part>
+        <part crc="6a0c7d87" name="mmi6331"/>
+        <part repeat="0x2BFE0">00</part>
         <part crc="af069cba" name="uw10"/>
         <part crc="c26132af" name="uw12"/>
-        <part repeat="0x1000">00</part>
+        <part repeat="0x7000">00</part>
         <part crc="ff2c20d5" name="uw09"/>
         <part crc="dcc2b33b" name="uw11"/>
-        <part repeat="0x1000">00</part>
-        <part crc="6a0c7d87" name="mmi6331"/>
     </rom>
 
     <!-- Index 1: Config -->

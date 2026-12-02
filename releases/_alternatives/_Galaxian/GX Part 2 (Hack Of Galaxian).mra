@@ -42,12 +42,12 @@
         <part crc="9eef9ae6" name="p2-3.3"/>
         <part crc="56a5ddd1" name="p2-4.4"/>
         <part crc="f4bc7262" name="p2-5.5"/>
-        <part repeat="0xD800">00</part>
-        <part crc="3dcdb3d2" name="galii.1j"/>
-        <part repeat="0x1800">00</part>
-        <part crc="25789c21" name="galii.1k"/>
-        <part repeat="0x1800">00</part>
+        <part repeat="0x11800">00</part>
         <part crc="c3ac9467" name="6l.bpr"/>
+        <part repeat="0x2BFE0">00</part>
+        <part crc="3dcdb3d2" name="galii.1j"/>
+        <part repeat="0x7800">00</part>
+        <part crc="25789c21" name="galii.1k"/>
     </rom>
 
     <!-- Index 1: Config -->

@@ -42,11 +42,7 @@
         <part crc="7f351640" name="epr2732-4.u98"/>
         <part repeat="0x6000">00</part>
         <part crc="06275d59" name="epr2732-5.u114"/>
-        <part repeat="0x5000">00</part>
-        <part crc="6bc5d64f" name="epr2732-7.db"/>
-        <part repeat="0x1000">00</part>
-        <part crc="6b87adff" name="epr2732-8.db"/>
-        <part repeat="0x1000">00</part>
+        <part repeat="0x9000">00</part>
         <part crc="16cb5f4e" name="prom.u59"/>
         <part repeat="0x1FE0">00</part>
         <part crc="0c5b895a" name="epr2732-6.u133"/>
@@ -54,6 +50,10 @@
         <part crc="d88489a2" name="epr2716.u39"/>
         <part crc="b154a7af" name="epr2716.u51"/>
         <part crc="7ade709b" name="epr2716.u78"/>
+        <part repeat="0x26800">00</part>
+        <part crc="6bc5d64f" name="epr2732-7.db"/>
+        <part repeat="0x7000">00</part>
+        <part crc="6b87adff" name="epr2732-8.db"/>
     </rom>
 
     <!-- Index 1: Config -->

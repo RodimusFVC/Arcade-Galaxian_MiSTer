@@ -40,14 +40,14 @@
         <part crc="456a118f" name="cm_1.bin"/>
         <part crc="146b2c44" name="cm_2.bin"/>
         <part crc="73e1c945" name="cm_3.bin"/>
-        <part repeat="0xD800">00</part>
-        <part crc="476a7cc3" name="cm_6.bin"/>
-        <part repeat="0x1800">00</part>
-        <part crc="b3df2b5f" name="cm_5.bin"/>
-        <part repeat="0x1800">00</part>
+        <part repeat="0x11800">00</part>
         <part crc="57a45057" name="checkman.clr"/>
         <part repeat="0x3FE0">00</part>
         <part crc="923cffa1" name="cm_4.bin"/>
+        <part repeat="0x27000">00</part>
+        <part crc="476a7cc3" name="cm_6.bin"/>
+        <part repeat="0x7800">00</part>
+        <part crc="b3df2b5f" name="cm_5.bin"/>
     </rom>
 
     <!-- Index 1: Config -->

@@ -52,12 +52,12 @@
         <part crc="e5abe8ea" name="am6.k6"/>
         <part repeat="0x8000">00</part>
         <part crc="e4cbb827" name="am3.k3"/>
-        <part repeat="0x3800">00</part>
-        <part crc="2082ad0a" name="am.hj"/>
-        <part repeat="0x1800">00</part>
-        <part crc="3029f94f" name="am.kl"/>
-        <part repeat="0x1800">00</part>
+        <part repeat="0x7800">00</part>
         <part crc="aa1f7f5e" name="74s288.l6"/>
+        <part repeat="0x2BFE0">00</part>
+        <part crc="2082ad0a" name="am.hj"/>
+        <part repeat="0x7800">00</part>
+        <part crc="3029f94f" name="am.kl"/>
     </rom>
 
     <!-- Index 1: Config -->

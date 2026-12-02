@@ -44,15 +44,15 @@
         <part crc="af76c237" name="hotshock.l9"/>
         <part crc="30486031" name="hotshock.l8"/>
         <part crc="5bde9312" name="hotshock.l7"/>
-        <part repeat="0xC000">00</part>
-        <part crc="60bdaea9" name="hotshock.h4"/>
-        <part repeat="0x1000">00</part>
-        <part crc="4ef17453" name="hotshock.h5"/>
-        <part repeat="0x1000">00</part>
+        <part repeat="0x10000">00</part>
         <part crc="4e3caeab" name="c01s.6e"/>
         <part repeat="0x3FE0">00</part>
         <part crc="0092f0e2" name="hotshock.b3"/>
         <part crc="c2135a44" name="hotshock.b4"/>
+        <part repeat="0x26000">00</part>
+        <part crc="60bdaea9" name="hotshock.h4"/>
+        <part repeat="0x7000">00</part>
+        <part crc="4ef17453" name="hotshock.h5"/>
     </rom>
 
     <!-- Index 1: Config -->

@@ -59,12 +59,12 @@
         <part repeat="0x1000">00</part>
         <part crc="f27ee3e4" name="05sc.bin"/>
         <part crc="fdfc2c82" name="06sc.bin"/>
-        <part repeat="0x9800">00</part>
-        <part crc="1e5da9d6" name="08sc.1h"/>
-        <part repeat="0x1000">00</part>
-        <part crc="a57adb0a" name="07sc.1k"/>
-        <part repeat="0x1000">00</part>
+        <part repeat="0xD800">00</part>
         <part crc="24652bc4" name="mmi6331-1.6l"/>
+        <part repeat="0x2BFE0">00</part>
+        <part crc="1e5da9d6" name="08sc.1h"/>
+        <part repeat="0x7000">00</part>
+        <part crc="a57adb0a" name="07sc.1k"/>
     </rom>
 
     <!-- Index 1: Config -->

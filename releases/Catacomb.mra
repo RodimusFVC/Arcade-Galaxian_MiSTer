@@ -41,12 +41,12 @@
         <part crc="479bbde7" name="catacomb.w"/>
         <part repeat="0x800">00</part>
         <part crc="5e3da534" name="catacomb.y"/>
-        <part repeat="0xD800">00</part>
-        <part crc="e871e65c" name="cat-gfx1"/>
-        <part repeat="0x1800">00</part>
-        <part crc="b14dafaa" name="cat-gfx2"/>
-        <part repeat="0x1800">00</part>
+        <part repeat="0x11800">00</part>
         <part crc="7e0b79cb" name="74s288.bin"/>
+        <part repeat="0x2BFE0">00</part>
+        <part crc="e871e65c" name="cat-gfx1"/>
+        <part repeat="0x7800">00</part>
+        <part crc="b14dafaa" name="cat-gfx2"/>
     </rom>
 
     <!-- Index 1: Config -->

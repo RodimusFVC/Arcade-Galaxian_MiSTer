@@ -44,16 +44,16 @@
         <part crc="74336f6e" name="junior_ic5.ic5"/>
         <part repeat="0x1800">00</part>
         <part crc="01d5916f" name="junior_ic6.ic6"/>
-        <part repeat="0x5800">00</part>
-        <part crc="546b0ecf" name="junior_ic11.ic11"/>
-        <part repeat="0x1000">00</part>
-        <part crc="70d087b7" name="junior_ic12.ic12"/>
-        <part repeat="0x1000">00</part>
+        <part repeat="0x9800">00</part>
         <part crc="3da9cccb" name="ic10"/>
         <part repeat="0x3FE0">00</part>
         <part crc="8dba8b12" name="junior_ic8.ic8"/>
-        <part repeat="0xA000">00</part>
+        <part repeat="0x26000">00</part>
+        <part crc="546b0ecf" name="junior_ic11.ic11"/>
+        <part repeat="0x1000">00</part>
         <part crc="da659b6d" name="junior_ic13.ic13"/>
+        <part repeat="0x5000">00</part>
+        <part crc="70d087b7" name="junior_ic12.ic12"/>
         <part repeat="0x1000">00</part>
         <part crc="ecd97259" name="junior_ic14.ic14"/>
     </rom>

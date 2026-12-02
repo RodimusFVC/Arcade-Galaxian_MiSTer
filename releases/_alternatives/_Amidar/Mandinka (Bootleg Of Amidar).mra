@@ -46,14 +46,14 @@
         <part crc="33dfca98" name="6.bin"/>
         <part crc="b6b835e3" name="7.bin"/>
         <part crc="d6721955" name="no_id_1.bin"/>
-        <part repeat="0xC000">00</part>
-        <part crc="2082ad0a" name="9.bin"/>
-        <part repeat="0x1800">00</part>
-        <part crc="3029f94f" name="10.bin"/>
-        <part repeat="0x1800">00</part>
+        <part repeat="0x10000">00</part>
         <part crc="4e3caeab" name="7603-5.bin"/>
         <part repeat="0x4FE0">00</part>
         <part crc="e8af1d77" name="2b_sonido.bin"/>
+        <part repeat="0x26000">00</part>
+        <part crc="2082ad0a" name="9.bin"/>
+        <part repeat="0x7800">00</part>
+        <part crc="3029f94f" name="10.bin"/>
     </rom>
 
     <!-- Index 1: Config -->

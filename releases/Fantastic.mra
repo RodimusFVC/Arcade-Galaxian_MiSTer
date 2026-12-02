@@ -56,12 +56,12 @@
         <part crc="597029ae" name="f6"/>
         <part crc="8de08d9a" name="f7"/>
         <part crc="489e2fb7" name="f8"/>
-        <part repeat="0x8000">00</part>
-        <part crc="3a54f749" name="37"/>
-        <part repeat="0x1000">00</part>
-        <part crc="88b71264" name="38"/>
-        <part repeat="0x1000">00</part>
+        <part repeat="0xC000">00</part>
         <part crc="800f5718" name="prom-74g138"/>
+        <part repeat="0x2BFE0">00</part>
+        <part crc="3a54f749" name="37"/>
+        <part repeat="0x7000">00</part>
+        <part crc="88b71264" name="38"/>
     </rom>
 
     <!-- Index 1: Config -->

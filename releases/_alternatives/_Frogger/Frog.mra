@@ -41,16 +41,16 @@
         <part crc="04c027a5" name="vid_h2.bin"/>
         <part crc="fbdfbe74" name="vid_j2.bin"/>
         <part crc="8a4389e1" name="vid_l2.bin"/>
-        <part repeat="0xD000">00</part>
-        <part crc="05f7d883" name="frogger.607"/>
-        <part repeat="0x1800">00</part>
-        <part crc="658745f8" name="epr-1036.1k"/>
-        <part repeat="0x1800">00</part>
+        <part repeat="0x11000">00</part>
         <part crc="413703bf" name="pr-91.6l"/>
         <part repeat="0x3FE0">00</part>
         <part crc="e8ab0256" name="frogger.608"/>
         <part crc="7380a48f" name="frogger.609"/>
         <part crc="31d7eb27" name="frogger.610"/>
+        <part repeat="0x26800">00</part>
+        <part crc="05f7d883" name="frogger.607"/>
+        <part repeat="0x7800">00</part>
+        <part crc="658745f8" name="epr-1036.1k"/>
     </rom>
 
     <!-- Index 1: Config -->

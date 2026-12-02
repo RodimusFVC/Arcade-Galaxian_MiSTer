@@ -42,16 +42,16 @@
         <part crc="7c8e8b3a" name="g96062.h8"/>
         <part crc="fa61e793" name="g96063.j8"/>
         <part crc="f797f389" name="g96064.l8"/>
-        <part repeat="0x5000">00</part>
+        <part repeat="0x9000">00</part>
+        <part crc="01febbbe" name="g960lev.clr"/>
+        <part repeat="0x2BFE0">00</part>
         <part crc="d8a0c692" name="g95948.n1"/>
         <part repeat="0x800">00</part>
         <part crc="3660a552" name="g95949.s1"/>
-        <part repeat="0x800">00</part>
+        <part repeat="0x6800">00</part>
         <part crc="73b61b2d" name="g95946.j1"/>
         <part repeat="0x800">00</part>
         <part crc="72ff67e2" name="g95947.m1"/>
-        <part repeat="0x800">00</part>
-        <part crc="01febbbe" name="g960lev.clr"/>
     </rom>
 
     <!-- Index 1: Config -->

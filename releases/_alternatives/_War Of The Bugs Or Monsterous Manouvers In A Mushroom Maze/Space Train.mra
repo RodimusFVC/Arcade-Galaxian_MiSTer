@@ -41,12 +41,12 @@
         <part crc="822749cb" name="3cen.bin"/>
         <part crc="f9dda0ed" name="4cen.bin"/>
         <part crc="b8c76675" name="5cen.bin"/>
-        <part repeat="0xB000">00</part>
-        <part crc="a59a9f3f" name="6cen.bin"/>
-        <part repeat="0x1800">00</part>
-        <part crc="9b75b40a" name="7cen.bin"/>
-        <part repeat="0x1800">00</part>
+        <part repeat="0xF000">00</part>
         <part crc="6a0c7d87" name="stk.bin"/>
+        <part repeat="0x2BFE0">00</part>
+        <part crc="a59a9f3f" name="6cen.bin"/>
+        <part repeat="0x7800">00</part>
+        <part crc="9b75b40a" name="7cen.bin"/>
     </rom>
 
     <!-- Index 1: Config -->

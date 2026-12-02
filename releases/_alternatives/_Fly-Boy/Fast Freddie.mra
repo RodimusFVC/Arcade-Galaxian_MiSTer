@@ -1,0 +1,83 @@
+<misterromdescription>
+    <name>Fast Freddie</name>
+    <region>World</region>
+    <homebrew>no</homebrew>
+    <bootleg>no</bootleg>
+    <version></version>
+    <alternative></alternative>
+    <platform></platform>
+    <series>Fly-Boy</series>
+    <year>1982</year>
+    <manufacturer>Kaneko (Atari license)</manufacturer>
+    <category>Shooter</category>
+
+    <setname>fastfred</setname>
+    <parent>flyboy</parent>
+    <mameversion>0289</mameversion>
+    <rbf>Galaxian</rbf>
+    <about></about>
+
+    <resolution>15kHz</resolution>
+    <rotation>vertical (cw)</rotation>
+    <flip>yes</flip>
+
+    <players>2 (alternating)</players>
+    <joystick>8-way</joystick>
+    <special_controls></special_controls>
+    <num_buttons>1</num_buttons>
+    <buttons names="Fire,-,-,-,Coin,Start 1P,Start 2P,Pause,-,-,-" default="A,Select,Start,R,L"/>
+
+    <switches default="00,00,FF,20">
+        <dip name="Service Mode" bits="2" ids="Off,On"/>
+        <dip name="Coinage" bits="24,27" ids="A 2/1 B 2/1,A 2/1 B 1/3,A 1/1 B 1/1,A 1/1 B 1/2,A 1/1 B 1/3,A 1/1 B 1/4,A 1/1 B 1/5,A 1/1 B 1/6,A 1/2 B 1/2,A 1/2 B 1/4,A 1/2 B 1/5,A 1/2 B 1/6,A 1/2 B 1/10,A 1/2 B 1/11,A 1/2 B 1/12,Free Play" values="1,2,0,3,4,5,6,7,8,9,10,14,11,12,13,15"/>
+        <dip name="Lives" bits="28" ids="3,5"/>
+        <dip name="Bonus Life" bits="29,30" ids="30000,50000,100000,None" values="1,2,3,0"/>
+        <dip name="Cabinet" bits="31" ids="Upright,Cocktail"/>
+    </switches>
+
+    <!-- Index 0: ROM -->
+    <rom index="0" md5="none" zip="fastfred.zip|flyboy.zip">
+        <part crc="15032c13" name="ffr.01"/>
+        <part crc="f9642744" name="ffr.02"/>
+        <part crc="f0919727" name="ffr.03"/>
+        <part crc="c778751e" name="ffr.04"/>
+        <part crc="cd6e160a" name="ffr.05"/>
+        <part crc="67f7f9b3" name="ffr.06"/>
+        <part crc="2935c76a" name="ffr.07"/>
+        <part crc="0fb79e7b" name="ffr.08"/>
+        <part repeat="0xE000">00</part>
+        <part crc="85c05c18" name="blue.7h"/>
+        <part repeat="0x1F00">00</part>
+        <part crc="a1ec8d7e" name="ffr.09"/>
+        <part crc="460ca837" name="ffr.10"/>
+        <part repeat="0x26000">00</part>
+        <part crc="e8a00e81" name="ffr.14"/>
+        <part crc="701e0f01" name="ffr.17"/>
+        <part crc="0e1316d4" name="ffr.11"/>
+        <part crc="b801e294" name="red.9h"/>
+        <part repeat="0xF00">00</part>
+        <part crc="8c686bc2" name="ffr.16"/>
+        <part crc="75b613f6" name="ffr.19"/>
+        <part crc="3fcfaa8e" name="ffr.13"/>
+        <part repeat="0x1000">00</part>
+        <part crc="b49b053f" name="ffr.15"/>
+        <part crc="4b208c8b" name="ffr.18"/>
+        <part crc="94c06686" name="ffr.12"/>
+        <part crc="7da063d0" name="green.8h"/>
+    </rom>
+
+    <!-- Index 1: Config -->
+    <rom index="1">
+        <part>
+            60 90 00 00 00 00 FF 20 FF FF 00 80 80 03 80 80
+            11 12 00 13 14 17 05 0D 03 04 0B 0C 01 02 09 0A
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 C4 00 00 03 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00
+        </part>
+    </rom>
+
+    <remark>Fast Freddie (Kaneko (Atari License))</remark>
+    <mratimestamp>20260928000000</mratimestamp>
+</misterromdescription>

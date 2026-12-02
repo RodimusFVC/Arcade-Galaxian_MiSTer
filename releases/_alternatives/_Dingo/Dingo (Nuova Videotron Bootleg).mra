@@ -39,14 +39,14 @@
     <rom index="0" md5="none" zip="dingov.zip|dingo.zip">
         <part crc="e834700a" name="ic4"/>
         <part crc="ac95cbef" name="ic3"/>
-        <part repeat="0xC000">00</part>
-        <part crc="37e50c48" name="ic11" offset="0x0" length="0x800"/>
-        <part repeat="0x1800">00</part>
-        <part crc="9e6e6c6d" name="ic12" offset="0x0" length="0x800"/>
-        <part repeat="0x1800">00</part>
+        <part repeat="0x10000">00</part>
         <part crc="02b11865" name="ic10"/>
         <part repeat="0x3FE0">00</part>
         <part crc="e7be5d33" name="ic8"/>
+        <part repeat="0x26000">00</part>
+        <part crc="37e50c48" name="ic11" offset="0x0" length="0x800"/>
+        <part repeat="0x7800">00</part>
+        <part crc="9e6e6c6d" name="ic12" offset="0x0" length="0x800"/>
     </rom>
 
     <!-- Index 1: Config -->

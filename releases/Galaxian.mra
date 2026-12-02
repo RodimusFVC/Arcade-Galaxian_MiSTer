@@ -42,12 +42,12 @@
         <part crc="b5894925" name="galmidw.w"/>
         <part crc="6b3ca10b" name="galmidw.y"/>
         <part crc="1b933207" name="7l"/>
-        <part repeat="0xD800">00</part>
-        <part crc="39fb43a4" name="1h.bin"/>
-        <part repeat="0x1800">00</part>
-        <part crc="7e3f56a2" name="1k.bin"/>
-        <part repeat="0x1800">00</part>
+        <part repeat="0x11800">00</part>
         <part crc="c3ac9467" name="6l.bpr"/>
+        <part repeat="0x2BFE0">00</part>
+        <part crc="39fb43a4" name="1h.bin"/>
+        <part repeat="0x7800">00</part>
+        <part crc="7e3f56a2" name="1k.bin"/>
     </rom>
 
     <!-- Index 1: Config -->

@@ -43,16 +43,16 @@
         <part crc="26a4547b" name="s6.2l"/>
         <part crc="0bb49470" name="s7.2m"/>
         <part crc="6a5740e5" name="s8.2p"/>
-        <part repeat="0xC000">00</part>
-        <part crc="4708845b" name="c2.5f"/>
-        <part repeat="0x1800">00</part>
-        <part crc="11fd2887" name="c1.5h"/>
-        <part repeat="0x1800">00</part>
+        <part repeat="0x10000">00</part>
         <part crc="4e3caeab" name="c01s.6e"/>
         <part repeat="0x3FE0">00</part>
         <part crc="bcd297f0" name="ot1.5c"/>
         <part crc="de7912da" name="ot2.5d"/>
         <part crc="ba2fa933" name="ot3.5e"/>
+        <part repeat="0x26800">00</part>
+        <part crc="4708845b" name="c2.5f"/>
+        <part repeat="0x7800">00</part>
+        <part crc="11fd2887" name="c1.5h"/>
     </rom>
 
     <!-- Index 1: Config -->

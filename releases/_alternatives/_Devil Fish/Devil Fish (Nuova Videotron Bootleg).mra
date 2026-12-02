@@ -38,16 +38,16 @@
     <rom index="0" md5="none" zip="devilfshv.zip|devilfsh.zip">
         <part crc="25b10f1e" name="ic4"/>
         <part crc="88f460f6" name="ic3"/>
-        <part repeat="0xC000">00</part>
+        <part repeat="0x10000">00</part>
+        <part crc="6a0c7d87" name="mmi6331.6l"/>
+        <part repeat="0x2BFE0">00</part>
         <part crc="e512d32c" name="ic11" offset="0x800" length="0x800"/>
         <part repeat="0x800">00</part>
         <part crc="e512d32c" name="ic11" offset="0x0" length="0x800"/>
-        <part repeat="0x800">00</part>
+        <part repeat="0x6800">00</part>
         <part crc="6f657184" name="1c12" offset="0x800" length="0x800"/>
         <part repeat="0x800">00</part>
         <part crc="6f657184" name="1c12" offset="0x0" length="0x800"/>
-        <part repeat="0x800">00</part>
-        <part crc="6a0c7d87" name="mmi6331.6l"/>
     </rom>
 
     <!-- Index 1: Config -->

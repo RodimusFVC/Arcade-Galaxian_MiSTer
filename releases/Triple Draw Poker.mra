@@ -53,12 +53,12 @@
         <part crc="20a71943" name="4.bin"/>
         <part crc="72c4f2dc" name="5.bin"/>
         <part crc="fa4e2be4" name="6.bin"/>
-        <part repeat="0xD000">00</part>
-        <part crc="d701b1d4" name="8.bin"/>
-        <part repeat="0x1800">00</part>
-        <part crc="3113bcfd" name="7.bin"/>
-        <part repeat="0x1800">00</part>
+        <part repeat="0x11000">00</part>
         <part crc="2b4cf53f" name="bprom.bin"/>
+        <part repeat="0x2BFE0">00</part>
+        <part crc="d701b1d4" name="8.bin"/>
+        <part repeat="0x7800">00</part>
+        <part crc="3113bcfd" name="7.bin"/>
     </rom>
 
     <!-- Index 1: Config -->

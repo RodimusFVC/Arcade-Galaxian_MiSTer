@@ -43,14 +43,14 @@
         <part crc="baa4d0bf" name="md-4.g"/>
         <part crc="61afb53c" name="md-5.h"/>
         <part crc="9cc973e0" name="md-6.f"/>
-        <part repeat="0xD000">00</part>
-        <part crc="a1287bf6" name="md-13.h1" offset="0x0" length="0x800"/>
-        <part crc="a1287bf6" name="md-13.h1" offset="0x0" length="0x800"/>
-        <part repeat="0x1000">00</part>
-        <part crc="528f1481" name="md-12.k1" offset="0x0" length="0x800"/>
-        <part crc="528f1481" name="md-12.k1" offset="0x0" length="0x800"/>
-        <part repeat="0x1000">00</part>
+        <part repeat="0x11000">00</part>
         <part crc="c3ac9467" name="6331.l6"/>
+        <part repeat="0x2BFE0">00</part>
+        <part crc="a1287bf6" name="md-13.h1" offset="0x0" length="0x800"/>
+        <part crc="a1287bf6" name="md-13.h1" offset="0x0" length="0x800"/>
+        <part repeat="0x7000">00</part>
+        <part crc="528f1481" name="md-12.k1" offset="0x0" length="0x800"/>
+        <part crc="528f1481" name="md-12.k1" offset="0x0" length="0x800"/>
     </rom>
 
     <!-- Index 1: Config -->

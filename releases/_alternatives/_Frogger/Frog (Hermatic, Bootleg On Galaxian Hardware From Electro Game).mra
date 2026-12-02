@@ -42,12 +42,12 @@
         <part crc="7acfd5e3" name="f5-2516-satellite_up.bin"/>
         <part crc="0cbdf821" name="f6-2716-satellite_up.bin"/>
         <part crc="de3edc8c" name="f7-2716-satellite_up.bin"/>
-        <part repeat="0xC800">00</part>
-        <part crc="05f7d883" name="fr8-2716.bin"/>
-        <part repeat="0x1800">00</part>
-        <part crc="658745f8" name="fr7-2716.bin"/>
-        <part repeat="0x1800">00</part>
+        <part repeat="0x10800">00</part>
         <part crc="c5f12bc3" name="82s123.bin"/>
+        <part repeat="0x2BFE0">00</part>
+        <part crc="05f7d883" name="fr8-2716.bin"/>
+        <part repeat="0x7800">00</part>
+        <part crc="658745f8" name="fr7-2716.bin"/>
     </rom>
 
     <!-- Index 1: Config -->

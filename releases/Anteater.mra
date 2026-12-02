@@ -39,15 +39,15 @@
         <part crc="574fc6f6" name="ra1-2e"/>
         <part crc="2f7c1fe5" name="ra1-2f"/>
         <part crc="ae8a5da3" name="ra1-2h"/>
-        <part repeat="0xC000">00</part>
-        <part crc="4c3f8a08" name="ra6-5f"/>
-        <part repeat="0x1800">00</part>
-        <part crc="b30c7c9f" name="ra6-5h"/>
-        <part repeat="0x1800">00</part>
+        <part repeat="0x10000">00</part>
         <part crc="fce333c7" name="colr6f.cpu"/>
         <part repeat="0x3FE0">00</part>
         <part crc="87300b4f" name="ra4-5c"/>
         <part crc="af4e5ffe" name="ra4-5d"/>
+        <part repeat="0x27000">00</part>
+        <part crc="4c3f8a08" name="ra6-5f"/>
+        <part repeat="0x7800">00</part>
+        <part crc="b30c7c9f" name="ra6-5h"/>
     </rom>
 
     <!-- Index 1: Config -->

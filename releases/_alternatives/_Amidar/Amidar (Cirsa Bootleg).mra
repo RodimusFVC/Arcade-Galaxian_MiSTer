@@ -41,12 +41,12 @@
         <part crc="76e2512b" name="amigal-c-2732.bin"/>
         <part crc="5871842d" name="amigal-f-2732.bin"/>
         <part crc="f1944274" name="amigal-a-upper-2716.bin"/>
-        <part repeat="0xB800">00</part>
-        <part crc="2082ad0a" name="amigal-i-2716.bin"/>
-        <part repeat="0x1800">00</part>
-        <part crc="8f774d5a" name="amigal-h-2732.bin" offset="0x800" length="0x800"/>
-        <part repeat="0x1800">00</part>
+        <part repeat="0xF800">00</part>
         <part crc="c5f12bc3" name="82s123.bin"/>
+        <part repeat="0x2BFE0">00</part>
+        <part crc="2082ad0a" name="amigal-i-2716.bin"/>
+        <part repeat="0x7800">00</part>
+        <part crc="8f774d5a" name="amigal-h-2732.bin" offset="0x800" length="0x800"/>
     </rom>
 
     <!-- Index 1: Config -->

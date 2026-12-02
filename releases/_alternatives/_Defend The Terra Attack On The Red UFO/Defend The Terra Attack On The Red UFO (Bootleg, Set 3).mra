@@ -44,12 +44,12 @@
         <part crc="f1e46275" name="5.rom5"/>
         <part crc="98513f8a" name="6.rom6"/>
         <part crc="fd07d811" name="7.rom7"/>
-        <part repeat="0xC800">00</part>
-        <part crc="8a422b0d" name="gfx.1h"/>
-        <part repeat="0x1800">00</part>
-        <part crc="1eb84cb1" name="gfx.1k"/>
-        <part repeat="0x1800">00</part>
+        <part repeat="0x10800">00</part>
         <part crc="c3ac9467" name="82s123.6l"/>
+        <part repeat="0x2BFE0">00</part>
+        <part crc="8a422b0d" name="gfx.1h"/>
+        <part repeat="0x7800">00</part>
+        <part crc="1eb84cb1" name="gfx.1k"/>
     </rom>
 
     <!-- Index 1: Config -->

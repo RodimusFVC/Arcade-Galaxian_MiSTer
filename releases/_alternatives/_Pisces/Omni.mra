@@ -40,14 +40,14 @@
         <part crc="a9b7acc6" name="omni1.7f"/>
         <part crc="6ade29b7" name="omni2.7j"/>
         <part crc="9e37bb24" name="omni3.7f"/>
-        <part repeat="0xD000">00</part>
+        <part repeat="0x11000">00</part>
+        <part crc="57a45057" name="colour.bin"/>
+        <part repeat="0x2BFE0">00</part>
         <part crc="9503a23a" name="omni5b.l1"/>
         <part crc="0adfc3fe" name="omni6c.j22"/>
-        <part repeat="0x1000">00</part>
+        <part repeat="0x7000">00</part>
         <part crc="3e61f849" name="omni4a.j1"/>
         <part crc="7130e9eb" name="omni7d.l2"/>
-        <part repeat="0x1000">00</part>
-        <part crc="57a45057" name="colour.bin"/>
     </rom>
 
     <!-- Index 1: Config -->

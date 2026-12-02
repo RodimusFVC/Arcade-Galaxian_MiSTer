@@ -46,14 +46,17 @@
         <part crc="409036c4" name="mm6.2l"/>
         <part crc="119c08fa" name="mm7.2m"/>
         <part crc="f7989f04" name="mm8.2p"/>
-        <part crc="f73a8412" name="mm12.5h"/>
-        <part crc="3828c9db" name="mm10.5h"/>
-        <part crc="9e0e9289" name="mm11.5f"/>
-        <part crc="92085b0c" name="mm9.5f"/>
+        <part repeat="0x4000">00</part>
         <part crc="4e3caeab" name="82s123.6e"/>
         <part repeat="0x3FE0">00</part>
         <part crc="2d14c527" name="mm13.11d"/>
         <part crc="35ed0f96" name="mm14.10d"/>
+        <part repeat="0x26000">00</part>
+        <part crc="f73a8412" name="mm12.5h"/>
+        <part crc="3828c9db" name="mm10.5h"/>
+        <part repeat="0x6000">00</part>
+        <part crc="9e0e9289" name="mm11.5f"/>
+        <part crc="92085b0c" name="mm9.5f"/>
     </rom>
 
     <!-- Index 1: Config -->

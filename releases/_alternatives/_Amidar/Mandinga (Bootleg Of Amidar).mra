@@ -40,15 +40,15 @@
         <part crc="f7e2061c" name="am2732.2f"/>
         <part crc="25e07e4f" name="2732.2j"/>
         <part crc="79b7b4ce" name="am2732.2m"/>
-        <part repeat="0xC000">00</part>
-        <part crc="7e7f1e67" name="am2716.5f"/>
-        <part repeat="0x1800">00</part>
-        <part crc="3029f94f" name="am2716.5h"/>
-        <part repeat="0x1800">00</part>
+        <part repeat="0x10000">00</part>
         <part crc="4e3caeab" name="74288.6e"/>
         <part repeat="0x3FE0">00</part>
         <part crc="8ca7b750" name="2532.5c"/>
         <part crc="9b5bdc0a" name="2532.5d"/>
+        <part repeat="0x26000">00</part>
+        <part crc="7e7f1e67" name="am2716.5f"/>
+        <part repeat="0x7800">00</part>
+        <part crc="3029f94f" name="am2716.5h"/>
     </rom>
 
     <!-- Index 1: Config -->
