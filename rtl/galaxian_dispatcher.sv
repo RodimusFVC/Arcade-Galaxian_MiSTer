@@ -239,9 +239,9 @@ assign mcs48bus_0_o.pmem_a = mcu_pa;
 wire [10:0] sn76489_0_sound;
 wire        sn76489_0_ready;
 
-jt89 sn76489_0
+sn76489sv #(.VARIANT(1)) sn76489_0                   // SN76489AN
 (
-    .rst(sn76489_0_i.rst), .clk(clk), .clk_en(sn76489_0_i.ce), .wr_n(sn76489_0_i.wr_n), .cs_n(sn76489_0_i.cs_n),
+    .rst(sn76489_0_i.rst), .clk(clk), .ce(sn76489_0_i.ce), .wr_n(sn76489_0_i.wr_n), .cs_n(sn76489_0_i.cs_n),
     .din(sn76489_0_i.din), .sound(sn76489_0_sound), .ready(sn76489_0_ready)
 );
 
@@ -807,10 +807,14 @@ wire signed [17:0] ay_x  = ay_raw - ay_dc[32:15];
 always @(posedge clk) if (reset) ay_dc <= -33'sd201326592; else if (dc_div == 10'd0) ay_dc <= ay_dc + 33'(ay_x);
 assign ay_audio = ay_x[15:0];
 
-wire signed [10:0] sn_out = sn76489_0_o.sound;
+// SN76489A output is the real chip's 0..1020: DC removed like the AY mix, then x2 so its swing matches the mix level
+reg  signed [27:0] sn_dc = 28'sd0;
+wire signed [12:0] sn_x  = 13'(sn76489_0_o.sound) - sn_dc[27:15];
+always @(posedge clk) if (reset) sn_dc <= 28'sd0; else if (dc_div == 10'd0) sn_dc <= sn_dc + 28'(sn_x);
+wire signed [11:0] sn_out = 12'(sn_x);
 
 wire signed [17:0] mix = (bflags2[1] ? 18'sd0 : {{2{disc_audio[15]}}, disc_audio}) + {{2{ay_audio[15]}}, ay_audio} +
-                         {{2{konami_audio[15]}}, konami_audio} + {{3{sn_out[10]}}, sn_out, 4'd0} +
+                         {{2{konami_audio[15]}}, konami_audio} + {{1{sn_out[11]}}, sn_out, 5'd0} +
                          {{2{sb_audio[15]}}, sb_audio};
 assign audio = mix > 18'sd32767 ? 16'sd32767 : mix < -18'sd32767 ? -16'sd32767 : mix[15:0];
 

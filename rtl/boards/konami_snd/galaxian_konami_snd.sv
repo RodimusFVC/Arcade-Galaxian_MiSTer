@@ -223,7 +223,7 @@ genvar i;
 generate
     for (i = 0; i < 6; i = i + 1) begin : chan
         wire signed [15:0] dcr, lt, md, hv;
-        jt49_dcrm2 #(16) dcrm(.clk(clk), .cen(cen_dc), .rst(reset), .din(16'((ch_raw[i] * ay_gain) >> 2)), .dout(dcr));
+        konami_dc_block #(.DW(16)) dcrm(.clk(clk), .cen(cen_dc), .rst(reset), .din(16'((ch_raw[i] * ay_gain) >> 2)), .dout(dcr));
         assign tpf_in[16 * i +: 16] = dcr;
         assign lt = tpf_out[16 * (3 * i) +: 16];
         assign md = tpf_out[16 * (3 * i + 1) +: 16];
