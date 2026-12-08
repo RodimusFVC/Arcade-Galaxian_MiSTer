@@ -36,6 +36,18 @@
         <dip name="Unknown" bits="23" ids="Off,On" values="1,0"/>
     </switches>
 
+    <!-- Index 1: Config -->
+    <rom index="1">
+        <part>
+            03 90 00 00 00 80 FE FF FF FF 80 01 02 80 80 80
+            11 12 13 03 04 01 02 05 14 0B 0C 09 0A 0D 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 40 60 0A 00 00 00 00 00 00 00 00 00 00 10 00
+            00 00 00 00
+        </part>
+    </rom>
+
     <!-- Index 0: ROM -->
     <rom index="0" md5="none" zip="bagmanm3.zip|bagman.zip">
         <part crc="90e5ae76" name="1-2-tms2564.bin"/>
@@ -54,18 +66,6 @@
         <part crc="4fdd460f" name="c3-bottom-tms2532.bin" offset="0x0" length="0x800"/>
         <part crc="b63cfae4" name="c3-top-tms2532.bin" offset="0x800" length="0x800"/>
         <part crc="b63cfae4" name="c3-top-tms2532.bin" offset="0x0" length="0x1000"/>
-    </rom>
-
-    <!-- Index 1: Config -->
-    <rom index="1">
-        <part>
-            03 90 00 00 00 80 FE FF FF FF 80 01 02 80 80 80
-            11 12 13 03 04 01 02 05 14 0B 0C 09 0A 0D 00 00
-            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
-            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
-            00 40 60 0A 00 00 00 00 00 00 00 00 00 00 10 00
-            00 00 00 00
-        </part>
     </rom>
 
     <!-- Index 5: Sound program -->

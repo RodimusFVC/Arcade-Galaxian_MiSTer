@@ -35,6 +35,18 @@
         <dip name="Cabinet" bits="31" ids="Upright,Cocktail"/>
     </switches>
 
+    <!-- Index 1: Config -->
+    <rom index="1">
+        <part>
+            60 90 00 00 00 00 FF 20 FF FF 00 80 80 03 80 80
+            11 12 00 13 14 17 05 0D 03 04 0B 0C 01 02 09 0A
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 C4 00 00 03 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00
+        </part>
+    </rom>
+
     <!-- Index 0: ROM -->
     <rom index="0" md5="none" zip="fastfred.zip|flyboy.zip">
         <part crc="15032c13" name="ffr.01"/>
@@ -64,18 +76,6 @@
         <part crc="4b208c8b" name="ffr.18"/>
         <part crc="94c06686" name="ffr.12"/>
         <part crc="7da063d0" name="green.8h"/>
-    </rom>
-
-    <!-- Index 1: Config -->
-    <rom index="1">
-        <part>
-            60 90 00 00 00 00 FF 20 FF FF 00 80 80 03 80 80
-            11 12 00 13 14 17 05 0D 03 04 0B 0C 01 02 09 0A
-            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
-            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
-            00 C4 00 00 03 00 00 00 00 00 00 00 00 00 00 00
-            00 00 00 00
-        </part>
     </rom>
 
     <remark>Fast Freddie (Kaneko (Atari License))</remark>

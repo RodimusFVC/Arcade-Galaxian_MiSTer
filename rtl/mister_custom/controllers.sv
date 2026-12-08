@@ -25,7 +25,8 @@
 //    ctl_dial_mame     IPT_DIAL / IPT_TRACKBALL counter with sensitivity / key delta / wheel mode
 //    ctl_ad_stick      IPT_AD_STICK absolute axis (rest / min / max, D-pad ramp with autocentre)
 //    ctl_steer         steering counter slewed one count per tick (absolute wheel / paddle, relative spinner)
-//    ctl_pedal         accelerator / brake level: digital ramp per frame or one analog stick axis
+//    ctl_pedal         accelerator / brake level: digital ramp per frame, one analog stick axis or the analog triggers
+//    ctl_trigger       analog trigger (hps_io joystick_lt / rt_analog, 0..255) -> level with a dead zone + digital press
 //    ctl_gun_cursor    light-gun crosshair moved by mouse / stick / D-pad, clamped to the picture
 //
 //  Conventions: directions are {U, D, L, R}. hps_io joystick bits: 0 R, 1 L, 2 D, 3 U, 4-7 Btn 1-4, 8 Coin,
@@ -47,6 +48,10 @@
 //    ctl_paddle     axis_v = 1: the paddle moves vertically on screen (stick Y, D-pad up / down, mouse Y drive it);
 //                   rot = the game's orientation: adds the geometric reverse when the paddle value follows the
 //                   native raster axis (ROT90: horizontal paddles, ROT270: vertical, ROT180: both).
+//    ctl_pedal      trig_en + accel_trig / brake_trig (tri0): the analog triggers as pedals (accelerator = one trigger,
+//                   brake = the other), 0..255 scaled to 0..FULL past DZ; with the stick as well the larger level wins
+//    ctl_pedal      wheel_en + wheel_accel / wheel_brake (tri0): a USB wheel's pedals as Main_MiSTer sends them (gas on
+//                   the left stick Y, brake on the right stick Y, pressed = negative, rest = 0); the larger level wins
 //
 //  PAUSE. Every module with a counter, ramp, timer or latch takes `pause` (connect the core's pause_cpu; tie 0 or leave
 //  it unconnected to ignore pause). The v2 rule, with pause connected (and PAUSE_MODE = 1 where the module has it):
@@ -70,8 +75,8 @@
 //      ctl_pedal          ramps freeze; a released button clears its ramp at once           release clears it at the
 //                                                                                           first tick after resume
 //      ctl_gun_cursor     cursor holds; mouse / stick / D-pad motion discarded              = v2
-//  ctl_mouse, ctl_quad_decoder, ctl_stick_dirs, ctl_ids, ctl_ids34, ctl_rstick34, ctl_port_map have no state that times
-//  or accumulates.
+//  ctl_mouse, ctl_quad_decoder, ctl_stick_dirs, ctl_trigger, ctl_ids, ctl_ids34, ctl_rstick34, ctl_port_map have no state
+//  that times or accumulates (ctl_trigger's press follows the trigger while paused, like a held button).
 //
 //  Redistribution and use in source and synthesized forms, with or without modification, are permitted
 //  provided that the above copyright notice is retained. THIS SOFTWARE IS PROVIDED "AS IS" WITHOUT WARRANTY.
@@ -1137,7 +1142,10 @@ endmodule
 //----------------------------------------------------------------------------
 // ctl_pedal: accelerator and brake levels 0..FULL (Pole Position). A held button ramps its pedal +RAMP per
 // tick (frame) to FULL (keyboard pedal), released = 0. With analog_en one stick axis drives both:
-// up = accelerator, down = brake, |axis| * FULL / 128 with a +-DZ dead zone. A held button wins.
+// up = accelerator, down = brake, |axis| * FULL / 128 with a +-DZ dead zone. trig_en: the analog triggers (0..255).
+// wheel_en: a wheel recognised by Main_MiSTer (QUIRK_WHEEL) sends its pedals on two stick axes, gas = left stick Y,
+// brake = right stick Y, each 0 at rest .. -127 pressed (input.cpp wh_accel / wh_brake); level = |axis| scaled so
+// 127 -> FULL, 0 inside DZ. Stick, trigger and wheel levels merge as the larger. A held button wins.
 // Pause: the ramps freeze (a held pedal keeps its level and continues ramping after resume); the analog level follows
 //   the stick. A button released while paused: PAUSE_MODE 1 clears its ramp at once (a press again before resume
 //   starts from 0); PAUSE_MODE 0 (v1) clears it at the first tick after resume (a re-press resumes the old level).
@@ -1152,6 +1160,12 @@ module ctl_pedal #(parameter [7:0] FULL = 8'h90, parameter [7:0] RAMP = 8'd16, p
     input        brake_btn,
     input        analog_en,
     input  [7:0] axis,                // signed, up negative
+    input  tri0       trig_en,        // the analog triggers as pedals (unconnected = off)
+    input  tri0 [7:0] accel_trig,     // 0 = released .. 255 = fully pulled (hps_io joystick_rt / lt_analog)
+    input  tri0 [7:0] brake_trig,
+    input  tri0       wheel_en,       // USB wheel pedals (unconnected = off)
+    input  tri0 [7:0] wheel_accel,    // signed, 0 = released .. -127 = pressed (hps_io joystick_l_analog Y)
+    input  tri0 [7:0] wheel_brake,    // signed, 0 = released .. -127 = pressed (hps_io joystick_r_analog Y)
     output [7:0] accel,
     output [7:0] brake
 );
@@ -1161,8 +1175,30 @@ wire  [7:0] mag   = axis[7] ? (8'd0 - axis) : axis;   // |axis|, -128 -> 0x80
 wire [15:0] scl   = {8'd0, mag} * {8'd0, FULL};      // bits 14-7 used
 /* verilator lint_on UNUSED */
 wire  [7:0] lvl   = (mag < DZ) ? 8'h00 : scl[14:7];
-wire  [7:0] a_acc = (analog_en &&  axis[7]) ? lvl : 8'h00;
-wire  [7:0] a_brk = (analog_en && !axis[7]) ? lvl : 8'h00;
+wire  [7:0] s_acc = (analog_en &&  axis[7]) ? lvl : 8'h00;
+wire  [7:0] s_brk = (analog_en && !axis[7]) ? lvl : 8'h00;
+// trigger t (0..255) -> 0..FULL: (t * FULL + FULL) / 256 (255 -> FULL, 0 -> 0), 0 inside the dead zone
+/* verilator lint_off UNUSED */
+wire [15:0] ta_s  = {8'd0, accel_trig} * {8'd0, FULL} + {8'd0, FULL};
+wire [15:0] tb_s  = {8'd0, brake_trig} * {8'd0, FULL} + {8'd0, FULL};
+/* verilator lint_on UNUSED */
+wire  [7:0] t_acc = (trig_en && accel_trig >= DZ) ? ta_s[15:8] : 8'h00;
+wire  [7:0] t_brk = (trig_en && brake_trig >= DZ) ? tb_s[15:8] : 8'h00;
+// wheel pedal p (pressed = negative): m = -p (0..128) -> (m * FULL + FULL) / 128, capped at FULL (127 -> FULL)
+wire  [7:0] wa_m  = wheel_accel[7] ? (8'd0 - wheel_accel) : 8'h00;
+wire  [7:0] wb_m  = wheel_brake[7] ? (8'd0 - wheel_brake) : 8'h00;
+/* verilator lint_off UNUSED */
+wire [15:0] wa_s  = {8'd0, wa_m} * {8'd0, FULL} + {8'd0, FULL};
+wire [15:0] wb_s  = {8'd0, wb_m} * {8'd0, FULL} + {8'd0, FULL};
+/* verilator lint_on UNUSED */
+wire  [7:0] wa_l  = (wa_s[15:7] > {1'b0, FULL}) ? FULL : wa_s[14:7];
+wire  [7:0] wb_l  = (wb_s[15:7] > {1'b0, FULL}) ? FULL : wb_s[14:7];
+wire  [7:0] w_acc = (wheel_en && wa_m != 8'd0 && wa_m >= DZ) ? wa_l : 8'h00;   // released = 0 even with DZ 0
+wire  [7:0] w_brk = (wheel_en && wb_m != 8'd0 && wb_m >= DZ) ? wb_l : 8'h00;
+wire  [7:0] st_acc = t_acc > s_acc ? t_acc : s_acc;
+wire  [7:0] st_brk = t_brk > s_brk ? t_brk : s_brk;
+wire  [7:0] a_acc = w_acc > st_acc ? w_acc : st_acc;
+wire  [7:0] a_brk = w_brk > st_brk ? w_brk : st_brk;
 
 reg [7:0] d_acc = 8'h00, d_brk = 8'h00;
 always @(posedge clk) begin
@@ -1178,6 +1214,31 @@ end
 
 assign accel = accel_btn ? d_acc : a_acc;
 assign brake = brake_btn ? d_brk : a_brk;
+
+endmodule
+
+
+//----------------------------------------------------------------------------
+// ctl_trigger: one analog trigger (hps_io joystick_lt_analog_N / joystick_rt_analog_N, 0 = released .. 255 = fully
+// pulled; Main sends them with UIO_ATRIG 0x46) for a game input that wants the travel or a press. level = the travel,
+// 0 below DZ (a resting trigger reads exactly 0). pressed = a digital press with hysteresis: on at >= ON, off below OFF
+// (no chatter at one threshold). For triggers as plain buttons nothing is needed: MiSTer's mapping binds L2 / R2 to any
+// button. Pause: none (a level; the press follows the trigger like a held button). First user: NamcoSystem1 Berabowman.
+//----------------------------------------------------------------------------
+module ctl_trigger #(parameter [7:0] DZ = 8'd16, parameter [7:0] ON = 8'd64, parameter [7:0] OFF = 8'd32)
+(
+    input            clk,
+    input      [7:0] trig,
+    output     [7:0] level,
+    output reg       pressed = 1'b0
+);
+
+assign level = trig < DZ ? 8'd0 : trig;
+
+always @(posedge clk) begin
+    if (trig >= ON)      pressed <= 1'b1;
+    else if (trig < OFF) pressed <= 1'b0;
+end
 
 endmodule
 

@@ -140,6 +140,7 @@ assign ay_0_i.bc1    = a0_addr;
 assign ay_0_i.din    = dout;
 assign ay_0_i.ioa_in = 8'hFF;
 assign ay_0_i.iob_in = 8'hFF;
+assign ay_0_i.ym = 1'b0;
 
 assign ay_1_i.rst    = reset | mode;
 assign ay_1_i.sel    = 1'b1;
@@ -150,6 +151,7 @@ assign ay_1_i.bc1    = a1_addr;
 assign ay_1_i.din    = dout;
 assign ay_1_i.ioa_in = 8'hFF;
 assign ay_1_i.iob_in = 8'hFF;
+assign ay_1_i.ym = 1'b0;
 
 always @(*) begin
     din = 8'h00;

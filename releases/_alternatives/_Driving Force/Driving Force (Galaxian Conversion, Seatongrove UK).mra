@@ -47,6 +47,18 @@
         <dip name="Unknown" bits="31" ids="Off,On"/>
     </switches>
 
+    <!-- Index 1: Config -->
+    <rom index="1">
+        <part>
+            00 90 00 00 00 00 00 00 FF FF 80 01 02 03 80 80
+            11 12 03 04 00 00 00 00 05 06 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 04 00 0B 01 00 00 00 00 00 00 00 40 00 00 40
+            00 00 64 00
+        </part>
+    </rom>
+
     <!-- Index 0: ROM -->
     <rom index="0" md5="none" zip="drivfrcsgb.zip|drivfrcp.zip">
         <part crc="f8272d64" name="df2.7h" offset="0x0" length="0x800"/>
@@ -66,18 +78,6 @@
         <part repeat="0x6000">00</part>
         <part crc="ea5e9959" name="dfgl2.bin"/>
         <part crc="b7ed195c" name="dfgl1.bin"/>
-    </rom>
-
-    <!-- Index 1: Config -->
-    <rom index="1">
-        <part>
-            00 90 00 00 00 00 00 00 FF FF 80 01 02 03 80 80
-            11 12 03 04 00 00 00 00 05 06 00 00 00 00 00 00
-            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
-            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
-            00 04 00 0B 01 00 00 00 00 00 00 00 40 00 00 40
-            00 00 64 00
-        </part>
     </rom>
 
     <!-- Index 5: Sound program -->

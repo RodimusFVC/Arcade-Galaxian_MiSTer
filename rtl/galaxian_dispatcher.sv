@@ -65,20 +65,22 @@ module galaxian_dispatcher
 
 wire prog_cs, gfx2_cs, pal_cs, snd_cs, bgp_cs, aux_cs, tmsp_cs, rcg_cs, progh_cs, gfxw_cs;
 
-selector rom_selector
-(
-    .ioctl_addr(ioctl_addr),
-    .prog_cs(prog_cs),
-    .snd_cs(snd_cs),
-    .bgp_cs(bgp_cs),
-    .gfx2_cs(gfx2_cs),
-    .pal_cs(pal_cs),
-    .aux_cs(aux_cs),
-    .tmsp_cs(tmsp_cs),
-    .rcg_cs(rcg_cs),
-    .progh_cs(progh_cs),
-    .gfxw_cs(gfxw_cs)
-);
+// ioctl index 0 map: one window per store, each set's data packed from the store's start
+//   00000-0FFFF prog_rom 0-64K        14000-140FF colour PROM       14100-1415F background / column PROM
+//   16000-16FFF gfx block 2           18000-1BFFF rom0 (sound CPU)  1C000-1FFFF aux (samples / speech ROMs, 16K)
+//   2C000-2DFFF gfx block 3           30000-3FFFF prog_rom 64-128K  40000-47FFF gfx block 0   48000-4FFFF gfx block 1
+// aux: Moon Shuttle samples / Digitalker / TMS5110 data from 0, 8039 program from 0 and data from 1000 (Space Battle);
+// the A.D. 2083 sequencer PROM (aux 2000-201F) is also latched by tmsprom.
+assign prog_cs  = (ioctl_addr < 25'h10000);
+assign pal_cs   = (ioctl_addr >= 25'h14000 && ioctl_addr < 25'h14100);   // 256 entries (Video Eight)
+assign bgp_cs   = (ioctl_addr >= 25'h14100 && ioctl_addr < 25'h14160);
+assign gfx2_cs  = (ioctl_addr >= 25'h16000 && ioctl_addr < 25'h17000);
+assign snd_cs   = (ioctl_addr >= 25'h18000 && ioctl_addr < 25'h1C000);
+assign aux_cs   = (ioctl_addr >= 25'h1C000 && ioctl_addr < 25'h20000);
+assign rcg_cs   = (ioctl_addr >= 25'h2C000 && ioctl_addr < 25'h2E000);
+assign progh_cs = (ioctl_addr >= 25'h30000 && ioctl_addr < 25'h40000);   // program ROM 10000-1FFFF
+assign gfxw_cs  = (ioctl_addr >= 25'h40000 && ioctl_addr < 25'h50000);   // gfx blocks 0 / 1 (32K each)
+assign tmsp_cs  = aux_cs && ioctl_addr[13:5] == 9'h100;
 
 wire snd_board = bflags3[0];
 wire vt        = bflags3[6];          // Nuova Videotron sound board

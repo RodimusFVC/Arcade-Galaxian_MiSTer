@@ -34,6 +34,18 @@
         <dip name="Lives" bits="19" ids="3,5"/>
     </switches>
 
+    <!-- Index 1: Config -->
+    <rom index="1">
+        <part>
+            0F 90 00 00 FF FF F3 FF FF FF 80 01 02 80 80 80
+            09 00 00 05 04 03 12 11 00 00 00 0D 0C 0B 14 13
+            0A 00 00 00 01 00 02 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            01 00 00 04 02 00 00 00 20 03 80 00 14 01 00 00
+            00 00 00 00
+        </part>
+    </rom>
+
     <!-- Index 0: ROM -->
     <rom index="0" md5="none" zip="newsin7a.zip|newsin7.zip">
         <part crc="67bd4b05" name="epr2732-1.u26"/>
@@ -54,18 +66,6 @@
         <part crc="6bc5d64f" name="epr2732-7.db"/>
         <part repeat="0x7000">00</part>
         <part crc="6b87adff" name="epr2732-8.db"/>
-    </rom>
-
-    <!-- Index 1: Config -->
-    <rom index="1">
-        <part>
-            0F 90 00 00 FF FF F3 FF FF FF 80 01 02 80 80 80
-            09 00 00 05 04 03 12 11 00 00 00 0D 0C 0B 14 13
-            0A 00 00 00 01 00 02 00 00 00 00 00 00 00 00 00
-            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
-            01 00 00 04 02 00 00 00 20 03 80 00 14 01 00 00
-            00 00 00 00
-        </part>
     </rom>
 
     <remark>New Sinbad 7 (Set 2) (ATW USA)</remark>

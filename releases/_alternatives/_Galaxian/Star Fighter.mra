@@ -36,6 +36,18 @@
         <dip name="Difficulty" bits="19" ids="Easy,Hard"/>
     </switches>
 
+    <!-- Index 1: Config -->
+    <rom index="1">
+        <part>
+            00 90 00 00 00 00 00 FF FF FF 00 01 02 80 80 80
+            11 12 03 04 05 00 00 16 13 14 0B 0C 0D 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00
+        </part>
+    </rom>
+
     <!-- Index 0: ROM -->
     <rom index="0" md5="none" zip="starfght.zip|galaxian.zip">
         <part crc="c6ab558b" name="ja.1"/>
@@ -54,18 +66,6 @@
         <part crc="977e37cf" name="k1.7a"/>
         <part repeat="0x7800">00</part>
         <part crc="15e387ce" name="k2.9a"/>
-    </rom>
-
-    <!-- Index 1: Config -->
-    <rom index="1">
-        <part>
-            00 90 00 00 00 00 00 FF FF FF 00 01 02 80 80 80
-            11 12 03 04 05 00 00 16 13 14 0B 0C 0D 00 00 00
-            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
-            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
-            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
-            00 00 00 00
-        </part>
     </rom>
 
     <!-- Index 5: Sound program -->

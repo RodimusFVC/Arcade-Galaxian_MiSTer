@@ -35,17 +35,6 @@
         <dip name="Lives" bits="18" ids="2,3"/>
     </switches>
 
-    <!-- Index 0: ROM -->
-    <rom index="0" md5="none" zip="fourplay.zip">
-        <part crc="b42b2c2c" name="fourplay.bin"/>
-        <part repeat="0x4000">00</part>
-        <part crc="c3ac9467" name="6l.bpr"/>
-        <part repeat="0x2BFE0">00</part>
-        <part crc="359c0c1f" name="graph1.bin"/>
-        <part repeat="0x7000">00</part>
-        <part crc="b22a51c9" name="graph2.bin"/>
-    </rom>
-
     <!-- Index 1: Config -->
     <rom index="1">
         <part>
@@ -56,6 +45,17 @@
             00 02 00 13 00 00 00 00 00 00 00 00 00 00 00 00
             00 00 00 00
         </part>
+    </rom>
+
+    <!-- Index 0: ROM -->
+    <rom index="0" md5="none" zip="fourplay.zip">
+        <part crc="b42b2c2c" name="fourplay.bin"/>
+        <part repeat="0x4000">00</part>
+        <part crc="c3ac9467" name="6l.bpr"/>
+        <part repeat="0x2BFE0">00</part>
+        <part crc="359c0c1f" name="graph1.bin"/>
+        <part repeat="0x7000">00</part>
+        <part crc="b22a51c9" name="graph2.bin"/>
     </rom>
 
     <!-- Index 5: Sound program -->

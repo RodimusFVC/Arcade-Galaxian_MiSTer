@@ -35,6 +35,18 @@
         <dip name="Union Jack Flag" bits="27" ids="Off,On" values="1,0"/>
     </switches>
 
+    <!-- Index 1: Config -->
+    <rom index="1">
+        <part>
+            1D 91 00 00 10 C0 FF 00 FF FF 80 01 80 03 80 80
+            12 11 14 13 00 00 16 07 06 05 04 03 02 01 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            01 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00
+        </part>
+    </rom>
+
     <!-- Index 0: ROM -->
     <rom index="0" md5="none" zip="dambustruk.zip|dambustr.zip">
         <part repeat="0x4000">00</part>
@@ -54,18 +66,6 @@
         <part repeat="0x6000">00</part>
         <part crc="d9d2df33" name="db4.pr3"/>
         <part crc="0a0a6af5" name="db2.pr2"/>
-    </rom>
-
-    <!-- Index 1: Config -->
-    <rom index="1">
-        <part>
-            1D 91 00 00 10 C0 FF 00 FF FF 80 01 80 03 80 80
-            12 11 14 13 00 00 16 07 06 05 04 03 02 01 00 00
-            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
-            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
-            01 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
-            00 00 00 00
-        </part>
     </rom>
 
     <!-- Index 5: Sound program -->

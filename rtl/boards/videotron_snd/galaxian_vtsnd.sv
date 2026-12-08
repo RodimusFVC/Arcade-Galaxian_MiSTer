@@ -100,6 +100,7 @@ assign ay_0_i.bc1    = ay_addr_w;
 assign ay_0_i.din    = dout;
 assign ay_0_i.ioa_in = 8'hFF;
 assign ay_0_i.iob_in = 8'hFF;
+assign ay_0_i.ym = 1'b0;
 
 always @(*) begin
     din = 8'hFF;

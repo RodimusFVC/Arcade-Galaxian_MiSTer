@@ -42,6 +42,18 @@
         <dip name="Coinage (S PT2)" bits="38,39" ids="2C/1C,1C/1C,1C/2C,Free Play" values="1,0,2,3"/>
     </switches>
 
+    <!-- Index 1: Config -->
+    <rom index="1">
+        <part>
+            00 90 00 00 00 00 00 00 00 FF 00 80 02 03 04 80
+            11 09 03 04 05 00 02 01 13 14 0B 0C 0D 0A 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            08 00 00 03 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 40
+        </part>
+    </rom>
+
     <!-- Index 0: ROM -->
     <rom index="0" md5="none" zip="4in1.zip">
         <part crc="83248a8b" name="rom1c"/>
@@ -80,18 +92,6 @@
         <part crc="ac755a25" name="rom3c" offset="0x0" length="0x800"/>
         <part crc="91a00204" name="rom3d" offset="0x0" length="0x800"/>
         <part crc="a1fe77f9" name="rom3e" offset="0x0" length="0x800"/>
-    </rom>
-
-    <!-- Index 1: Config -->
-    <rom index="1">
-        <part>
-            00 90 00 00 00 00 00 00 00 FF 00 80 02 03 04 80
-            11 09 03 04 05 00 02 01 13 14 0B 0C 0D 0A 00 00
-            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
-            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
-            08 00 00 03 00 00 00 00 00 00 00 00 00 00 00 00
-            00 00 00 40
-        </part>
     </rom>
 
     <!-- Index 5: Sound program -->

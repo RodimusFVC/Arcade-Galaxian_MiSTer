@@ -34,6 +34,18 @@
         <dip name="Coinage" bits="25,26" ids="2C/1C,1C/1C,1C/2C,1C/3C"/>
     </switches>
 
+    <!-- Index 1: Config -->
+    <rom index="1">
+        <part>
+            02 90 00 00 00 40 04 02 FF FF 80 01 02 03 80 80
+            16 11 03 04 01 0D 0A 02 13 14 0B 0C 09 0E 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 40 00 05 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00
+        </part>
+    </rom>
+
     <!-- Index 0: ROM -->
     <rom index="0" md5="none" zip="scorpionmc.zip|scorpion.zip">
         <part crc="58818d88" name="p1.bin"/>
@@ -53,18 +65,6 @@
         <part crc="1e5da9d6" name="h.bin"/>
         <part repeat="0x7000">00</part>
         <part crc="a57adb0a" name="k.bin"/>
-    </rom>
-
-    <!-- Index 1: Config -->
-    <rom index="1">
-        <part>
-            02 90 00 00 00 40 04 02 FF FF 80 01 02 03 80 80
-            16 11 03 04 01 0D 0A 02 13 14 0B 0C 09 0E 00 00
-            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
-            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
-            00 40 00 05 00 00 00 00 00 00 00 00 00 00 00 00
-            00 00 00 00
-        </part>
     </rom>
 
     <!-- Index 5: Sound program -->

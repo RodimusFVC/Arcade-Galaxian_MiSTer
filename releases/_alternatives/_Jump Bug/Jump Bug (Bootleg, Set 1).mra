@@ -34,6 +34,18 @@
         <dip name="Coinage" bits="18,19" ids="A 2C/1C  B 2C/1C,A 2C/1C  B 1C/3C,A 1C/1C  B 1C/1C,A 1C/1C  B 1C/6C" values="1,2,0,3"/>
     </switches>
 
+    <!-- Index 1: Config -->
+    <rom index="1">
+        <part>
+            04 90 00 00 00 00 01 FF FF FF 00 01 02 80 80 80
+            11 09 03 04 05 00 02 01 13 14 0B 0C 0D 12 00 0A
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            01 00 00 07 23 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00
+        </part>
+    </rom>
+
     <!-- Index 0: ROM -->
     <rom index="0" md5="none" zip="jumpbugb.zip|jumpbug.zip">
         <part crc="415aa1b7" name="jb1"/>
@@ -54,18 +66,6 @@
         <part crc="7749b111" name="jbi"/>
         <part crc="06e8d7df" name="jbj"/>
         <part crc="b8dbddf3" name="jbk"/>
-    </rom>
-
-    <!-- Index 1: Config -->
-    <rom index="1">
-        <part>
-            04 90 00 00 00 00 01 FF FF FF 00 01 02 80 80 80
-            11 09 03 04 05 00 02 01 13 14 0B 0C 0D 12 00 0A
-            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
-            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
-            01 00 00 07 23 00 00 00 00 00 00 00 00 00 00 00
-            00 00 00 00
-        </part>
     </rom>
 
     <!-- Index 3: Hiscore -->

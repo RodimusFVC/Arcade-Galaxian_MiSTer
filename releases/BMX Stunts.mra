@@ -33,6 +33,18 @@
         <dip name="Coinage" bits="19" ids="A 2/1  B 1/3,A 1/1  B 1/6" values="1,0"/>
     </switches>
 
+    <!-- Index 1: Config -->
+    <rom index="1">
+        <part>
+            00 90 00 00 00 00 00 FF FF FF 80 01 02 80 80 80
+            11 12 03 04 01 0E 0A 02 05 06 0B 0C 09 0D 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 04 00 0C 02 00 00 00 00 00 00 00 00 00 00 00
+            00 80 00 00
+        </part>
+    </rom>
+
     <!-- Index 0: ROM -->
     <rom index="0" md5="none" zip="bmxstunts.zip">
         <part crc="cf3061f1" name="b-mx.1"/>
@@ -49,18 +61,6 @@
         <part crc="b6d28b39" name="bmxh.1h"/>
         <part repeat="0x7000">00</part>
         <part crc="d221f0aa" name="bmxl.1l"/>
-    </rom>
-
-    <!-- Index 1: Config -->
-    <rom index="1">
-        <part>
-            00 90 00 00 00 00 00 FF FF FF 80 01 02 80 80 80
-            11 12 03 04 01 0E 0A 02 05 06 0B 0C 09 0D 00 00
-            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
-            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
-            00 04 00 0C 02 00 00 00 00 00 00 00 00 00 00 00
-            00 80 00 00
-        </part>
     </rom>
 
     <remark>BMX Stunts (Jetsoft)</remark>

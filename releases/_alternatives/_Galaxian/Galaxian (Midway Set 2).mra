@@ -35,6 +35,18 @@
         <dip name="Bonus Life" bits="16,17" ids="None,3000,4000,5000"/>
     </switches>
 
+    <!-- Index 1: Config -->
+    <rom index="1">
+        <part>
+            00 90 00 00 00 00 04 FF FF FF 00 01 02 80 80 80
+            11 12 03 04 05 00 00 16 13 14 0B 0C 0D 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00
+        </part>
+    </rom>
+
     <!-- Index 0: ROM -->
     <rom index="0" md5="none" zip="galaxianmo.zip|galaxian.zip">
         <part crc="fac42d34" name="galaxian.u"/>
@@ -48,18 +60,6 @@
         <part crc="84decf98" name="galaxian.j1"/>
         <part repeat="0x7800">00</part>
         <part crc="c31ada9e" name="galaxian.l1"/>
-    </rom>
-
-    <!-- Index 1: Config -->
-    <rom index="1">
-        <part>
-            00 90 00 00 00 00 04 FF FF FF 00 01 02 80 80 80
-            11 12 03 04 05 00 00 16 13 14 0B 0C 0D 00 00 00
-            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
-            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
-            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
-            00 00 00 00
-        </part>
     </rom>
 
     <!-- Index 5: Sound program -->

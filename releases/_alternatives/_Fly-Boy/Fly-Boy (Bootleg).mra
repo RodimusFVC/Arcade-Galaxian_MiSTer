@@ -35,6 +35,18 @@
         <dip name="Cabinet" bits="31" ids="Upright,Cocktail"/>
     </switches>
 
+    <!-- Index 1: Config -->
+    <rom index="1">
+        <part>
+            60 90 00 00 00 00 FF 00 FF FF 80 80 80 03 80 80
+            11 12 00 13 14 00 05 0D 03 04 0B 0C 01 02 09 0A
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 04 00 00 03 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00
+        </part>
+    </rom>
+
     <!-- Index 0: ROM -->
     <rom index="0" md5="none" zip="flyboyb.zip|flyboy.zip">
         <part crc="e9e1f527" name="rom1.cpu"/>
@@ -64,18 +76,6 @@
         <part crc="2f196c80" name="rom18.rom"/>
         <part crc="84d03124" name="rom12.rom"/>
         <part crc="7da063d0" name="green.8h"/>
-    </rom>
-
-    <!-- Index 1: Config -->
-    <rom index="1">
-        <part>
-            60 90 00 00 00 00 FF 00 FF FF 80 80 80 03 80 80
-            11 12 00 13 14 00 05 0D 03 04 0B 0C 01 02 09 0A
-            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
-            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
-            00 04 00 00 03 00 00 00 00 00 00 00 00 00 00 00
-            00 00 00 00
-        </part>
     </rom>
 
     <remark>Fly-Boy (Bootleg)</remark>

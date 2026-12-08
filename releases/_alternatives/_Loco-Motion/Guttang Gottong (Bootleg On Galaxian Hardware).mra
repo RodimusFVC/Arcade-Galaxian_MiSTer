@@ -41,6 +41,18 @@
         <dip name="IN2:8" bits="23" ids="Off,On" values="1,0"/>
     </switches>
 
+    <!-- Index 1: Config -->
+    <rom index="1">
+        <part>
+            00 90 00 00 20 A0 F1 FF FF FF 00 01 02 80 80 80
+            11 12 03 04 01 00 0A 02 13 14 0B 0C 09 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 06 00 04 00 00 00 00 00 00 00 00 00 00 00 00
+            00 01 00 00
+        </part>
+    </rom>
+
     <!-- Index 0: ROM -->
     <rom index="0" md5="none" zip="guttangt.zip|locomotn.zip">
         <part crc="7f338d91" name="gg1-2716.rom"/>
@@ -58,18 +70,6 @@
         <part crc="be6bf522" name="gg9-2732.rom"/>
         <part repeat="0x7000">00</part>
         <part crc="b04c34c5" name="gg10-2732.rom"/>
-    </rom>
-
-    <!-- Index 1: Config -->
-    <rom index="1">
-        <part>
-            00 90 00 00 20 A0 F1 FF FF FF 00 01 02 80 80 80
-            11 12 03 04 01 00 0A 02 13 14 0B 0C 09 00 00 00
-            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
-            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
-            00 06 00 04 00 00 00 00 00 00 00 00 00 00 00 00
-            00 01 00 00
-        </part>
     </rom>
 
     <!-- Index 5: Sound program -->

@@ -32,6 +32,18 @@
         <dip name="Cabinet" bits="19" ids="Upright,Cocktail" values="1,0"/>
     </switches>
 
+    <!-- Index 1: Config -->
+    <rom index="1">
+        <part>
+            03 91 00 00 00 00 08 FF 3E FF 80 80 02 80 80 80
+            11 12 03 04 01 00 0A 02 05 14 0B 0C 09 0D 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            01 44 60 06 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00
+        </part>
+    </rom>
+
     <!-- Index 0: ROM -->
     <rom index="0" md5="none" zip="ckongmc.zip|ckong.zip">
         <part crc="a87fc828" name="kc1.bin" offset="0x0" length="0x800"/>
@@ -51,18 +63,6 @@
         <part crc="7866d2cb" name="kc8carat.bin"/>
         <part repeat="0x7000">00</part>
         <part crc="7311a101" name="kc9carat.bin"/>
-    </rom>
-
-    <!-- Index 1: Config -->
-    <rom index="1">
-        <part>
-            03 91 00 00 00 00 08 FF 3E FF 80 80 02 80 80 80
-            11 12 03 04 01 00 0A 02 05 14 0B 0C 09 0D 00 00
-            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
-            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
-            01 44 60 06 00 00 00 00 00 00 00 00 00 00 00 00
-            00 00 00 00
-        </part>
     </rom>
 
     <!-- Index 5: Sound program -->

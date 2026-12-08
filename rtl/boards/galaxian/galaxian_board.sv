@@ -1820,6 +1820,7 @@ assign ay_0_i.bc1    = m_bc1;
 assign ay_0_i.din    = bflags4[4] ? zz_latch : cpu_dout;
 assign ay_0_i.ioa_in = in3;
 assign ay_0_i.iob_in = 8'hFF;
+assign ay_0_i.ym = 1'b0;
 assign ay_dout = ay_0_o.dout;
 
 assign ay_1_i.rst    = reset;
@@ -1831,6 +1832,7 @@ assign ay_1_i.bc1    = ay2_bc1;
 assign ay_1_i.din    = cpu_dout;
 assign ay_1_i.ioa_in = 8'hFF;
 assign ay_1_i.iob_in = 8'hFF;
+assign ay_1_i.ym = 1'b0;
 assign ay2_dout = ay_1_o.dout;
 
 assign hcnt_o       = hcnt;

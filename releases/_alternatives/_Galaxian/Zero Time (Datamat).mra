@@ -36,17 +36,6 @@
         <dip name="Difficulty" bits="19" ids="Easy,Hard"/>
     </switches>
 
-    <!-- Index 0: ROM -->
-    <rom index="0" md5="none" zip="zerotimed.zip|galaxian.zip">
-        <part crc="be60834b" name="zerotime_datamat.bin"/>
-        <part repeat="0x10000">00</part>
-        <part crc="c3ac9467" name="6l.bpr"/>
-        <part repeat="0x2BFE0">00</part>
-        <part crc="1b13ca05" name="ztc-2.016"/>
-        <part repeat="0x7800">00</part>
-        <part crc="5cd7df03" name="ztc-1.016"/>
-    </rom>
-
     <!-- Index 1: Config -->
     <rom index="1">
         <part>
@@ -57,6 +46,17 @@
             00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
             00 00 00 00
         </part>
+    </rom>
+
+    <!-- Index 0: ROM -->
+    <rom index="0" md5="none" zip="zerotimed.zip|galaxian.zip">
+        <part crc="be60834b" name="zerotime_datamat.bin"/>
+        <part repeat="0x10000">00</part>
+        <part crc="c3ac9467" name="6l.bpr"/>
+        <part repeat="0x2BFE0">00</part>
+        <part crc="1b13ca05" name="ztc-2.016"/>
+        <part repeat="0x7800">00</part>
+        <part crc="5cd7df03" name="ztc-1.016"/>
     </rom>
 
     <!-- Index 5: Sound program -->

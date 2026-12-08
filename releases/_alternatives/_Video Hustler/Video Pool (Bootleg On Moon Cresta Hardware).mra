@@ -33,6 +33,18 @@
         <dip name="Lives" bits="32,33" ids="1,2,3,Infinite (Cheat)" values="3,2,1,0"/>
     </switches>
 
+    <!-- Index 1: Config -->
+    <rom index="1">
+        <part>
+            01 90 00 00 00 00 0E FF FD FF 80 80 02 80 04 80
+            11 12 03 04 05 00 00 16 13 14 0B 0C 0D 00 19 00
+            18 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 43 00 01 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00
+        </part>
+    </rom>
+
     <!-- Index 0: ROM -->
     <rom index="0" md5="none" zip="vpool.zip|hustler.zip">
         <part crc="333f4732" name="vidpool1.bin" offset="0x0" length="0x800"/>
@@ -49,18 +61,6 @@
         <part crc="0bdfad0e" name="hustler.5f"/>
         <part repeat="0x7800">00</part>
         <part crc="8e062177" name="hustler.5h"/>
-    </rom>
-
-    <!-- Index 1: Config -->
-    <rom index="1">
-        <part>
-            01 90 00 00 00 00 0E FF FD FF 80 80 02 80 04 80
-            11 12 03 04 05 00 00 16 13 14 0B 0C 0D 00 19 00
-            18 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
-            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
-            00 43 00 01 00 00 00 00 00 00 00 00 00 00 00 00
-            00 00 00 00
-        </part>
     </rom>
 
     <!-- Index 5: Sound program -->

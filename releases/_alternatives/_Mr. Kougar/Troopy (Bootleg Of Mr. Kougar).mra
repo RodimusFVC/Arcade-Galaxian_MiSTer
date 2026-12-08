@@ -35,6 +35,18 @@
         <dip name="Difficulty" bits="19" ids="Hard,Easy"/>
     </switches>
 
+    <!-- Index 1: Config -->
+    <rom index="1">
+        <part>
+            0F 90 00 00 FF FC F1 FF FF FF 80 01 02 80 80 80
+            00 00 16 05 04 03 12 11 00 00 00 0D 0C 0B 14 13
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            01 00 00 00 02 00 00 00 20 03 00 00 04 0F 00 00
+            00 00 00 00
+        </part>
+    </rom>
+
     <!-- Index 0: ROM -->
     <rom index="0" md5="none" zip="troopy.zip|mrkougar.zip">
         <part crc="a1798961" name="ic2cb.bin"/>
@@ -50,18 +62,6 @@
         <part crc="0f4a2394" name="ic5h_neu.bin"/>
         <part repeat="0x7800">00</part>
         <part crc="cbbfefc2" name="ic5f_neu.bin"/>
-    </rom>
-
-    <!-- Index 1: Config -->
-    <rom index="1">
-        <part>
-            0F 90 00 00 FF FC F1 FF FF FF 80 01 02 80 80 80
-            00 00 16 05 04 03 12 11 00 00 00 0D 0C 0B 14 13
-            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
-            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
-            01 00 00 00 02 00 00 00 20 03 00 00 04 0F 00 00
-            00 00 00 00
-        </part>
     </rom>
 
     <remark>Troopy (Bootleg Of Mr. Kougar)</remark>

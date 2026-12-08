@@ -33,6 +33,18 @@
         <dip name="Cabinet" bits="19" ids="Upright,Cocktail"/>
     </switches>
 
+    <!-- Index 1: Config -->
+    <rom index="1">
+        <part>
+            00 10 00 00 00 40 00 FF FF FF 80 01 02 80 80 80
+            11 12 03 04 05 0A 02 01 13 14 0B 0C 0D 00 00 09
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00
+        </part>
+    </rom>
+
     <!-- Index 0: ROM -->
     <rom index="0" md5="none" zip="orbitron.zip">
         <part crc="419f9c9b" name="orbitron.3" offset="0x600" length="0x200"/>
@@ -58,18 +70,6 @@
         <part crc="2c91b83f" name="orbitron.6"/>
         <part repeat="0x7800">00</part>
         <part crc="46f4cca4" name="orbitron.7"/>
-    </rom>
-
-    <!-- Index 1: Config -->
-    <rom index="1">
-        <part>
-            00 10 00 00 00 40 00 FF FF FF 80 01 02 80 80 80
-            11 12 03 04 05 0A 02 01 13 14 0B 0C 0D 00 00 09
-            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
-            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
-            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
-            00 00 00 00
-        </part>
     </rom>
 
     <!-- Index 5: Sound program -->

@@ -40,6 +40,18 @@
         <dip name="Unknown" bits="23" ids="Off,On" values="1,0"/>
     </switches>
 
+    <!-- Index 1: Config -->
+    <rom index="1">
+        <part>
+            00 10 00 00 00 C0 F1 FF FF FF 80 01 02 80 80 80
+            11 12 03 04 05 02 09 01 13 14 0B 0C 0D 0A 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 20 00 05 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00
+        </part>
+    </rom>
+
     <!-- Index 0: ROM -->
     <rom index="0" md5="none" zip="phoenxp2.zip|phoenix.zip">
         <part crc="f6dcfd51" name="1"/>
@@ -58,18 +70,6 @@
         <part repeat="0x7000">00</part>
         <part crc="9b570016" name="10"/>
         <part crc="73956244" name="12"/>
-    </rom>
-
-    <!-- Index 1: Config -->
-    <rom index="1">
-        <part>
-            00 10 00 00 00 C0 F1 FF FF FF 80 01 02 80 80 80
-            11 12 03 04 05 02 09 01 13 14 0B 0C 0D 0A 00 00
-            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
-            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
-            00 20 00 05 00 00 00 00 00 00 00 00 00 00 00 00
-            00 00 00 00
-        </part>
     </rom>
 
     <!-- Index 5: Sound program -->

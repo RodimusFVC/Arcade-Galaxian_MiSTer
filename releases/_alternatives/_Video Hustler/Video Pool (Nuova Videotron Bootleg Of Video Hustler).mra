@@ -35,6 +35,18 @@
         <dip name="Lives" bits="18,19" ids="1,2,3,Infinite (Cheat)"/>
     </switches>
 
+    <!-- Index 1: Config -->
+    <rom index="1">
+        <part>
+            01 90 00 00 00 00 08 FF FF FF 80 01 02 80 80 80
+            11 12 03 04 05 00 00 00 13 14 0B 0C 0D 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 02 80 00 00 00 00 00 00 00 00 00 20 00 00 00
+            00 00 00 00
+        </part>
+    </rom>
+
     <!-- Index 0: ROM -->
     <rom index="0" md5="none" zip="hustlerb3.zip|hustler.zip">
         <part crc="545a27fd" name="billiard_ic4.a4"/>
@@ -47,18 +59,6 @@
         <part crc="0bdfad0e" name="billiard_ic11.d1"/>
         <part repeat="0x7800">00</part>
         <part crc="8e062177" name="billiard_ic12.d2"/>
-    </rom>
-
-    <!-- Index 1: Config -->
-    <rom index="1">
-        <part>
-            01 90 00 00 00 00 08 FF FF FF 80 01 02 80 80 80
-            11 12 03 04 05 00 00 00 13 14 0B 0C 0D 00 00 00
-            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
-            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
-            00 02 80 00 00 00 00 00 00 00 00 00 20 00 00 00
-            00 00 00 00
-        </part>
     </rom>
 
     <!-- Index 5: Sound program -->

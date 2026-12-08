@@ -36,6 +36,18 @@
         <dip name="Bonus Life" bits="16" ids="15000,20000"/>
     </switches>
 
+    <!-- Index 1: Config -->
+    <rom index="1">
+        <part>
+            00 11 00 00 00 C0 00 FF FF FF 80 01 02 80 80 80
+            11 12 03 04 00 02 09 01 13 14 0B 0C 00 0A 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 08 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00
+        </part>
+    </rom>
+
     <!-- Index 0: ROM -->
     <rom index="0" md5="none" zip="pacmanblci.zip|puckman.zip">
         <part crc="9f4bb149" name="a-cc-tms2532.bin"/>
@@ -52,18 +64,6 @@
         <part crc="0bd4b686" name="h-cc-tms2532.bin" offset="0x800" length="0x800"/>
         <part repeat="0x800">00</part>
         <part crc="0bd4b686" name="h-cc-tms2532.bin" offset="0x0" length="0x800"/>
-    </rom>
-
-    <!-- Index 1: Config -->
-    <rom index="1">
-        <part>
-            00 11 00 00 00 C0 00 FF FF FF 80 01 02 80 80 80
-            11 12 03 04 00 02 09 01 13 14 0B 0C 00 0A 00 00
-            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
-            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
-            00 00 00 08 00 00 00 00 00 00 00 00 00 00 00 00
-            00 00 00 00
-        </part>
     </rom>
 
     <!-- Index 5: Sound program -->

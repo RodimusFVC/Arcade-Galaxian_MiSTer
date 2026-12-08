@@ -35,6 +35,18 @@
         <dip name="Auto Fire" bits="23" ids="Off,On"/>
     </switches>
 
+    <!-- Index 1: Config -->
+    <rom index="1">
+        <part>
+            06 90 00 00 FF FC 51 00 FF FF 80 01 02 80 80 80
+            09 06 00 05 04 03 12 11 00 00 0E 0D 0C 0B 14 13
+            0A 00 00 00 01 00 02 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            01 00 40 09 02 00 00 00 10 03 00 00 00 00 00 00
+            00 00 00 00
+        </part>
+    </rom>
+
     <!-- Index 0: ROM -->
     <rom index="0" md5="none" zip="mimonscra.zip|mimonkey.zip">
         <part crc="cfff26f3" name="1.c2"/>
@@ -57,18 +69,6 @@
         <part repeat="0x6000">00</part>
         <part crc="9e0e9289" name="top.f5"/>
         <part crc="92085b0c" name="bottom.f5"/>
-    </rom>
-
-    <!-- Index 1: Config -->
-    <rom index="1">
-        <part>
-            06 90 00 00 FF FC 51 00 FF FF 80 01 02 80 80 80
-            09 06 00 05 04 03 12 11 00 00 0E 0D 0C 0B 14 13
-            0A 00 00 00 01 00 02 00 00 00 00 00 00 00 00 00
-            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
-            01 00 40 09 02 00 00 00 10 03 00 00 00 00 00 00
-            00 00 00 00
-        </part>
     </rom>
 
     <remark>Mighty Monkey (Kaina Games, Bootleg On Scramble Hardware) (Kaina Games Bootleg)</remark>

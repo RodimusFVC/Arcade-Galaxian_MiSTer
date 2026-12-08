@@ -35,6 +35,18 @@
         <dip name="Lives" bits="18" ids="2,3"/>
     </switches>
 
+    <!-- Index 1: Config -->
+    <rom index="1">
+        <part>
+            00 90 00 00 00 00 04 FF FF FF 00 01 02 80 80 80
+            11 12 03 04 05 00 00 16 13 14 0B 0C 0D 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00
+        </part>
+    </rom>
+
     <!-- Index 0: ROM -->
     <rom index="0" md5="none" zip="galaxiamv.zip|galaxian.zip">
         <part crc="7fa16c70" name="1-2708.bin"/>
@@ -53,18 +65,6 @@
         <part crc="977e37cf" name="11-tms2516.bin"/>
         <part repeat="0x7800">00</part>
         <part crc="d0ba22c9" name="12-tms2516.bin"/>
-    </rom>
-
-    <!-- Index 1: Config -->
-    <rom index="1">
-        <part>
-            00 90 00 00 00 00 04 FF FF FF 00 01 02 80 80 80
-            11 12 03 04 05 00 00 16 13 14 0B 0C 0D 00 00 00
-            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
-            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
-            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
-            00 00 00 00
-        </part>
     </rom>
 
     <!-- Index 5: Sound program -->

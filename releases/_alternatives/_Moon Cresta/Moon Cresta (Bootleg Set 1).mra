@@ -34,6 +34,18 @@
         <dip name="Coinage" bits="18,19" ids="1C/1C,1C/2C,1C/3C,Free Play"/>
     </switches>
 
+    <!-- Index 1: Config -->
+    <rom index="1">
+        <part>
+            01 90 00 00 00 80 00 FF FF FF 00 01 02 80 80 80
+            11 12 03 04 05 00 00 00 13 14 0B 0C 0D 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 41 00 01 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00
+        </part>
+    </rom>
+
     <!-- Index 0: ROM -->
     <rom index="0" md5="none" zip="mooncrsb.zip|mooncrst.zip">
         <part crc="6a23ec6d" name="bepr194"/>
@@ -52,18 +64,6 @@
         <part repeat="0x7000">00</part>
         <part crc="26c7e800" name="epr202"/>
         <part crc="24cfd145" name="mcs_c"/>
-    </rom>
-
-    <!-- Index 1: Config -->
-    <rom index="1">
-        <part>
-            01 90 00 00 00 80 00 FF FF FF 00 01 02 80 80 80
-            11 12 03 04 05 00 00 00 13 14 0B 0C 0D 00 00 00
-            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
-            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
-            00 41 00 01 00 00 00 00 00 00 00 00 00 00 00 00
-            00 00 00 00
-        </part>
     </rom>
 
     <!-- Index 5: Sound program -->

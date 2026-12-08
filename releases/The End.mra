@@ -33,6 +33,18 @@
         <dip name="Cabinet" bits="19" ids="Upright,Cocktail"/>
     </switches>
 
+    <!-- Index 1: Config -->
+    <rom index="1">
+        <part>
+            06 90 00 00 FF FC F1 00 FF FF 80 01 02 80 80 80
+            00 06 16 05 04 03 12 11 00 00 0E 0D 0C 0B 14 13
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 02 00 00 00 40 0B 00 00 00 00 00 00
+            00 00 00 00
+        </part>
+    </rom>
+
     <!-- Index 0: ROM -->
     <rom index="0" md5="none" zip="theend.zip">
         <part crc="93e555ba" name="ic13_1t.bin"/>
@@ -50,18 +62,6 @@
         <part crc="68ccf7bf" name="ic30_2c.bin"/>
         <part repeat="0x7800">00</part>
         <part crc="4a48c999" name="ic31_1c.bin"/>
-    </rom>
-
-    <!-- Index 1: Config -->
-    <rom index="1">
-        <part>
-            06 90 00 00 FF FC F1 00 FF FF 80 01 02 80 80 80
-            00 06 16 05 04 03 12 11 00 00 0E 0D 0C 0B 14 13
-            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
-            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
-            00 00 00 00 02 00 00 00 40 0B 00 00 00 00 00 00
-            00 00 00 00
-        </part>
     </rom>
 
     <!-- Index 3: Hiscore -->

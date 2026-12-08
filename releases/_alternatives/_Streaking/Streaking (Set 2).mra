@@ -34,6 +34,18 @@
         <dip name="Lives" bits="18,19" ids="1,2,3,5" values="3,2,1,0"/>
     </switches>
 
+    <!-- Index 1: Config -->
+    <rom index="1">
+        <part>
+            00 91 00 00 00 40 06 FF FF FF 00 01 02 80 80 80
+            11 09 03 04 00 00 02 01 13 14 0B 0C 00 0A 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 08 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00
+        </part>
+    </rom>
+
     <!-- Index 0: ROM -->
     <rom index="0" md5="none" zip="streaknga.zip|streakng.zip">
         <part crc="c827e124" name="st1.bin"/>
@@ -54,18 +66,6 @@
         <part crc="10cda095" name="12.bin"/>
         <part repeat="0x800">00</part>
         <part crc="3563dfbe" name="10.bin"/>
-    </rom>
-
-    <!-- Index 1: Config -->
-    <rom index="1">
-        <part>
-            00 91 00 00 00 40 06 FF FF FF 00 01 02 80 80 80
-            11 09 03 04 00 00 02 01 13 14 0B 0C 00 0A 00 00
-            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
-            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
-            00 00 00 08 00 00 00 00 00 00 00 00 00 00 00 00
-            00 00 00 00
-        </part>
     </rom>
 
     <!-- Index 5: Sound program -->

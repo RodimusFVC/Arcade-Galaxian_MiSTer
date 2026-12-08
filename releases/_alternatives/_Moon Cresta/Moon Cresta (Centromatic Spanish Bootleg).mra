@@ -35,6 +35,18 @@
         <dip name="Coin B" bits="18,19" ids="1C/1C,1C/2C,1C/3C,Free Play"/>
     </switches>
 
+    <!-- Index 1: Config -->
+    <rom index="1">
+        <part>
+            01 90 00 00 00 D0 00 FF FF FF 00 01 02 80 80 80
+            11 12 03 04 05 00 00 00 13 14 0B 0C 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 41 00 01 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00
+        </part>
+    </rom>
+
     <!-- Index 0: ROM -->
     <rom index="0" md5="none" zip="mooncrecm.zip|mooncrst.zip">
         <part crc="bfc72c59" name="mc1b.bin"/>
@@ -59,18 +71,6 @@
         <part crc="e0edccbd" name="f3.bin" offset="0x400" length="0x200"/>
         <part crc="e0edccbd" name="f3.bin" offset="0x200" length="0x200"/>
         <part crc="e0edccbd" name="f3.bin" offset="0x600" length="0x200"/>
-    </rom>
-
-    <!-- Index 1: Config -->
-    <rom index="1">
-        <part>
-            01 90 00 00 00 D0 00 FF FF FF 00 01 02 80 80 80
-            11 12 03 04 05 00 00 00 13 14 0B 0C 00 00 00 00
-            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
-            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
-            00 41 00 01 00 00 00 00 00 00 00 00 00 00 00 00
-            00 00 00 00
-        </part>
     </rom>
 
     <!-- Index 5: Sound program -->

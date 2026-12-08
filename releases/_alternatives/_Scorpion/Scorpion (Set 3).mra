@@ -35,6 +35,18 @@
         <dip name="Difficulty" bits="32,33" ids="Normal,Medium,Hard,Very Hard" values="3,2,1,0"/>
     </switches>
 
+    <!-- Index 1: Config -->
+    <rom index="1">
+        <part>
+            06 90 00 00 FF FF 5B 00 03 FF 80 01 02 80 04 80
+            09 06 00 05 04 03 12 11 00 00 0E 0D 0C 0B 14 13
+            0A 00 00 00 01 18 02 19 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            01 00 00 05 02 00 00 00 30 03 00 00 00 00 00 00
+            00 40 00 00
+        </part>
+    </rom>
+
     <!-- Index 0: ROM -->
     <rom index="0" md5="none" zip="scorpionb.zip|scorpion.zip">
         <part crc="f54688c9" name="ic109.2d"/>
@@ -57,18 +69,6 @@
         <part crc="1e5da9d6" name="igr_scorpion_32_f5.ic72"/>
         <part repeat="0x7000">00</part>
         <part crc="a57adb0a" name="igr_scorpion_32_h5.ic73"/>
-    </rom>
-
-    <!-- Index 1: Config -->
-    <rom index="1">
-        <part>
-            06 90 00 00 FF FF 5B 00 03 FF 80 01 02 80 04 80
-            09 06 00 05 04 03 12 11 00 00 0E 0D 0C 0B 14 13
-            0A 00 00 00 01 18 02 19 00 00 00 00 00 00 00 00
-            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
-            01 00 00 05 02 00 00 00 30 03 00 00 00 00 00 00
-            00 40 00 00
-        </part>
     </rom>
 
     <!-- Index 3: Hiscore -->

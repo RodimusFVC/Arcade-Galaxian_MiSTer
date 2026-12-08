@@ -37,6 +37,18 @@
         <dip name="Unknown" bits="23" ids="Off,On"/>
     </switches>
 
+    <!-- Index 1: Config -->
+    <rom index="1">
+        <part>
+            01 00 00 00 03 80 00 FF FF FF 80 01 02 80 80 80
+            11 12 01 02 05 04 00 00 13 14 09 0A 0D 0C 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 80 0B 02 00 00 00 00 00 00 00 00 00 10 10
+            80 18 00 00
+        </part>
+    </rom>
+
     <!-- Index 0: ROM -->
     <rom index="0" md5="none" zip="mshuttlej2.zip|mshuttle.zip">
         <part crc="320fe630" name="ali5.bin"/>
@@ -55,18 +67,6 @@
         <part repeat="0x6800">00</part>
         <part crc="992b06cd" name="my08"/>
         <part crc="d860e6ce" name="my10"/>
-    </rom>
-
-    <!-- Index 1: Config -->
-    <rom index="1">
-        <part>
-            01 00 00 00 03 80 00 FF FF FF 80 01 02 80 80 80
-            11 12 01 02 05 04 00 00 13 14 09 0A 0D 0C 00 00
-            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
-            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
-            00 00 80 0B 02 00 00 00 00 00 00 00 00 00 10 10
-            80 18 00 00
-        </part>
     </rom>
 
     <!-- Index 3: Hiscore -->

@@ -33,6 +33,18 @@
         <dip name="Cabinet" bits="19" ids="Upright,Cocktail"/>
     </switches>
 
+    <!-- Index 1: Config -->
+    <rom index="1">
+        <part>
+            05 91 00 00 FF FC F1 00 FF FF 80 01 02 80 80 80
+            09 00 16 00 04 03 12 11 00 00 00 00 0C 0B 14 13
+            0A 00 00 00 01 00 02 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 02 00 04 00 0F 05 00 00 00 00 00 00
+            00 00 00 00
+        </part>
+    </rom>
+
     <!-- Index 0: ROM -->
     <rom index="0" md5="none" zip="hbfrogger.zip|frogger.zip">
         <part crc="597696d6" name="frogger.26"/>
@@ -48,18 +60,6 @@
         <part crc="05f7d883" name="frogger.607"/>
         <part repeat="0x7800">00</part>
         <part crc="f524ee30" name="frogger.606"/>
-    </rom>
-
-    <!-- Index 1: Config -->
-    <rom index="1">
-        <part>
-            05 91 00 00 FF FC F1 00 FF FF 80 01 02 80 80 80
-            09 00 16 00 04 03 12 11 00 00 00 00 0C 0B 14 13
-            0A 00 00 00 01 00 02 00 00 00 00 00 00 00 00 00
-            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
-            00 00 00 00 02 00 04 00 0F 05 00 00 00 00 00 00
-            00 00 00 00
-        </part>
     </rom>
 
     <!-- Index 3: Hiscore -->

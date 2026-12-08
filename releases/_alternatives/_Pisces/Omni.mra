@@ -35,6 +35,18 @@
         <dip name="Coinage" bits="17" ids="A 2C/1C  B 1C/2C 2C/5C,A 1C/1C  B 1C/5C" values="1,0"/>
     </switches>
 
+    <!-- Index 1: Config -->
+    <rom index="1">
+        <part>
+            00 90 00 00 00 00 00 FF FF FF 80 01 02 80 80 80
+            12 11 03 04 05 00 00 00 13 14 0B 0C 0D 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 20 00 03 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00
+        </part>
+    </rom>
+
     <!-- Index 0: ROM -->
     <rom index="0" md5="none" zip="omni.zip|pisces.zip">
         <part crc="a9b7acc6" name="omni1.7f"/>
@@ -48,18 +60,6 @@
         <part repeat="0x7000">00</part>
         <part crc="3e61f849" name="omni4a.j1"/>
         <part crc="7130e9eb" name="omni7d.l2"/>
-    </rom>
-
-    <!-- Index 1: Config -->
-    <rom index="1">
-        <part>
-            00 90 00 00 00 00 00 FF FF FF 80 01 02 80 80 80
-            12 11 03 04 05 00 00 00 13 14 0B 0C 0D 00 00 00
-            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
-            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
-            00 20 00 03 00 00 00 00 00 00 00 00 00 00 00 00
-            00 00 00 00
-        </part>
     </rom>
 
     <!-- Index 5: Sound program -->

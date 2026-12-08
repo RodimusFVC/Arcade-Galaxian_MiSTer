@@ -36,6 +36,18 @@
         <dip name="Difficulty" bits="19" ids="Easy,Hard"/>
     </switches>
 
+    <!-- Index 1: Config -->
+    <rom index="1">
+        <part>
+            00 90 00 00 00 40 03 FF FF FF 00 01 02 80 80 80
+            11 12 03 04 05 00 00 16 13 14 0B 0C 0D 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00
+        </part>
+    </rom>
+
     <!-- Index 0: ROM -->
     <rom index="0" md5="none" zip="galaxianbl3.zip|galaxian.zip">
         <part crc="ac64aabe" name="1r.bin"/>
@@ -49,18 +61,6 @@
         <part crc="977e37cf" name="1kl.bin"/>
         <part repeat="0x7800">00</part>
         <part crc="d0ba22c9" name="2hj.bin"/>
-    </rom>
-
-    <!-- Index 1: Config -->
-    <rom index="1">
-        <part>
-            00 90 00 00 00 40 03 FF FF FF 00 01 02 80 80 80
-            11 12 03 04 05 00 00 16 13 14 0B 0C 0D 00 00 00
-            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
-            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
-            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
-            00 00 00 00
-        </part>
     </rom>
 
     <!-- Index 5: Sound program -->

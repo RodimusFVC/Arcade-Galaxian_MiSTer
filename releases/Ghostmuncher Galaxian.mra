@@ -38,6 +38,18 @@
         <dip name="Game Select" bits="31" ids="Ghost Muncher,Galaxian"/>
     </switches>
 
+    <!-- Index 1: Config -->
+    <rom index="1">
+        <part>
+            00 91 00 00 00 40 06 64 FF FF 00 01 02 03 80 80
+            11 09 03 04 05 00 02 01 13 14 0B 0C 0D 0A 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 3A 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00
+        </part>
+    </rom>
+
     <!-- Index 0: ROM -->
     <rom index="0" md5="none" zip="gmgalax.zip">
         <part crc="19338c70" name="pcb1_pm1.bin"/>
@@ -60,18 +72,6 @@
         <part crc="908fd0dc" name="pcb2gfx4.bin" offset="0x0" length="0x800"/>
         <part crc="51bf58ee" name="pcb2gfx2.bin" offset="0x800" length="0x800"/>
         <part crc="908fd0dc" name="pcb2gfx4.bin" offset="0x800" length="0x800"/>
-    </rom>
-
-    <!-- Index 1: Config -->
-    <rom index="1">
-        <part>
-            00 91 00 00 00 40 06 64 FF FF 00 01 02 03 80 80
-            11 09 03 04 05 00 02 01 13 14 0B 0C 0D 0A 00 00
-            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
-            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
-            00 00 00 3A 00 00 00 00 00 00 00 00 00 00 00 00
-            00 00 00 00
-        </part>
     </rom>
 
     <!-- Index 5: Sound program -->

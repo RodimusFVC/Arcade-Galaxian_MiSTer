@@ -50,6 +50,18 @@
         <dip name="Unknown" bits="31" ids="Off,On" values="1,0"/>
     </switches>
 
+    <!-- Index 1: Config -->
+    <rom index="1">
+        <part>
+            02 90 00 00 20 F8 F5 FF FF FF 00 01 02 03 80 80
+            16 11 03 04 05 00 06 01 13 14 02 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 40 00 05 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00
+        </part>
+    </rom>
+
     <!-- Index 0: ROM -->
     <rom index="0" md5="none" zip="aracnisa.zip|scorpion.zip">
         <part crc="76eaae54" name="scorpio-4-2732.bin" offset="0x0" length="0x200"/>
@@ -73,18 +85,6 @@
         <part crc="1e5da9d6" name="scorpio-c2-2732.bin"/>
         <part repeat="0x7000">00</part>
         <part crc="a57adb0a" name="scorpio-c1-2732.bin"/>
-    </rom>
-
-    <!-- Index 1: Config -->
-    <rom index="1">
-        <part>
-            02 90 00 00 20 F8 F5 FF FF FF 00 01 02 03 80 80
-            16 11 03 04 05 00 06 01 13 14 02 00 00 00 00 00
-            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
-            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
-            00 40 00 05 00 00 00 00 00 00 00 00 00 00 00 00
-            00 00 00 00
-        </part>
     </rom>
 
     <!-- Index 5: Sound program -->

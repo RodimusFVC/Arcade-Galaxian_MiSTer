@@ -40,6 +40,18 @@
         <dip name="Cabinet" bits="19" ids="Upright,Cocktail" values="1,0"/>
     </switches>
 
+    <!-- Index 1: Config -->
+    <rom index="1">
+        <part>
+            00 10 00 00 00 80 FD FF FF FF 80 01 02 80 80 80
+            11 12 03 04 05 02 09 01 13 14 0B 0C 0D 0A 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00
+        </part>
+    </rom>
+
     <!-- Index 0: ROM -->
     <rom index="0" md5="none" zip="atlantisb.zip|atlantis.zip">
         <part crc="2b612351" name="1"/>
@@ -55,18 +67,6 @@
         <part crc="55cd5acd" name="8"/>
         <part repeat="0x7800">00</part>
         <part crc="72e773b8" name="7"/>
-    </rom>
-
-    <!-- Index 1: Config -->
-    <rom index="1">
-        <part>
-            00 10 00 00 00 80 FD FF FF FF 80 01 02 80 80 80
-            11 12 03 04 05 02 09 01 13 14 0B 0C 0D 0A 00 00
-            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
-            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
-            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
-            00 00 00 00
-        </part>
     </rom>
 
     <!-- Index 5: Sound program -->

@@ -35,6 +35,18 @@
         <dip name="Coin B" bits="19" ids="1C/3C,1C/5C" values="1,0"/>
     </switches>
 
+    <!-- Index 1: Config -->
+    <rom index="1">
+        <part>
+            0F 90 00 00 FF FC FD FF FF FF 80 01 02 80 80 80
+            09 00 00 05 04 03 12 11 00 00 00 0D 0C 0B 14 13
+            0A 00 00 00 01 00 02 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            01 00 00 04 02 00 00 00 20 03 00 00 04 01 00 00
+            00 00 00 00
+        </part>
+    </rom>
+
     <!-- Index 0: ROM -->
     <rom index="0" md5="none" zip="devilfsh.zip">
         <part crc="ec047d71" name="u26.1"/>
@@ -55,18 +67,6 @@
         <part crc="5406508e" name="u72.12"/>
         <part repeat="0x7000">00</part>
         <part crc="8c4018b6" name="u101.13"/>
-    </rom>
-
-    <!-- Index 1: Config -->
-    <rom index="1">
-        <part>
-            0F 90 00 00 FF FC FD FF FF FF 80 01 02 80 80 80
-            09 00 00 05 04 03 12 11 00 00 00 0D 0C 0B 14 13
-            0A 00 00 00 01 00 02 00 00 00 00 00 00 00 00 00
-            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
-            01 00 00 04 02 00 00 00 20 03 00 00 04 01 00 00
-            00 00 00 00
-        </part>
     </rom>
 
     <!-- Index 3: Hiscore -->

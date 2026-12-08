@@ -33,6 +33,18 @@
         <dip name="Demo Sounds" bits="19" ids="Off,On" values="1,0"/>
     </switches>
 
+    <!-- Index 1: Config -->
+    <rom index="1">
+        <part>
+            07 90 00 00 FF FD F3 FF FF FF 80 01 02 80 80 80
+            14 13 01 02 04 03 12 11 00 00 29 28 26 27 05 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            01 00 80 00 02 00 00 00 30 03 00 00 00 00 00 01
+            00 00 00 00
+        </part>
+    </rom>
+
     <!-- Index 0: ROM -->
     <rom index="0" md5="none" zip="losttombh.zip|losttomb.zip">
         <part crc="d6176d2c" name="2c"/>
@@ -51,18 +63,6 @@
         <part crc="61f137e7" name="5f"/>
         <part repeat="0x7800">00</part>
         <part crc="5581de5f" name="5h"/>
-    </rom>
-
-    <!-- Index 1: Config -->
-    <rom index="1">
-        <part>
-            07 90 00 00 FF FD F3 FF FF FF 80 01 02 80 80 80
-            14 13 01 02 04 03 12 11 00 00 29 28 26 27 05 00
-            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
-            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
-            01 00 80 00 02 00 00 00 30 03 00 00 00 00 00 01
-            00 00 00 00
-        </part>
     </rom>
 
     <!-- Index 3: Hiscore -->

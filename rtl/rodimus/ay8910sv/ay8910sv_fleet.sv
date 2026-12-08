@@ -1,7 +1,7 @@
 // Copyright (C) 2026 Rodimus
 // ay8910sv on the fleet master bus types (chip_pool_pkg::ay8910_i_t / ay8910_o_t; proposed in
-// verify/pool_type_proposal.sv). Parameters as ay8910sv. Fields are assigned one by one (Quartus 17: no whole-struct
-// outputs driven from a sub-instance).
+// verify/pool_type_proposal.sv). Parameters as ay8910sv; i.ym drives the ym input (TYPE 4 only). Fields are assigned
+// one by one (Quartus 17: no whole-struct outputs driven from a sub-instance).
 
 module ay8910sv_fleet #(
     parameter int              TYPE       = 0,
@@ -28,7 +28,7 @@ ay8910sv #(
     .TYPE(TYPE), .PORTA_PINS(PORTA_PINS), .PORTB_PINS(PORTB_PINS), .MIX3D(MIX3D),
     .VOL_TAB(VOL_TAB), .ENV_TAB(ENV_TAB), .TAB3D(TAB3D)
 ) psg (
-    .clk(clk), .rst(i.rst), .cen(i.ce), .sel(i.sel),
+    .clk(clk), .rst(i.rst), .cen(i.ce), .sel(i.sel), .ym(i.ym),
     .bdir(i.bdir), .bc2(i.bc2), .bc1(i.bc1), .din(i.din), .dout(dout),
     .ioa_in(i.ioa_in), .iob_in(i.iob_in), .ioa_out(ioa_out), .iob_out(iob_out),
     .ioa_wr(ioa_wr), .iob_wr(iob_wr), .ioa_oe(ioa_oe), .iob_oe(iob_oe),

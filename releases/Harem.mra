@@ -34,6 +34,18 @@
         <dip name="Initial Bonus Points" bits="32,33" ids="500,850,1150,1350" values="3,2,1,0"/>
     </switches>
 
+    <!-- Index 1: Config -->
+    <rom index="1">
+        <part>
+            1C 90 00 00 FF FE 5F FF 03 FF 80 01 02 80 04 80
+            00 05 00 00 04 03 12 11 00 00 00 00 00 00 14 13
+            00 00 00 00 01 18 02 19 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            01 00 00 0E 02 00 00 00 20 03 00 00 04 00 00 00
+            00 00 00 00
+        </part>
+    </rom>
+
     <!-- Index 0: ROM -->
     <rom index="0" md5="none" zip="harem.zip">
         <part crc="4521b753" name="harem_prom0.ic85"/>
@@ -50,18 +62,6 @@
         <part crc="cb0324fb" name="harem_mask1.ic37"/>
         <part repeat="0x6000">00</part>
         <part crc="64b3c6d6" name="harem_mask0.ic36"/>
-    </rom>
-
-    <!-- Index 1: Config -->
-    <rom index="1">
-        <part>
-            1C 90 00 00 FF FE 5F FF 03 FF 80 01 02 80 04 80
-            00 05 00 00 04 03 12 11 00 00 00 00 00 00 14 13
-            00 00 00 00 01 18 02 19 00 00 00 00 00 00 00 00
-            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
-            01 00 00 0E 02 00 00 00 20 03 00 00 04 00 00 00
-            00 00 00 00
-        </part>
     </rom>
 
     <remark>Harem (I.G.R.)</remark>

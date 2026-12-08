@@ -36,6 +36,18 @@
         <dip name="Unknown" bits="23" ids="Off,On" values="1,0"/>
     </switches>
 
+    <!-- Index 1: Config -->
+    <rom index="1">
+        <part>
+            03 90 00 00 00 80 FE FF FF FF 80 01 02 80 80 80
+            11 12 13 03 04 01 02 05 14 0B 0C 09 0A 0D 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 40 60 0A 00 00 00 00 00 00 00 00 00 00 10 00
+            00 00 00 00
+        </part>
+    </rom>
+
     <!-- Index 0: ROM -->
     <rom index="0" md5="none" zip="bagmanm2.zip|bagman.zip">
         <part crc="53769ebe" name="bagmanm2.1"/>
@@ -47,18 +59,6 @@
         <part crc="f1e70d9e" name="bagmanm2.9"/>
         <part repeat="0x6000">00</part>
         <part crc="777e48c4" name="bagmanm2.7"/>
-    </rom>
-
-    <!-- Index 1: Config -->
-    <rom index="1">
-        <part>
-            03 90 00 00 00 80 FE FF FF FF 80 01 02 80 80 80
-            11 12 13 03 04 01 02 05 14 0B 0C 09 0A 0D 00 00
-            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
-            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
-            00 40 60 0A 00 00 00 00 00 00 00 00 00 00 10 00
-            00 00 00 00
-        </part>
     </rom>
 
     <!-- Index 5: Sound program -->

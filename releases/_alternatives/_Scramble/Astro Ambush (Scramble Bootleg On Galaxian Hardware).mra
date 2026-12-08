@@ -33,6 +33,18 @@
         <dip name="Coinage" bits="17,18" ids="1C/1C,1C/2C,1C/3C,1C/4C" values="3,1,2,0"/>
     </switches>
 
+    <!-- Index 1: Config -->
+    <rom index="1">
+        <part>
+            12 90 00 00 00 C0 77 FF FF FF 80 01 02 80 80 80
+            01 02 03 04 05 06 09 0A 13 14 0B 0C 0D 0E 00 00
+            00 00 00 11 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            01 00 00 00 00 00 00 00 30 00 00 00 00 00 00 00
+            00 00 00 00
+        </part>
+    </rom>
+
     <!-- Index 0: ROM -->
     <rom index="0" md5="none" zip="astroamb.zip|scramble.zip">
         <part crc="99533fcd" name="1.sub"/>
@@ -45,18 +57,6 @@
         <part crc="72e5ca44" name="a.1h" offset="0x0" length="0x800"/>
         <part repeat="0x7800">00</part>
         <part crc="d3846f2b" name="b.1l" offset="0x0" length="0x800"/>
-    </rom>
-
-    <!-- Index 1: Config -->
-    <rom index="1">
-        <part>
-            12 90 00 00 00 C0 77 FF FF FF 80 01 02 80 80 80
-            01 02 03 04 05 06 09 0A 13 14 0B 0C 0D 0E 00 00
-            00 00 00 11 00 00 00 00 00 00 00 00 00 00 00 00
-            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
-            01 00 00 00 00 00 00 00 30 00 00 00 00 00 00 00
-            00 00 00 00
-        </part>
     </rom>
 
     <!-- Index 5: Sound program -->

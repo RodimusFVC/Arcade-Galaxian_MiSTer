@@ -35,6 +35,18 @@
         <dip name="Lives" bits="19" ids="3,255 (Cheat)" values="1,0"/>
     </switches>
 
+    <!-- Index 1: Config -->
+    <rom index="1">
+        <part>
+            0F 90 00 00 FF FC F9 FF FF FF 80 01 02 80 80 80
+            09 16 26 27 04 03 12 11 00 00 2A 2B 0C 0B 14 13
+            0A 00 00 00 01 28 02 29 00 00 00 00 00 2C 00 2D
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            01 00 00 00 02 00 00 00 20 03 00 00 04 00 00 00
+            00 00 00 00
+        </part>
+    </rom>
+
     <!-- Index 0: ROM -->
     <rom index="0" md5="none" zip="marsarf.zip|mars.zip">
         <part crc="2fe47b97" name="10041a.ma1"/>
@@ -54,18 +66,6 @@
         <part crc="3bd970ba" name="10041a.c1"/>
         <part repeat="0x7800">00</part>
         <part crc="d9929b15" name="10041a.c2"/>
-    </rom>
-
-    <!-- Index 1: Config -->
-    <rom index="1">
-        <part>
-            0F 90 00 00 FF FC F9 FF FF FF 80 01 02 80 80 80
-            09 16 26 27 04 03 12 11 00 00 2A 2B 0C 0B 14 13
-            0A 00 00 00 01 28 02 29 00 00 00 00 00 2C 00 2D
-            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
-            01 00 00 00 02 00 00 00 20 03 00 00 04 00 00 00
-            00 00 00 00
-        </part>
     </rom>
 
     <!-- Index 3: Hiscore -->

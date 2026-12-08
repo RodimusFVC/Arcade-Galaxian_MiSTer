@@ -4,7 +4,6 @@ set_global_assignment -name SYSTEMVERILOG_FILE rtl/chip_pool_pkg.sv
 set_global_assignment -name SYSTEMVERILOG_FILE rtl/ram_pool_pkg.sv
 set_global_assignment -name SYSTEMVERILOG_FILE Arcade-Galaxian.sv
 set_global_assignment -name SYSTEMVERILOG_FILE rtl/galaxian_dispatcher.sv
-set_global_assignment -name SYSTEMVERILOG_FILE rtl/dispatcher/rom_loader.sv
 set_global_assignment -name SYSTEMVERILOG_FILE rtl/boards/galaxian/galaxian_board.sv
 set_global_assignment -name SYSTEMVERILOG_FILE rtl/boards/galaxian/galaxian_video.sv
 set_global_assignment -name SYSTEMVERILOG_FILE rtl/boards/galaxian_snd/galaxian_sound.sv

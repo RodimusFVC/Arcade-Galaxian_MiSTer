@@ -33,6 +33,18 @@
         <dip name="Demo Sounds" bits="19" ids="Off,On" values="1,0"/>
     </switches>
 
+    <!-- Index 1: Config -->
+    <rom index="1">
+        <part>
+            07 90 00 00 FF FD F3 FF FF FF 80 01 02 80 80 80
+            14 13 01 02 04 03 12 11 00 00 00 06 00 00 05 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            01 00 80 00 02 00 00 00 30 03 00 00 00 00 00 00
+            00 00 00 00
+        </part>
+    </rom>
+
     <!-- Index 0: ROM -->
     <rom index="0" md5="none" zip="superbona.zip|superbon.zip">
         <part crc="5a8f69b5" name="2c"/>
@@ -51,18 +63,6 @@
         <part crc="d26f3fdc" name="5f"/>
         <part repeat="0x7800">00</part>
         <part crc="08e093ee" name="5h"/>
-    </rom>
-
-    <!-- Index 1: Config -->
-    <rom index="1">
-        <part>
-            07 90 00 00 FF FD F3 FF FF FF 80 01 02 80 80 80
-            14 13 01 02 04 03 12 11 00 00 00 06 00 00 05 00
-            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
-            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
-            01 00 80 00 02 00 00 00 30 03 00 00 00 00 00 00
-            00 00 00 00
-        </part>
     </rom>
 
     <remark>Agent Super Bond (Super Cobra Conversion, Not Encrypted) (Video Village)</remark>

@@ -35,6 +35,18 @@
         <dip name="Unknown" bits="31" ids="Off,On" values="1,0"/>
     </switches>
 
+    <!-- Index 1: Config -->
+    <rom index="1">
+        <part>
+            C0 90 00 00 00 00 FF 01 FF FF 80 80 80 03 80 80
+            00 11 00 13 14 00 05 0D 03 04 0B 0C 01 02 09 0A
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 03 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00
+        </part>
+    </rom>
+
     <!-- Index 0: ROM -->
     <rom index="0" md5="none" zip="imago.zip">
         <part crc="3cce69b4" name="imago11.82" offset="0x0" length="0x1000"/>
@@ -65,18 +77,6 @@
         <part crc="77ee68ce" name="imago05.52"/>
         <part crc="48b35190" name="imago07.56"/>
         <part crc="136990fc" name="imago06.55"/>
-    </rom>
-
-    <!-- Index 1: Config -->
-    <rom index="1">
-        <part>
-            C0 90 00 00 00 00 FF 01 FF FF 80 80 80 03 80 80
-            00 11 00 13 14 00 05 0D 03 04 0B 0C 01 02 09 0A
-            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
-            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
-            00 00 00 00 03 00 00 00 00 00 00 00 00 00 00 00
-            00 00 00 00
-        </part>
     </rom>
 
     <remark>Imago (Cocktail Set) (Acom)</remark>

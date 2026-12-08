@@ -151,6 +151,7 @@ assign ay_2_i.bc1    = a1_addr_w | a1_rd;
 assign ay_2_i.din    = dout;
 assign ay_2_i.ioa_in = latch;
 assign ay_2_i.iob_in = two_ay && !fr_timer ? timer : timer_fr;
+assign ay_2_i.ym = 1'b0;
 assign a1_dout = ay_2_o.dout;
 
 assign ay_3_i.rst    = reset;
@@ -162,6 +163,7 @@ assign ay_3_i.bc1    = a2_addr_w | a2_rd;
 assign ay_3_i.din    = dout;
 assign ay_3_i.ioa_in = ad2083 | sdm ? timer : 8'hFF;
 assign ay_3_i.iob_in = 8'hFF;
+assign ay_3_i.ym = 1'b0;
 assign a2_dout = ay_3_o.dout;
 
 wire [7:0] a3_dout;
@@ -175,6 +177,7 @@ assign ay_4_i.bc1    = a3_addr_w | a3_rd;
 assign ay_4_i.din    = dout;
 assign ay_4_i.ioa_in = 8'hFF;
 assign ay_4_i.iob_in = 8'hFF;
+assign ay_4_i.ym = 1'b0;
 assign a3_dout = ay_4_o.dout;
 
 always @(*) begin

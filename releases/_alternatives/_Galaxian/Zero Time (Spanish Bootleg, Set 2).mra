@@ -36,6 +36,18 @@
         <dip name="Difficulty" bits="19" ids="Easy,Hard"/>
     </switches>
 
+    <!-- Index 1: Config -->
+    <rom index="1">
+        <part>
+            00 90 00 00 00 40 03 FF FF FF 00 01 02 80 80 80
+            11 12 03 04 05 00 00 16 13 14 0B 0C 0D 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00
+        </part>
+    </rom>
+
     <!-- Index 0: ROM -->
     <rom index="0" md5="none" zip="zerotimeb.zip|galaxian.zip">
         <part crc="90a2bc61" name="p01-6b52-2716.bin"/>
@@ -49,18 +61,6 @@
         <part crc="39546539" name="7-2716.bin"/>
         <part repeat="0x7800">00</part>
         <part crc="d10337c3" name="6-2716.bin"/>
-    </rom>
-
-    <!-- Index 1: Config -->
-    <rom index="1">
-        <part>
-            00 90 00 00 00 40 03 FF FF FF 00 01 02 80 80 80
-            11 12 03 04 05 00 00 16 13 14 0B 0C 0D 00 00 00
-            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
-            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
-            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
-            00 00 00 00
-        </part>
     </rom>
 
     <!-- Index 5: Sound program -->

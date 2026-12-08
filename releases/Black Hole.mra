@@ -33,6 +33,18 @@
         <dip name="Cabinet" bits="17" ids="Upright,Cocktail" values="1,0"/>
     </switches>
 
+    <!-- Index 1: Config -->
+    <rom index="1">
+        <part>
+            00 90 00 00 00 00 02 FF FF FF 80 01 02 80 80 80
+            11 00 03 04 05 00 00 00 13 14 0B 0C 0D 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00
+        </part>
+    </rom>
+
     <!-- Index 0: ROM -->
     <rom index="0" md5="none" zip="blkhole.zip">
         <part crc="64998819" name="bh1"/>
@@ -47,18 +59,6 @@
         <part crc="975ba821" name="bh7"/>
         <part repeat="0x7800">00</part>
         <part crc="03d11020" name="bh8"/>
-    </rom>
-
-    <!-- Index 1: Config -->
-    <rom index="1">
-        <part>
-            00 90 00 00 00 00 02 FF FF FF 80 01 02 80 80 80
-            11 00 03 04 05 00 00 00 13 14 0B 0C 0D 00 00 00
-            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
-            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
-            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
-            00 00 00 00
-        </part>
     </rom>
 
     <!-- Index 5: Sound program -->

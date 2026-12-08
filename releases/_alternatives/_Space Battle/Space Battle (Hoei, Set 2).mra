@@ -35,6 +35,18 @@
         <dip name="Coin B" bits="18,19" ids="1C/1C,1C/2C,1C/3C,1C/6C"/>
     </switches>
 
+    <!-- Index 1: Config -->
+    <rom index="1">
+        <part>
+            01 90 00 00 00 20 00 FF FF FF 00 01 02 80 80 80
+            11 12 03 04 05 00 00 16 13 14 0B 0C 0D 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 43 80 0D 01 00 00 00 00 00 00 00 00 00 00 20
+            00 00 01 00
+        </part>
+    </rom>
+
     <!-- Index 0: ROM -->
     <rom index="0" md5="none" zip="sbhoeia.zip|sbhoei.zip">
         <part crc="b07fa2dd" name="s2-a.1k"/>
@@ -62,18 +74,6 @@
         <part crc="8e05141f" name="a.15k"/>
         <part crc="c15ac36f" name="c.14k"/>
         <part crc="a7bb7c92" name="e.13k"/>
-    </rom>
-
-    <!-- Index 1: Config -->
-    <rom index="1">
-        <part>
-            01 90 00 00 00 20 00 FF FF FF 00 01 02 80 80 80
-            11 12 03 04 05 00 00 16 13 14 0B 0C 0D 00 00 00
-            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
-            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
-            00 43 80 0D 01 00 00 00 00 00 00 00 00 00 00 20
-            00 00 01 00
-        </part>
     </rom>
 
     <!-- Index 5: Sound program -->

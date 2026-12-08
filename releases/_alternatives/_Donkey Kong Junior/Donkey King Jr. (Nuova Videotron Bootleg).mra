@@ -35,6 +35,18 @@
         <dip name="Lives" bits="18,19" ids="1,2,3,Infinite (Cheat)"/>
     </switches>
 
+    <!-- Index 1: Config -->
+    <rom index="1">
+        <part>
+            01 90 00 00 00 00 08 FF FF FF 80 01 02 80 80 80
+            12 11 03 04 01 02 05 00 13 14 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 07 80 40 02 C0 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00
+        </part>
+    </rom>
+
     <!-- Index 0: ROM -->
     <rom index="0" md5="none" zip="dkingjrv.zip|dkongjr.zip">
         <part crc="f68e137b" name="junior_ic4.ic4"/>
@@ -56,18 +68,6 @@
         <part crc="70d087b7" name="junior_ic12.ic12"/>
         <part repeat="0x1000">00</part>
         <part crc="ecd97259" name="junior_ic14.ic14"/>
-    </rom>
-
-    <!-- Index 1: Config -->
-    <rom index="1">
-        <part>
-            01 90 00 00 00 00 08 FF FF FF 80 01 02 80 80 80
-            12 11 03 04 01 02 05 00 13 14 00 00 00 00 00 00
-            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
-            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
-            00 07 80 40 02 C0 00 00 00 00 00 00 00 00 00 00
-            00 00 00 00
-        </part>
     </rom>
 
     <remark>Donkey King Jr. (Nuova Videotron Bootleg)</remark>

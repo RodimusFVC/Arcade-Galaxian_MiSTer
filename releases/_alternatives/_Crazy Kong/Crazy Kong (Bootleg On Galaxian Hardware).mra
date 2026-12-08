@@ -32,6 +32,18 @@
         <dip name="Lives" bits="16,17" ids="3,4,5,6"/>
     </switches>
 
+    <!-- Index 1: Config -->
+    <rom index="1">
+        <part>
+            16 91 00 00 00 80 00 FF B3 FF 80 01 02 80 80 80
+            11 12 03 04 01 02 0D 05 13 14 0B 0C 09 0A 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            01 04 60 06 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00
+        </part>
+    </rom>
+
     <!-- Index 0: ROM -->
     <rom index="0" md5="none" zip="ckongg.zip|ckong.zip">
         <part crc="1e532996" name="ck2.bin" offset="0x400" length="0x400"/>
@@ -62,18 +74,6 @@
         <part crc="7866d2cb" name="ckvid10.bin"/>
         <part repeat="0x7000">00</part>
         <part crc="7311a101" name="ckvid7.bin"/>
-    </rom>
-
-    <!-- Index 1: Config -->
-    <rom index="1">
-        <part>
-            16 91 00 00 00 80 00 FF B3 FF 80 01 02 80 80 80
-            11 12 03 04 01 02 0D 05 13 14 0B 0C 09 0A 00 00
-            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
-            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
-            01 04 60 06 00 00 00 00 00 00 00 00 00 00 00 00
-            00 00 00 00
-        </part>
     </rom>
 
     <!-- Index 5: Sound program -->

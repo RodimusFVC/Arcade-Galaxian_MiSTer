@@ -41,6 +41,18 @@
         <dip name="Unknown" bits="31" ids="Off,On" values="1,0"/>
     </switches>
 
+    <!-- Index 1: Config -->
+    <rom index="1">
+        <part>
+            E0 00 00 00 00 80 FC FF FF FF 80 80 02 03 80 80
+            04 03 01 02 05 13 14 16 0C 0B 09 0A 0D 11 12 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 04 00 00 03 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00
+        </part>
+    </rom>
+
     <!-- Index 0: ROM -->
     <rom index="0" md5="none" zip="119.zip">
         <part crc="b614229e" name="119_4"/>
@@ -58,18 +70,6 @@
         <part crc="1b08c881" name="119_5"/>
         <part repeat="0x2000">00</part>
         <part crc="fcff7f59" name="119_7"/>
-    </rom>
-
-    <!-- Index 1: Config -->
-    <rom index="1">
-        <part>
-            E0 00 00 00 00 80 FC FF FF FF 80 80 02 03 80 80
-            04 03 01 02 05 13 14 16 0C 0B 09 0A 0D 11 12 00
-            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
-            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
-            00 04 00 00 03 00 00 00 00 00 00 00 00 00 00 00
-            00 00 00 00
-        </part>
     </rom>
 
     <remark>119 (Bootleg?) (Coreland / Sega)</remark>

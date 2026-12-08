@@ -43,6 +43,18 @@
         <dip name="Unknown" bits="23" ids="Off,On" values="1,0"/>
     </switches>
 
+    <!-- Index 1: Config -->
+    <rom index="1">
+        <part>
+            00 91 00 00 40 7C F9 FF FF FF 00 01 02 80 80 80
+            11 12 03 04 01 05 00 02 13 14 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 02 00 00 00 00 00 00 00 00 00 00 00 00 04 00
+            00 00 00 00
+        </part>
+    </rom>
+
     <!-- Index 0: ROM -->
     <rom index="0" md5="none" zip="amidarb2.zip|amidar.zip">
         <part crc="a2536585" name="am1.k1"/>
@@ -58,18 +70,6 @@
         <part crc="2082ad0a" name="am.hj"/>
         <part repeat="0x7800">00</part>
         <part crc="3029f94f" name="am.kl"/>
-    </rom>
-
-    <!-- Index 1: Config -->
-    <rom index="1">
-        <part>
-            00 91 00 00 40 7C F9 FF FF FF 00 01 02 80 80 80
-            11 12 03 04 01 05 00 02 13 14 00 00 00 00 00 00
-            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
-            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
-            00 02 00 00 00 00 00 00 00 00 00 00 00 00 04 00
-            00 00 00 00
-        </part>
     </rom>
 
     <!-- Index 5: Sound program -->

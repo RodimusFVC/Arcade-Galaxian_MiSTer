@@ -34,6 +34,18 @@
         <dip name="Cabinet" bits="19" ids="Upright,Cocktail" values="1,0"/>
     </switches>
 
+    <!-- Index 1: Config -->
+    <rom index="1">
+        <part>
+            07 90 00 00 FF FD FB FF FF FF 80 01 02 80 80 80
+            06 05 01 02 04 03 12 11 00 00 09 0A 0C 0B 0E 0D
+            13 00 00 00 00 00 14 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            01 00 80 00 02 00 00 00 30 03 00 00 00 00 00 00
+            00 00 00 00
+        </part>
+    </rom>
+
     <!-- Index 0: ROM -->
     <rom index="0" md5="none" zip="tazmania.zip">
         <part crc="932c5a06" name="2c.cpu"/>
@@ -50,18 +62,6 @@
         <part crc="2c5b612b" name="5f.cpu"/>
         <part repeat="0x7800">00</part>
         <part crc="3f5ff3ac" name="5h.cpu"/>
-    </rom>
-
-    <!-- Index 1: Config -->
-    <rom index="1">
-        <part>
-            07 90 00 00 FF FD FB FF FF FF 80 01 02 80 80 80
-            06 05 01 02 04 03 12 11 00 00 09 0A 0C 0B 0E 0D
-            13 00 00 00 00 00 14 00 00 00 00 00 00 00 00 00
-            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
-            01 00 80 00 02 00 00 00 30 03 00 00 00 00 00 00
-            00 00 00 00
-        </part>
     </rom>
 
     <!-- Index 3: Hiscore -->

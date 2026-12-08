@@ -34,6 +34,18 @@
         <dip name="Coinage" bits="18,19" ids="A 2/1 B 1/3,A 1/1 B 1/5,A 1/5 B 1/1,A 1/3 B 2/1" values="1,0,2,3"/>
     </switches>
 
+    <!-- Index 1: Config -->
+    <rom index="1">
+        <part>
+            00 91 00 00 00 40 00 FF FF FF 80 01 02 80 80 80
+            11 12 03 04 01 05 0A 02 13 14 0B 0C 09 0D 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 02 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00
+        </part>
+    </rom>
+
     <!-- Index 0: ROM -->
     <rom index="0" md5="none" zip="anteatergg.zip|anteater.zip">
         <part crc="e28cd0be" name="for1.bin"/>
@@ -50,18 +62,6 @@
         <part crc="1e2824b1" name="forb.bin"/>
         <part repeat="0x7800">00</part>
         <part crc="784319b3" name="fora.bin"/>
-    </rom>
-
-    <!-- Index 1: Config -->
-    <rom index="1">
-        <part>
-            00 91 00 00 00 40 00 FF FF FF 80 01 02 80 80 80
-            11 12 03 04 01 05 0A 02 13 14 0B 0C 09 0D 00 00
-            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
-            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
-            00 02 00 00 00 00 00 00 00 00 00 00 00 00 00 00
-            00 00 00 00
-        </part>
     </rom>
 
     <!-- Index 5: Sound program -->

@@ -34,6 +34,18 @@
         <dip name="Cabinet" bits="19" ids="Upright,Cocktail"/>
     </switches>
 
+    <!-- Index 1: Config -->
+    <rom index="1">
+        <part>
+            07 90 00 00 FF FD F3 00 FF FF 80 01 02 80 80 80
+            09 06 16 05 04 03 12 11 00 00 0E 0D 0C 0B 14 13
+            0A 00 00 00 01 00 02 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            01 00 80 00 02 00 00 00 30 03 00 00 00 00 00 00
+            00 00 00 00
+        </part>
+    </rom>
+
     <!-- Index 0: ROM -->
     <rom index="0" md5="none" zip="scobrase.zip|scobra.zip">
         <part crc="a0744b3f" name="epr1265.2c"/>
@@ -52,18 +64,6 @@
         <part crc="64d113b4" name="epr1274.5h"/>
         <part repeat="0x7800">00</part>
         <part crc="a96316d3" name="epr1273.5f"/>
-    </rom>
-
-    <!-- Index 1: Config -->
-    <rom index="1">
-        <part>
-            07 90 00 00 FF FD F3 00 FF FF 80 01 02 80 80 80
-            09 06 16 05 04 03 12 11 00 00 0E 0D 0C 0B 14 13
-            0A 00 00 00 01 00 02 00 00 00 00 00 00 00 00 00
-            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
-            01 00 80 00 02 00 00 00 30 03 00 00 00 00 00 00
-            00 00 00 00
-        </part>
     </rom>
 
     <!-- Index 3: Hiscore -->

@@ -41,6 +41,18 @@
         <dip name="IN2:8" bits="23" ids="Off,On" values="1,0"/>
     </switches>
 
+    <!-- Index 1: Config -->
+    <rom index="1">
+        <part>
+            00 90 00 00 20 A0 F1 FF FF FF 00 01 02 80 80 80
+            11 12 03 04 01 00 0A 02 13 14 0B 0C 09 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 06 00 04 00 00 00 00 00 00 00 00 00 00 20 00
+            00 02 00 00
+        </part>
+    </rom>
+
     <!-- Index 0: ROM -->
     <rom index="0" md5="none" zip="guttangts3.zip|locomotn.zip">
         <part crc="0bf9dea8" name="3g-2716.bin" offset="0x0" length="0x200"/>
@@ -66,18 +78,6 @@
         <part crc="2003b2b2" name="9a-tr1-2732.bin"/>
         <part repeat="0x7000">00</part>
         <part crc="790e09d3" name="7a-2732.bin"/>
-    </rom>
-
-    <!-- Index 1: Config -->
-    <rom index="1">
-        <part>
-            00 90 00 00 20 A0 F1 FF FF FF 00 01 02 80 80 80
-            11 12 03 04 01 00 0A 02 13 14 0B 0C 09 00 00 00
-            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
-            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
-            00 06 00 04 00 00 00 00 00 00 00 00 00 00 20 00
-            00 02 00 00
-        </part>
     </rom>
 
     <!-- Index 5: Sound program -->

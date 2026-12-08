@@ -35,6 +35,18 @@
         <dip name="Lives" bits="18,19" ids="1,2,3,Infinite (Cheat)"/>
     </switches>
 
+    <!-- Index 1: Config -->
+    <rom index="1">
+        <part>
+            01 90 00 00 00 00 08 FF FF FF 80 01 02 80 80 80
+            12 11 03 04 01 02 05 00 13 14 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 07 80 40 02 40 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00
+        </part>
+    </rom>
+
     <!-- Index 0: ROM -->
     <rom index="0" md5="none" zip="junglekv.zip|junglek.zip|dkongjr.zip">
         <part crc="cecd1a3b" name="ta_1"/>
@@ -51,18 +63,6 @@
         <part repeat="0x4000">00</part>
         <part crc="2631fd84" name="ta_15"/>
         <part crc="50e120fb" name="ta_13"/>
-    </rom>
-
-    <!-- Index 1: Config -->
-    <rom index="1">
-        <part>
-            01 90 00 00 00 00 08 FF FF FF 80 01 02 80 80 80
-            12 11 03 04 01 02 05 00 13 14 00 00 00 00 00 00
-            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
-            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
-            00 07 80 40 02 40 00 00 00 00 00 00 00 00 00 00
-            00 00 00 00
-        </part>
     </rom>
 
     <remark>Jungle King (Nuova Videotron Bootleg)</remark>

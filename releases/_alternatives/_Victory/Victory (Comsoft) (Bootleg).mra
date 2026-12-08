@@ -36,6 +36,18 @@
         <dip name="Cabinet" bits="19" ids="Upright,Cocktail"/>
     </switches>
 
+    <!-- Index 1: Config -->
+    <rom index="1">
+        <part>
+            00 10 00 00 00 C0 07 FF FF FF 80 01 02 80 80 80
+            11 0A 03 04 05 02 09 01 13 14 0B 0C 0D 12 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 04 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            02 00 00 00
+        </part>
+    </rom>
+
     <!-- Index 0: ROM -->
     <rom index="0" md5="none" zip="victorycb.zip|victoryc.zip">
         <part crc="de985696" name="v1.bin"/>
@@ -49,18 +61,6 @@
         <part crc="15e98c93" name="v6.bin"/>
         <part repeat="0x7800">00</part>
         <part crc="cd35a7e2" name="v7.bin"/>
-    </rom>
-
-    <!-- Index 1: Config -->
-    <rom index="1">
-        <part>
-            00 10 00 00 00 C0 07 FF FF FF 80 01 02 80 80 80
-            11 0A 03 04 05 02 09 01 13 14 0B 0C 0D 12 00 00
-            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
-            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
-            00 04 00 00 00 00 00 00 00 00 00 00 00 00 00 00
-            02 00 00 00
-        </part>
     </rom>
 
     <!-- Index 5: Sound program -->

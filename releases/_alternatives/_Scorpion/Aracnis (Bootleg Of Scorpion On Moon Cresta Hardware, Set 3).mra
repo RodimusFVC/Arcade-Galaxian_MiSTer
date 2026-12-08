@@ -50,6 +50,18 @@
         <dip name="Unknown" bits="31" ids="Off,On" values="1,0"/>
     </switches>
 
+    <!-- Index 1: Config -->
+    <rom index="1">
+        <part>
+            02 90 00 00 20 F8 F5 FF FF FF 00 01 02 03 80 80
+            16 11 03 04 05 00 06 01 13 14 02 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 40 00 05 00 00 00 00 00 00 00 00 00 00 20 00
+            00 00 00 00
+        </part>
+    </rom>
+
     <!-- Index 0: ROM -->
     <rom index="0" md5="none" zip="aracnisb.zip|scorpion.zip">
         <part crc="ad2eced1" name="3-2732.bin" offset="0x0" length="0x200"/>
@@ -87,18 +99,6 @@
         <part crc="1e5da9d6" name="2732.j1"/>
         <part repeat="0x7000">00</part>
         <part crc="a57adb0a" name="2732.l1"/>
-    </rom>
-
-    <!-- Index 1: Config -->
-    <rom index="1">
-        <part>
-            02 90 00 00 20 F8 F5 FF FF FF 00 01 02 03 80 80
-            16 11 03 04 05 00 06 01 13 14 02 00 00 00 00 00
-            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
-            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
-            00 40 00 05 00 00 00 00 00 00 00 00 00 00 20 00
-            00 00 00 00
-        </part>
     </rom>
 
     <!-- Index 5: Sound program -->

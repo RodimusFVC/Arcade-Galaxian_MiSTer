@@ -35,6 +35,18 @@
         <dip name="Unknown" bits="23" ids="Off,On" values="1,0"/>
     </switches>
 
+    <!-- Index 1: Config -->
+    <rom index="1">
+        <part>
+            0C 90 00 00 FF FD 7B FF FF FF 80 01 02 80 80 80
+            09 06 00 05 04 03 12 11 00 00 0E 0D 0C 0B 14 13
+            0A 00 00 00 01 00 02 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            01 00 80 00 02 00 00 00 30 03 00 01 00 00 00 00
+            00 00 00 00
+        </part>
+    </rom>
+
     <!-- Index 0: ROM -->
     <rom index="0" md5="none" zip="tazmani3.zip|tazmania.zip">
         <part crc="e8b6f9c3" name="2ck.cpu"/>
@@ -51,18 +63,6 @@
         <part crc="2c5b612b" name="5f.cpu"/>
         <part repeat="0x7800">00</part>
         <part crc="e726b559" name="5h.cpu"/>
-    </rom>
-
-    <!-- Index 1: Config -->
-    <rom index="1">
-        <part>
-            0C 90 00 00 FF FD 7B FF FF FF 80 01 02 80 80 80
-            09 06 00 05 04 03 12 11 00 00 0E 0D 0C 0B 14 13
-            0A 00 00 00 01 00 02 00 00 00 00 00 00 00 00 00
-            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
-            01 00 80 00 02 00 00 00 30 03 00 01 00 00 00 00
-            00 00 00 00
-        </part>
     </rom>
 
     <!-- Index 3: Hiscore -->
