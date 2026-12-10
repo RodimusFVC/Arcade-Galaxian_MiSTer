@@ -1681,18 +1681,22 @@ typedef struct packed {
     logic [15:0] sample;                // signed
 } digitalker_o_t;
 
-// MC68705P3 MCU (rtl/rodimus/mc68705p3, ours; every port). reset is on the bus. ce_4m = the 4 MHz oscillator pulse.
-// rom_wr / rom_addr / rom_data load the internal 2K EPROM (the core's MCU download)
+// MC68705P3 / P5 / R3 MCU (rtl/rodimus/mc68705p3, ours; every port; R3 = the module's R3 parameter). reset is on the
+// bus. ce_4m = the oscillator pulse. rom_wr / rom_addr / rom_data load the internal EPROM (the core's MCU download;
+// P3 2K = rom_addr[10:0], R3 4K). Superset for the R3: pc_* 8 bits (P3 uses [3:0]), rom_addr 12 bits, pd_in
+// (port D) and an_in (A/D inputs AN3..AN0) are R3 only: P3 cores tie them (pd_in / an_in all 1s)
 typedef struct packed {
     logic        reset;
     logic        ce_4m;
     logic        irq_n;
     logic  [7:0] pa_in;
     logic  [7:0] pb_in;
-    logic  [3:0] pc_in;
+    logic  [7:0] pc_in;
     logic        rom_wr;
-    logic [10:0] rom_addr;
+    logic [11:0] rom_addr;
     logic  [7:0] rom_data;
+    logic  [7:0] pd_in;
+    logic [31:0] an_in;
 } mc68705p3_i_t;
 typedef struct packed {
     logic  [7:0] pa_out;
@@ -1700,8 +1704,8 @@ typedef struct packed {
     logic        pa_wr_stb;             // 1 clk when the MCU writes PA
     logic  [7:0] pb_out;
     logic  [7:0] pb_ddr;
-    logic  [3:0] pc_out;
-    logic  [3:0] pc_ddr;
+    logic  [7:0] pc_out;
+    logic  [7:0] pc_ddr;
 } mc68705p3_o_t;
 
 // Z8002 CPU (rtl/rodimus/z8002, ours). reset_n and ce are on the bus (Pole Position: one LS259 bit per CPU, two ce
@@ -2482,5 +2486,66 @@ typedef struct packed {
     logic        sample_ce;
     logic        ovf;
 } ym2203sv_o_t;
+
+// Intel 8259A / NEC uPD71059 PIC (Rodimus_Chips_MiSTer pic8259sv, rtl/rodimus/pic8259sv). wr / rd / inta = one-clock
+// strobes (rd only for polled-read side effects); dout / inta_d are combinational for the strobe clock. x86 mode =
+// two inta pulses per interrupt (vector on the second), 8080 mode = three. sp = 1 master (latched at rst).
+// ack_slave = a cascaded master's slave drives this INTA cycle (board muxes the slave's inta_d by ack_level)
+typedef struct packed {
+    logic        rst;
+    logic        sp;
+    logic  [7:0] ir;
+    logic        wr;
+    logic        rd;
+    logic        a0;
+    logic  [7:0] din;
+    logic        inta;
+} pic8259_i_t;
+typedef struct packed {
+    logic  [7:0] dout;
+    logic  [7:0] inta_d;
+    logic        ack_slave;
+    logic  [2:0] ack_level;
+    logic        int_o;
+} pic8259_o_t;
+
+// RST interrupt buffer (Rodimus_Chips_MiSTer rstbuf, rtl/rodimus/rstbuf): in[2:0] = request lines (high = asserted),
+// latched one clock later into bits 0x08 / 0x10 / 0x20. pos 0 = negative modification (vec = 0xFF ^ bits: Irem
+// in[2] RST 18, in[1] RST 28, in[0] RST 30), pos 1 = positive (vec = 0xC7 | bits). int_o = any line latched (high)
+typedef struct packed {
+    logic        rst;
+    logic        pos;
+    logic  [2:0] in;
+} rstbuf_i_t;
+typedef struct packed {
+    logic        int_o;
+    logic  [7:0] vec;
+} rstbuf_o_t;
+
+// Irem M72-family sample counter (Rodimus_Chips_MiSTer m72audio, rtl/rodimus/m72audio). mode = address port wiring:
+// 0 vigilant ({hi, lo}), 1 shisen (<< 2), 2 rtype2 (<< 5), 3 poundfor (<< 4, offs 2-3 ignored); addr_wr with offs = 1
+// = high byte, else low byte; start_wr loads start (MCU stand-ins); data_wr = sample_w (DAC <= din, address + 1).
+// Strobes are one clock. ROM: rom_a out, rom_d / rom_ok in (rom_ok = rom_d is the byte at rom_a); dout = rom_d,
+// ready = rom_ok (hold the CPU's sample read until ready). dac = DAC input (unsigned), sample = signed 16-bit, 0x80 = 0
+typedef struct packed {
+    logic        rst;
+    logic  [1:0] mode;
+    logic        addr_wr;
+    logic  [1:0] offs;
+    logic        start_wr;
+    logic [23:0] start;
+    logic        data_wr;
+    logic  [7:0] din;
+    logic  [7:0] rom_d;
+    logic        rom_ok;
+} m72audio_i_t;
+typedef struct packed {
+    logic [23:0] rom_a;
+    logic  [7:0] dout;
+    logic        ready;
+    logic  [7:0] dac;
+    logic        dac_wr;
+    logic signed [15:0] sample;
+} m72audio_o_t;
 
 endpackage

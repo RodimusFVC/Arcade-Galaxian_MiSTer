@@ -125,6 +125,7 @@ reg [7:0] brd_flags10 = 8'd0;
 reg [7:0] brd_flags11 = 8'd0;
 reg [7:0] brd_flags12 = 8'd0;
 reg [7:0] brd_flags13 = 8'd0;
+wire      gx_dial    = brd_flags2[7] | brd_flags11[2];   // dial games: Dark Planet, Moon War (OSD Dial Speed, H2)
 reg [5:0] in_map[32];
 reg [7:0] port_idle[4] = '{8'hFF,8'hFF,8'hFF,8'hFF};
 reg [7:0] port_dip[4]  = '{8'h80,8'h80,8'h80,8'h80};
@@ -180,9 +181,10 @@ localparam CONF_STR = {
 	"P1O[40:37],H Position (CRT),0,+1,+2,+3,+4,+5,+6,+7,-8,-7,-6,-5,-4,-3,-2,-1;",
 	"P1O[44:41],V Position (CRT),0,+1,+2,+3,+4,+5,+6,+7,-8,-7,-6,-5,-4,-3,-2,-1;",
 	"P1OGI,Scandoubler Fx,None,HQ2x,CRT 25%,CRT 50%,CRT 75%;",
-	"H1-;",
-	"H1P2,Game Options;",
-	"P2O[45],Mouse/Trackball,Off,On;",
+	"H3-;",
+	"H3P2,Game Options;",
+	"H1P2O[45],Mouse/Trackball,Off,On;",
+	"H2P2O[63:60],Dial Speed,1.0x,0.75x,0.5x,0.25x,0.125x,1.25x,1.5x,2.0x,2.5x,3.0x,3.5x,4.0x,5.0x,6.0x,7.0x,8.0x;",
 	"-;",
 	"P5,Game Audio;",
 	"P5O[48:46],Master Volume,Factory,-3dB,-6dB,-12dB,+3dB,+6dB;",
@@ -215,7 +217,7 @@ hps_io #(.CONF_STR(CONF_STR)) hps_io
 
 	.buttons(buttons),
 	.status(status),
-	.status_menumask({~game_flags2[0], direct_video}),
+	.status_menumask({~(game_flags2[0] | gx_dial), ~gx_dial, ~game_flags2[0], direct_video}),   // H3 = Game Options page: mouse / trackball or dial game
 
 	.ioctl_download(ioctl_download),
 	.ioctl_upload(ioctl_upload),
@@ -407,14 +409,14 @@ wire [7:0] dial1, dial2;
 ctl_dial_mame u_dial1
 (
 	.clk(CLK_49M), .reset(reset), .pause(pause_cpu), .frame(vblank & ~dial_vbl), .sens(brd_flags2[7] ? 8'd25 : 8'd32),
-	.keyd(brd_flags2[7] ? 8'd10 : 8'd4), .reverse(in_port[2][3] & ~brd_flags2[7]), .osd_sens(3'd0), .wheel(1'b0), .spinner(spinner_0), .mouse_ev(mouse_seen != ps2_mouse[24]),
+	.keyd(brd_flags2[7] ? 8'd10 : 8'd4), .reverse(in_port[2][3] & ~brd_flags2[7]), .osd_sens(status[62:60]), .sens_fast(status[63]), .wheel(1'b0), .spinner(spinner_0), .mouse_ev(mouse_seen != ps2_mouse[24]),
 	.mouse_d(mouse_dx), .stick(8'd0), .paddle(8'd0), .use_paddle(1'b0), .dec(dir1_raw[1]), .inc(dir1_raw[0]),
 	.pos(dial1)
 );
 ctl_dial_mame u_dial2
 (
 	.clk(CLK_49M), .reset(reset), .pause(pause_cpu), .frame(vblank & ~dial_vbl), .sens(8'd32), .keyd(8'd4),
-	.reverse(1'b1), .osd_sens(3'd0), .wheel(1'b0), .spinner(9'd0), .mouse_ev(1'b0), .mouse_d(9'd0), .stick(8'd0),
+	.reverse(1'b1), .osd_sens(status[62:60]), .sens_fast(status[63]), .wheel(1'b0), .spinner(9'd0), .mouse_ev(1'b0), .mouse_d(9'd0), .stick(8'd0),
 	.paddle(8'd0), .use_paddle(1'b0), .dec(dir2_raw[1]), .inc(dir2_raw[0]), .pos(dial2)
 );
 
